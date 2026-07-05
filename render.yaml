@@ -1,0 +1,69 @@
+# =============================================================================
+# Render Blueprint — backend do Garciat
+# =============================================================================
+# Como usar:
+#   1. Faça fork/clone deste repositório
+#   2. Crie uma conta em https://render.com
+#   3. New → Blueprint → aponte para este repositório
+#   4. Render lê este arquivo e provisiona o web service automaticamente
+#
+# Documentação: https://render.com/docs/blueprint-spec
+# =============================================================================
+
+services:
+  - type: web
+    name: garciat-api
+    runtime: node
+    region: oregon  # mais próximo de gru1 (Brazil) entre os planos gratuitos
+    plan: starter    # free tier OK para demo
+    branch: main
+    rootDir: .       # raiz do repo (contém api/, package.json, etc)
+    buildCommand: npm install
+    startCommand: npm run server:start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # === App ===
+      - key: NODE_ENV
+        value: production
+      # Render define PORT automaticamente; o app deve usar process.env.PORT
+      - key: API_BASE
+        sync: false   # definir manualmente no painel (URL pública do Render)
+
+      # === Auth (gerar valor seguro!) ===
+      - key: JWT_SECRET
+        generateValue: true   # Render gera automaticamente
+      - key: JWT_EXPIRES_IN
+        value: 12h
+
+      # === Database (Neon Postgres) ===
+      # COLE a connection string do Neon aqui (com ?sslmode=require)
+      - key: DATABASE_URL
+        sync: false
+      - key: STORE_BACKEND
+        value: postgres
+      - key: NEON
+        value: "true"
+      - key: PG_POOL_MAX
+        value: "8"
+      - key: PG_IDLE_TIMEOUT_MS
+        value: "10000"
+      - key: PG_CONN_TIMEOUT_MS
+        value: "10000"
+      - key: PG_APP_NAME
+        value: garciat-api-render
+
+      # === CORS ===
+      # Origens do frontend permitidas (separadas por vírgula, sem espaço)
+      - key: CORS_ORIGINS
+        sync: false   # ex: https://garciat.vercel.app
+
+      # === Rate limiting ===
+      - key: RATE_LIMIT_WINDOW_MS
+        value: "60000"
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: "300"
+
+      # === LGPD ===
+      - key: AUDIT_RETENTION_DAYS
+        value: "180"
