@@ -232,26 +232,33 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
         } shrink-0`}
       >
         {/* Brand */}
-        <div className="flex items-center gap-3 px-4 py-4 border-b border-line">
-          <Link href="/" className="flex size-9 shrink-0 items-center justify-center bg-ink text-paper">
-            <span className="font-display text-sm font-semibold tracking-tight">U</span>
-          </Link>
+        <div
+          className={`flex items-center border-b border-line ${
+            collapsed ? 'justify-center px-2 py-4' : 'gap-3 px-4 py-4'
+          }`}
+        >
           {!collapsed && (
-            <div className="min-w-0 flex-1">
-              <Link href="/app/dashboard" className="block truncate">
-                <div className="font-display text-base font-semibold tracking-tight text-ink">
-                  <span className="italic-accent">Garciat</span>
-                </div>
-                <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-3 mt-0.5">
-                  Ed. 2026 · v4
-                </div>
+            <>
+              <Link href="/" className="flex size-9 shrink-0 items-center justify-center bg-ink text-paper">
+                <span className="font-display text-sm font-semibold tracking-tight">U</span>
               </Link>
-            </div>
+              <div className="min-w-0 flex-1">
+                <Link href="/app/dashboard" className="block truncate">
+                  <div className="font-display text-base font-semibold tracking-tight text-ink">
+                    <span className="italic-accent">Garciat</span>
+                  </div>
+                  <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-3 mt-0.5">
+                    Ed. 2026 · v4
+                  </div>
+                </Link>
+              </div>
+            </>
           )}
           <button
             onClick={toggleCollapsed}
-            className="btn-icon size-8 shrink-0"
-            aria-label="Colapsar sidebar"
+            className={`btn-icon shrink-0 ${collapsed ? 'size-9' : 'size-8'}`}
+            aria-label={collapsed ? 'Expandir sidebar' : 'Colapsar sidebar'}
+            title={collapsed ? 'Expandir sidebar' : 'Colapsar sidebar'}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.6">
               <path d={collapsed ? 'M5 3l4 4-4 4' : 'M9 3L5 7l4 4'} />
