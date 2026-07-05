@@ -27,7 +27,7 @@ export default function Login() {
             </div>
             <div>
               <div className="text-sm text-app-muted">Distribuidoras e depósitos</div>
-              <div className="text-2xl font-semibold tracking-tight text-app-text">ERP Bebidas</div>
+              <div className="text-2xl font-semibold tracking-tight text-app-text">Garciat</div>
             </div>
           </div>
 

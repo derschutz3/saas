@@ -54,6 +54,7 @@ export const navGroups: NavGroup[] = [
   {
     title: 'Sistema',
     items: [
+      { key: 'users', label: 'Usuários', href: '/app/users', icon: Users, keywords: ['usuarios', 'permissoes', 'modulos', 'equipe'] },
       { key: 'settings', label: 'Configurações', href: '/app/settings', icon: Settings, keywords: ['empresa', 'filiais', 'usuarios', 'permissoes'] },
     ],
   },
