@@ -9,10 +9,22 @@ const command = process.argv[2] ?? 'migrate'
 const databaseUrl = process.env.DATABASE_URL
 if (!databaseUrl) {
   console.error('DATABASE_URL não configurada')
+  console.error('Exemplo: export DATABASE_URL=postgresql://user:pass@ep-xxx.region.aws.neon.tech/garciat?sslmode=require')
   process.exit(1)
 }
 
-const pool = new pg.Pool({ connectionString: databaseUrl })
+// Neon (e outros serverless Postgres) exigem SSL.
+// Detectamos pelo host ou variável explícita.
+const isNeon = databaseUrl.includes('.neon.tech')
+const useSsl = isNeon || (process.env.PGSSLMODE ?? '').toLowerCase() === 'require' || process.env.NEON === 'true'
+const rejectUnauthorized = (process.env.PGSSLMODE ?? '').toLowerCase() === 'verify-full'
+
+const pool = new pg.Pool({
+  connectionString: databaseUrl,
+  ssl: useSsl ? { rejectUnauthorized } : undefined,
+  keepAlive: true,
+  application_name: 'garciat-cli',
+})
 
 const ensureMigrationsTable = async () => {
   await pool.query(`
@@ -60,16 +72,24 @@ const migrate = async () => {
 
   for (const f of files) {
     if (executed.has(f.name)) continue
-    await runSqlFile(f.filePath)
-    await pool.query('INSERT INTO schema_migrations(name) VALUES ($1)', [f.name])
-    console.log(`aplicado: ${f.name}`)
+    process.stdout.write(`aplicando: ${f.name}... `)
+    try {
+      await runSqlFile(f.filePath)
+      await pool.query('INSERT INTO schema_migrations(name) VALUES ($1)', [f.name])
+      console.log('ok')
+    } catch (err) {
+      console.log('ERRO')
+      console.error(err.message)
+      throw err
+    }
   }
+  console.log(`migrations: ${files.length - executed.size} novas aplicadas (${files.length} total)`)
 }
 
 const seed = async () => {
   const exists = await pool.query("SELECT 1 FROM tenants WHERE name = 'Depósito Demo' LIMIT 1")
   if (exists.rowCount && exists.rowCount > 0) {
-    console.log('seed: já existe')
+    console.log('seed: tenant demo já existe (skip)')
     return
   }
 
@@ -86,9 +106,34 @@ const seed = async () => {
     await client.query('BEGIN')
     await client.query("SELECT set_config('app.tenant_id', $1, true)", [tenantId])
 
-    await client.query('INSERT INTO tenants(id, name) VALUES ($1, $2)', [tenantId, 'Depósito Demo'])
-    await client.query('INSERT INTO branches(id, tenant_id, name) VALUES ($1, $2, $3)', [branchId, tenantId, 'Matriz'])
+    // ===== Tenant =====
+    // business_type=delivery, enabled_modules conforme InMemoryStore seed
+    await client.query(
+      `
+        INSERT INTO tenants(id, name, business_type, enabled_modules, legal_name, trade_name, tax_id)
+        VALUES ($1, $2, 'delivery', $3::jsonb, $4, $5, $6)
+      `,
+      [
+        tenantId,
+        'Depósito Demo',
+        JSON.stringify([
+          'dashboard', 'orders', 'queue', 'marketplace', 'inventory',
+          'purchases', 'customers', 'cash', 'fiscal', 'reports',
+          'integrations', 'settings',
+        ]),
+        'Depósito Demo Bebidas LTDA',
+        'Depósito Demo',
+        '12.345.678/0001-90',
+      ],
+    )
 
+    // ===== Branch =====
+    await client.query(
+      'INSERT INTO branches(id, tenant_id, name) VALUES ($1, $2, $3)',
+      [branchId, tenantId, 'Matriz'],
+    )
+
+    // ===== Owner user =====
     await client.query(
       `
         INSERT INTO users(id, tenant_id, branch_id, name, email, role, password_salt, password_hash, active)
@@ -97,6 +142,7 @@ const seed = async () => {
       [ownerId, tenantId, branchId, 'Admin Demo', 'admin@demo.com', 'OWNER', ownerHash.salt, ownerHash.hash],
     )
 
+    // ===== Units =====
     const units = [
       { code: 'un', label: 'Unidade' },
       { code: 'cx12', label: 'Caixa (12)' },
@@ -106,11 +152,31 @@ const seed = async () => {
       await client.query('INSERT INTO units(tenant_id, code, label) VALUES ($1,$2,$3)', [tenantId, u.code, u.label])
     }
 
+    // ===== Categories (tenant + sistema) =====
+    const cats = [
+      { name: 'Cervejas', color: '#f59e0b', icon: 'Beer', pos: 0 },
+      { name: 'Refrigerantes', color: '#ef4444', icon: 'CupSoda', pos: 1 },
+      { name: 'Águas', color: '#0ea5e9', icon: 'Droplet', pos: 2 },
+    ]
+    const catIds = new Map()
+    for (const c of cats) {
+      const id = crypto.randomUUID()
+      catIds.set(c.name, id)
+      await client.query(
+        `
+          INSERT INTO categories(id, tenant_id, name, color, icon, position, is_system)
+          VALUES ($1, $2, $3, $4, $5, $6, false)
+        `,
+        [id, tenantId, c.name, c.color, c.icon, c.pos],
+      )
+    }
+
+    // ===== Products =====
     const products = [
-      { sku: 'HEINEKEN-350', name: 'Heineken Lata 350ml', baseUnit: 'un' },
-      { sku: 'BRAHMA-350', name: 'Brahma Lata 350ml', baseUnit: 'un' },
-      { sku: 'COCA-2L', name: 'Coca-Cola 2L', baseUnit: 'un' },
-      { sku: 'AGUA-500', name: 'Água Mineral 500ml', baseUnit: 'un' },
+      { sku: 'HEINEKEN-350', name: 'Heineken Lata 350ml', baseUnit: 'un', category: 'Cervejas' },
+      { sku: 'BRAHMA-350', name: 'Brahma Lata 350ml', baseUnit: 'un', category: 'Cervejas' },
+      { sku: 'COCA-2L', name: 'Coca-Cola 2L', baseUnit: 'un', category: 'Refrigerantes' },
+      { sku: 'AGUA-500', name: 'Água Mineral 500ml', baseUnit: 'un', category: 'Águas' },
     ]
 
     const productRows = []
@@ -118,8 +184,15 @@ const seed = async () => {
       const id = crypto.randomUUID()
       productRows.push({ ...p, id })
       await client.query(
-        'INSERT INTO products(id, tenant_id, sku, name, base_unit, active) VALUES ($1,$2,$3,$4,$5,true)',
-        [id, tenantId, p.sku, p.name, p.baseUnit],
+        `
+          INSERT INTO products(id, tenant_id, sku, name, base_unit, category_id, active, average_cost_cents)
+          VALUES ($1,$2,$3,$4,$5,$6,true,$7)
+        `,
+        [
+          id, tenantId, p.sku, p.name, p.baseUnit,
+          catIds.get(p.category) ?? null,
+          p.sku === 'AGUA-500' ? 120 : p.sku === 'COCA-2L' ? 600 : 380, // CMV inicial
+        ],
       )
     }
 
@@ -183,22 +256,40 @@ const seed = async () => {
       )
     }
 
+    // ===== Customers =====
     const customers = [
-      { name: 'Bar do Zé', phone: '11999990001', address: 'Rua A, 123' },
-      { name: 'Conveniência Central', phone: '11999990002', address: 'Av. B, 456' },
-      { name: 'Cliente Delivery', phone: '11999990003', address: 'Rua C, 789' },
+      { name: 'Bar do Zé', phone: '11999990001', address: 'Rua A, 123', lifecycle: 'active' },
+      { name: 'Conveniência Central', phone: '11999990002', address: 'Av. B, 456', lifecycle: 'active' },
+      { name: 'Cliente Delivery', phone: '11999990003', address: 'Rua C, 789', lifecycle: 'lead' },
     ]
     for (const c of customers) {
-      await client.query('INSERT INTO customers(tenant_id, name, phone, address, active) VALUES ($1,$2,$3,$4,true)', [
-        tenantId,
-        c.name,
-        c.phone,
-        c.address,
-      ])
+      await client.query(
+        `
+          INSERT INTO customers(tenant_id, name, phone, address, lifecycle, active, updated_at)
+          VALUES ($1,$2,$3,$4,$5,true, NOW())
+        `,
+        [tenantId, c.name, c.phone, c.address, c.lifecycle],
+      )
+    }
+
+    // ===== Suppliers =====
+    const suppliers = [
+      { name: 'Ambev S/A', document: '07.526.557/0001-00', email: 'b2b@ambev.com.br', phone: '1140000000', leadTimeDays: 3, paymentTerms: '30/45 DDL' },
+      { name: 'Coca-Cola FEMSA', document: '34.110.732/0001-00', email: 'pedidos@cocafemsa.com.br', phone: '1140001111', leadTimeDays: 5, paymentTerms: '28/35 DDL' },
+      { name: 'Água Mineral Cristal', document: '44.555.666/0001-77', email: 'comercial@cristal.com.br', phone: '1140002222', leadTimeDays: 7, paymentTerms: 'À vista' },
+    ]
+    for (const s of suppliers) {
+      await client.query(
+        `
+          INSERT INTO suppliers(id, tenant_id, name, document, email, phone, lead_time_days, payment_terms, active)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, true)
+        `,
+        [crypto.randomUUID(), tenantId, s.name, s.document, s.email, s.phone, s.leadTimeDays, s.paymentTerms],
+      )
     }
 
     await client.query('COMMIT')
-    console.log('seed: ok')
+    console.log(`seed: ok (tenant=${tenantId}, owner=admin@demo.com / ${ownerPwd})`)
   } catch (err) {
     await client.query('ROLLBACK')
     throw err
@@ -220,6 +311,19 @@ if (command === 'seed') {
   process.exit(0)
 }
 
-console.error('Uso: node scripts/db.mjs migrate|seed')
+if (command === 'status') {
+  await ensureMigrationsTable()
+  const files = await listMigrationFiles()
+  const executed = await getExecuted()
+  console.log('Migrations:')
+  for (const f of files) {
+    const ok = executed.has(f.name) ? '✓' : '…'
+    console.log(`  ${ok} ${f.name}`)
+  }
+  await pool.end()
+  process.exit(0)
+}
+
+console.error('Uso: node scripts/db.mjs migrate|seed|status')
 await pool.end()
 process.exit(1)

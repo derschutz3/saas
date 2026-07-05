@@ -17,7 +17,10 @@ import type {
   OrderStatus,
   Price,
   Product,
+  PurchaseOrder,
+  PurchaseOrderItem,
   SaleUnit,
+  Supplier,
   Unit,
   UnitConversion,
   User,
@@ -386,23 +389,137 @@ export class PostgresStore {
       const id = crypto.randomUUID()
       const res = await client.query(
         `
-          INSERT INTO customers(id, tenant_id, name, phone, address, active)
-          VALUES ($1,$2,$3,$4,$5,true)
-          RETURNING id, tenant_id, name, phone, address, active, created_at
+          INSERT INTO customers(
+            id, tenant_id, name, trade_name, tax_id, email, phone, whatsapp,
+            address, city, state, zip, tags, lifecycle, notes,
+            credit_limit_cents, active, updated_at
+          )
+          VALUES (
+            $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14, $15, $16, true, NOW()
+          )
+          RETURNING id, tenant_id, name, trade_name, tax_id, email, phone, whatsapp,
+                    address, city, state, zip, tags, lifecycle, notes,
+                    credit_limit_cents, active, created_at, updated_at
         `,
-        [id, params.tenantId, params.name, params.phone, params.address],
+        [
+          id,
+          params.tenantId,
+          params.name,
+          params.tradeName ?? null,
+          params.taxId ?? null,
+          params.email ?? null,
+          params.phone,
+          params.whatsapp ?? null,
+          params.address,
+          params.city ?? null,
+          params.state ?? null,
+          params.zip ?? null,
+          JSON.stringify(params.tags ?? []),
+          params.lifecycle ?? 'lead',
+          params.notes ?? null,
+          params.creditLimitCents ?? null,
+        ],
       )
-      const r = res.rows[0]
-      return {
-        id: r.id,
-        tenantId: r.tenant_id,
-        name: r.name,
-        phone: r.phone,
-        address: r.address,
-        active: r.active,
-        createdAt: toIso(r.created_at) as string,
-      }
+      return this.mapCustomerRow(res.rows[0])
     })
+  }
+
+  async listCustomers(params: { tenantId: string; query?: string; limit?: number }): Promise<Customer[]> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const q = params.query?.trim().toLowerCase()
+      const like = q ? `%${q}%` : null
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, name, trade_name, tax_id, email, phone, whatsapp,
+                 address, city, state, zip, tags, lifecycle, notes,
+                 credit_limit_cents, active, created_at, updated_at
+          FROM customers
+          WHERE tenant_id = $1 AND active = true
+            AND ($2::text IS NULL OR lower(name) LIKE $2 OR lower(phone) LIKE $2)
+          ORDER BY name ASC
+          LIMIT $3
+        `,
+        [params.tenantId, like, params.limit ?? 200],
+      )
+      return res.rows.map((r) => this.mapCustomerRow(r))
+    })
+  }
+
+  async getCustomer(params: { tenantId: string; customerId: string }): Promise<Customer | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, name, trade_name, tax_id, email, phone, whatsapp,
+                 address, city, state, zip, tags, lifecycle, notes,
+                 credit_limit_cents, active, created_at, updated_at
+          FROM customers
+          WHERE tenant_id = $1 AND id = $2::uuid
+          LIMIT 1
+        `,
+        [params.tenantId, params.customerId],
+      )
+      return res.rows[0] ? this.mapCustomerRow(res.rows[0]) : null
+    })
+  }
+
+  async updateCustomer(params: { tenantId: string; customerId: string; patch: Partial<Customer> }): Promise<Customer | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const p = params.patch
+      const fields: string[] = []
+      const values: unknown[] = []
+      let i = 1
+      if (p.name !== undefined) { fields.push(`name = $${i++}`); values.push(p.name) }
+      if (p.tradeName !== undefined) { fields.push(`trade_name = $${i++}`); values.push(p.tradeName) }
+      if (p.taxId !== undefined) { fields.push(`tax_id = $${i++}`); values.push(p.taxId) }
+      if (p.email !== undefined) { fields.push(`email = $${i++}`); values.push(p.email) }
+      if (p.phone !== undefined) { fields.push(`phone = $${i++}`); values.push(p.phone) }
+      if (p.whatsapp !== undefined) { fields.push(`whatsapp = $${i++}`); values.push(p.whatsapp) }
+      if (p.address !== undefined) { fields.push(`address = $${i++}`); values.push(p.address) }
+      if (p.city !== undefined) { fields.push(`city = $${i++}`); values.push(p.city) }
+      if (p.state !== undefined) { fields.push(`state = $${i++}`); values.push(p.state) }
+      if (p.zip !== undefined) { fields.push(`zip = $${i++}`); values.push(p.zip) }
+      if (p.tags !== undefined) { fields.push(`tags = $${i++}::jsonb`); values.push(JSON.stringify(p.tags)) }
+      if (p.lifecycle !== undefined) { fields.push(`lifecycle = $${i++}`); values.push(p.lifecycle) }
+      if (p.notes !== undefined) { fields.push(`notes = $${i++}`); values.push(p.notes) }
+      if (p.creditLimitCents !== undefined) { fields.push(`credit_limit_cents = $${i++}`); values.push(p.creditLimitCents) }
+      if (p.active !== undefined) { fields.push(`active = $${i++}`); values.push(p.active) }
+      if (fields.length === 0) {
+        return this.getCustomer({ tenantId: params.tenantId, customerId: params.customerId })
+      }
+      fields.push(`updated_at = NOW()`)
+      values.push(params.tenantId)
+      values.push(params.customerId)
+      await client.query(
+        `UPDATE customers SET ${fields.join(', ')}
+          WHERE tenant_id = $${i++} AND id = $${i}::uuid`,
+        values,
+      )
+      return this.getCustomer({ tenantId: params.tenantId, customerId: params.customerId })
+    })
+  }
+
+  private mapCustomerRow(r: Record<string, unknown>): Customer {
+    return {
+      id: String(r.id),
+      tenantId: String(r.tenant_id),
+      name: String(r.name),
+      tradeName: (r.trade_name as string | null) ?? null,
+      taxId: (r.tax_id as string | null) ?? null,
+      email: (r.email as string | null) ?? null,
+      phone: (r.phone as string | null) ?? '',
+      whatsapp: (r.whatsapp as string | null) ?? null,
+      address: (r.address as string | null) ?? null,
+      city: (r.city as string | null) ?? null,
+      state: (r.state as string | null) ?? null,
+      zip: (r.zip as string | null) ?? null,
+      tags: Array.isArray(r.tags) ? (r.tags as string[]) : [],
+      lifecycle: (r.lifecycle as Customer['lifecycle']) ?? 'lead',
+      notes: (r.notes as string | null) ?? null,
+      creditLimitCents: r.credit_limit_cents == null ? null : Number(r.credit_limit_cents),
+      active: Boolean(r.active),
+      createdAt: toIso(r.created_at) as string,
+      updatedAt: toIso(r.updated_at) as string,
+    }
   }
 
   async listProducts(params: { tenantId: string; query?: string }): Promise<Product[]> {
@@ -1189,9 +1306,11 @@ export class PostgresStore {
     return this.withTenantClient(params.tenantId, async (client) => {
       const res = await client.query(
         `
-          SELECT id, tenant_id, branch_id, opened_at, closed_at, opening_float_cents, closing_declared_cents
+          SELECT id, tenant_id, branch_id, opened_at, closed_at,
+                 register_name, operator_name, opening_cents, closing_cents,
+                 expected_cents, difference_cents, status, notes
           FROM cash_sessions
-          WHERE tenant_id = $1 AND branch_id = $2::uuid AND closed_at IS NULL
+          WHERE tenant_id = $1 AND branch_id = $2::uuid AND status = 'open'
           ORDER BY opened_at DESC
           LIMIT 1
         `,
@@ -1199,65 +1318,156 @@ export class PostgresStore {
       )
       const r = res.rows[0]
       if (!r) return null
-      return {
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        openedAt: toIso(r.opened_at) as string,
-        closedAt: toIso(r.closed_at),
-        openingFloatCents: Number(r.opening_float_cents),
-        closingDeclaredCents: r.closing_declared_cents == null ? null : Number(r.closing_declared_cents),
-      }
+      return this.mapCashSessionRow(r)
     })
   }
 
-  async openCashSession(params: Omit<CashSession, 'id' | 'openedAt' | 'closedAt' | 'closingDeclaredCents'>): Promise<CashSession> {
-    return this.withTenantClient(params.tenantId, async (client) => {
+  async openCashSession(params: Omit<CashSession, 'id' | 'openedAt' | 'closedAt' | 'closingCents' | 'differenceCents' | 'expectedCents' | 'status'>): Promise<CashSession> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
       const id = crypto.randomUUID()
       const res = await client.query(
         `
-          INSERT INTO cash_sessions(id, tenant_id, branch_id, opening_float_cents)
-          VALUES ($1,$2,$3::uuid,$4)
-          RETURNING id, tenant_id, branch_id, opened_at, closed_at, opening_float_cents, closing_declared_cents
+          INSERT INTO cash_sessions(
+            id, tenant_id, branch_id, register_name, operator_name,
+            opening_cents, expected_cents, status, notes
+          )
+          VALUES ($1, $2, $3::uuid, $4, $5, $6, $6, 'open', $7)
+          RETURNING id, tenant_id, branch_id, opened_at, closed_at,
+                    register_name, operator_name, opening_cents, closing_cents,
+                    expected_cents, difference_cents, status, notes
         `,
-        [id, params.tenantId, params.branchId, Math.round(params.openingFloatCents)],
+        [
+          id,
+          params.tenantId,
+          params.branchId,
+          params.registerName ?? null,
+          params.operatorName ?? null,
+          Math.round(params.openingCents),
+          params.notes ?? null,
+        ],
       )
-      const r = res.rows[0]
-      return {
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        openedAt: toIso(r.opened_at) as string,
-        closedAt: toIso(r.closed_at),
-        openingFloatCents: Number(r.opening_float_cents),
-        closingDeclaredCents: r.closing_declared_cents == null ? null : Number(r.closing_declared_cents),
-      }
-    })
+      return this.mapCashSessionRow(res.rows[0])
+    }) as unknown as Promise<CashSession>
   }
 
-  async closeCashSession(params: { tenantId: string; cashSessionId: string; closingDeclaredCents: number }): Promise<CashSession | null> {
-    return this.withTenantClient(params.tenantId, async (client) => {
+  async closeCashSession(params: { tenantId: string; sessionId: string; closingCents: number; notes?: string | null }): Promise<CashSession | null> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      // Recalcula expected_cents baseado nos movimentos
+      const expRes = await client.query(
+        `
+          SELECT COALESCE(SUM(amount_cents), 0) AS sum_movements
+            FROM cash_movements
+           WHERE tenant_id = $1 AND session_id = $2
+        `,
+        [params.tenantId, params.sessionId],
+      )
+      const session = await client.query(
+        `SELECT opening_cents FROM cash_sessions WHERE tenant_id = $1 AND id = $2 AND status = 'open'`,
+        [params.tenantId, params.sessionId],
+      )
+      if (session.rows.length === 0) return null
+      const expected = Number(session.rows[0].opening_cents) + Number(expRes.rows[0]?.sum_movements ?? 0)
+      const diff = Math.round(params.closingCents) - expected
+
+      // Faz append nas notas se vier notes de fechamento
+      let noteUpdate = ''
+      const noteParams: unknown[] = []
+      if (params.notes) {
+        noteUpdate = `, notes = COALESCE(notes, '') || $${(noteParams.push(`\n[Fechamento] ${params.notes}`), noteParams.length)}::text`
+      }
+
       const res = await client.query(
         `
           UPDATE cash_sessions
-          SET closed_at = NOW(), closing_declared_cents = $1
-          WHERE tenant_id = $2 AND id = $3::uuid
-          RETURNING id, tenant_id, branch_id, opened_at, closed_at, opening_float_cents, closing_declared_cents
+             SET closed_at = NOW(),
+                 closing_cents = $1,
+                 expected_cents = $2,
+                 difference_cents = $3,
+                 status = 'closed'
+                 ${noteUpdate}
+           WHERE tenant_id = $4 AND id = $5::uuid
+           RETURNING id, tenant_id, branch_id, opened_at, closed_at,
+                     register_name, operator_name, opening_cents, closing_cents,
+                     expected_cents, difference_cents, status, notes
         `,
-        [Math.round(params.closingDeclaredCents), params.tenantId, params.cashSessionId],
+        [Math.round(params.closingCents), expected, diff, params.tenantId, params.sessionId, ...noteParams],
       )
-      const r = res.rows[0]
-      if (!r) return null
-      return {
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        openedAt: toIso(r.opened_at) as string,
-        closedAt: toIso(r.closed_at),
-        openingFloatCents: Number(r.opening_float_cents),
-        closingDeclaredCents: r.closing_declared_cents == null ? null : Number(r.closing_declared_cents),
-      }
+      return res.rows[0] ? this.mapCashSessionRow(res.rows[0]) : null
+    }) as unknown as Promise<CashSession | null>
+  }
+
+  async listCashSessions(params: { tenantId: string; branchId?: string; status?: 'open' | 'closed' | 'all' }): Promise<CashSession[]> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const conds: string[] = ['tenant_id = $1']
+      const values: unknown[] = [params.tenantId]
+      if (params.branchId) { conds.push(`branch_id = $${values.length + 1}::uuid`); values.push(params.branchId) }
+      if (params.status && params.status !== 'all') { conds.push(`status = $${values.length + 1}`); values.push(params.status) }
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, branch_id, opened_at, closed_at,
+                 register_name, operator_name, opening_cents, closing_cents,
+                 expected_cents, difference_cents, status, notes
+          FROM cash_sessions
+          WHERE ${conds.join(' AND ')}
+          ORDER BY opened_at DESC
+          LIMIT 200
+        `,
+        values,
+      )
+      return res.rows.map((r) => this.mapCashSessionRow(r))
     })
+  }
+
+  async getCashSession(params: { tenantId: string; sessionId: string }): Promise<CashSession | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, branch_id, opened_at, closed_at,
+                 register_name, operator_name, opening_cents, closing_cents,
+                 expected_cents, difference_cents, status, notes
+          FROM cash_sessions
+          WHERE tenant_id = $1 AND id = $2::uuid
+          LIMIT 1
+        `,
+        [params.tenantId, params.sessionId],
+      )
+      return res.rows[0] ? this.mapCashSessionRow(res.rows[0]) : null
+    })
+  }
+
+  async computeCashExpectedCents(params: { tenantId: string; sessionId: string }): Promise<number> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const sessionRes = await client.query(
+        `SELECT opening_cents FROM cash_sessions WHERE tenant_id = $1 AND id = $2::uuid`,
+        [params.tenantId, params.sessionId],
+      )
+      if (sessionRes.rows.length === 0) return 0
+      const movRes = await client.query(
+        `SELECT COALESCE(SUM(amount_cents), 0) AS total FROM cash_movements
+          WHERE tenant_id = $1 AND session_id = $2::uuid`,
+        [params.tenantId, params.sessionId],
+      )
+      return Number(sessionRes.rows[0].opening_cents) + Number(movRes.rows[0]?.total ?? 0)
+    })
+  }
+
+  private mapCashSessionRow(r: Record<string, unknown>): CashSession {
+    return {
+      id: String(r.id),
+      tenantId: String(r.tenant_id),
+      registerName: (r.register_name as string | null) ?? null,
+      operatorName: (r.operator_name as string | null) ?? null,
+      openingCents: Number(r.opening_cents),
+      closingCents: r.closing_cents == null ? null : Number(r.closing_cents),
+      expectedCents: r.expected_cents == null ? null : Number(r.expected_cents),
+      differenceCents: r.difference_cents == null ? null : Number(r.difference_cents),
+      status: (r.status as 'open' | 'closed') ?? 'open',
+      notes: (r.notes as string | null) ?? null,
+      openedAt: toIso(r.opened_at) as string,
+      closedAt: toIso(r.closed_at),
+    }
   }
 
   async addCashMovement(m: Omit<CashMovement, 'id' | 'createdAt'>): Promise<CashMovement> {
@@ -1266,54 +1476,68 @@ export class PostgresStore {
       const res = await client.query(
         `
           INSERT INTO cash_movements(
-            id, tenant_id, branch_id, cash_session_id, movement_type, amount_cents, ref_type, ref_id, created_by
+            id, tenant_id, branch_id, session_id, type, amount_cents,
+            reason, ref_type, ref_id, order_id, created_by
           )
-          VALUES ($1,$2,$3::uuid,$4::uuid,$5,$6,$7,$8::uuid,$9::uuid)
-          RETURNING id, tenant_id, branch_id, cash_session_id, movement_type, amount_cents, ref_type, ref_id, created_at, created_by
+          VALUES ($1, $2, $3::uuid, $4::uuid, $5, $6, $7, $8, $9::uuid, $10::uuid, $11::uuid)
+          RETURNING id, tenant_id, branch_id, session_id, type, amount_cents,
+                    reason, ref_type, ref_id, order_id, created_at, created_by
         `,
-        [id, m.tenantId, m.branchId, m.cashSessionId, m.movementType, m.amountCents, m.refType, m.refId, m.createdBy],
+        [
+          id,
+          m.tenantId,
+          m.branchId,
+          m.sessionId,
+          m.type,
+          Math.round(m.amountCents),
+          m.reason ?? null,
+          m.refType,
+          m.refId,
+          m.orderId,
+          m.createdBy,
+        ],
       )
-      const r = res.rows[0]
-      return {
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        cashSessionId: r.cash_session_id,
-        movementType: r.movement_type,
-        amountCents: Number(r.amount_cents),
-        refType: r.ref_type,
-        refId: r.ref_id,
-        createdAt: toIso(r.created_at) as string,
-        createdBy: r.created_by,
-      }
+      return this.mapCashMovementRow(res.rows[0])
     })
   }
 
-  async listCashMovements(params: { tenantId: string; branchId: string; cashSessionId: string }): Promise<CashMovement[]> {
+  async listCashMovements(params: { tenantId: string; sessionId?: string }): Promise<CashMovement[]> {
     return this.withTenantClient(params.tenantId, async (client) => {
+      const conds: string[] = ['tenant_id = $1']
+      const values: unknown[] = [params.tenantId]
+      if (params.sessionId) {
+        conds.push(`session_id = $${values.length + 1}::uuid`)
+        values.push(params.sessionId)
+      }
       const res = await client.query(
         `
-          SELECT id, tenant_id, branch_id, cash_session_id, movement_type, amount_cents, ref_type, ref_id, created_at, created_by
+          SELECT id, tenant_id, branch_id, session_id, type, amount_cents,
+                 reason, ref_type, ref_id, order_id, created_at, created_by
           FROM cash_movements
-          WHERE tenant_id = $1 AND branch_id = $2::uuid AND cash_session_id = $3::uuid
+          WHERE ${conds.join(' AND ')}
           ORDER BY created_at DESC
           LIMIT 300
         `,
-        [params.tenantId, params.branchId, params.cashSessionId],
+        values,
       )
-      return res.rows.map((r) => ({
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        cashSessionId: r.cash_session_id,
-        movementType: r.movement_type,
-        amountCents: Number(r.amount_cents),
-        refType: r.ref_type,
-        refId: r.ref_id,
-        createdAt: toIso(r.created_at) as string,
-        createdBy: r.created_by,
-      }))
+      return res.rows.map((r) => this.mapCashMovementRow(r))
     })
+  }
+
+  private mapCashMovementRow(r: Record<string, unknown>): CashMovement {
+    return {
+      id: String(r.id),
+      tenantId: String(r.tenant_id),
+      sessionId: String(r.session_id),
+      type: r.type as CashMovement['type'],
+      amountCents: Number(r.amount_cents),
+      reason: (r.reason as string | null) ?? null,
+      refType: (r.ref_type as CashMovement['refType']) ?? null,
+      refId: r.ref_id ? String(r.ref_id) : null,
+      orderId: r.order_id ? String(r.order_id) : null,
+      createdAt: toIso(r.created_at) as string,
+      createdBy: r.created_by ? String(r.created_by) : null,
+    }
   }
 
   async createFiscalDocument(params: Omit<FiscalDocument, 'id' | 'createdAt' | 'updatedAt'>): Promise<FiscalDocument> {
@@ -1321,51 +1545,59 @@ export class PostgresStore {
       const id = crypto.randomUUID()
       const res = await client.query(
         `
-          INSERT INTO fiscal_documents(id, tenant_id, branch_id, order_id, doc_type, status, error_message, updated_at)
-          VALUES ($1,$2,$3::uuid,$4::uuid,$5,$6,$7,NOW())
-          RETURNING id, tenant_id, branch_id, order_id, doc_type, status, error_message, created_at, updated_at
+          INSERT INTO fiscal_documents(
+            id, tenant_id, branch_id, order_id, doc_type, status,
+            error_message, numero, serie, access_key, protocol,
+            authorized_at, xml_url, pdf_url, total_cents, updated_at
+          )
+          VALUES ($1,$2,$3::uuid,$4::uuid,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,NOW())
+          RETURNING id, tenant_id, branch_id, order_id, doc_type, status,
+                    error_message, numero, serie, access_key, protocol,
+                    authorized_at, xml_url, pdf_url, total_cents,
+                    created_at, updated_at
         `,
-        [id, params.tenantId, params.branchId, params.orderId, params.docType, params.status, params.errorMessage],
+        [
+          id,
+          params.tenantId,
+          params.branchId,
+          params.orderId,
+          params.docType,
+          params.status,
+          params.errorMessage ?? null,
+          params.numero ?? null,
+          params.serie ?? null,
+          params.accessKey ?? null,
+          params.protocol ?? null,
+          params.authorizedAt ?? null,
+          params.xmlUrl ?? null,
+          params.pdfUrl ?? null,
+          params.totalCents ?? null,
+        ],
       )
-      const r = res.rows[0]
-      return {
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        orderId: r.order_id,
-        docType: r.doc_type,
-        status: r.status,
-        errorMessage: r.error_message,
-        createdAt: toIso(r.created_at) as string,
-        updatedAt: toIso(r.updated_at) as string,
-      }
+      return this.mapFiscalDocumentRow(res.rows[0])
     })
   }
 
-  async listFiscalDocuments(params: { tenantId: string; branchId: string; status?: FiscalDocument['status'] }): Promise<FiscalDocument[]> {
+  async listFiscalDocuments(params: { tenantId: string; branchId?: string; status?: FiscalDocument['status'] }): Promise<FiscalDocument[]> {
     return this.withTenantClient(params.tenantId, async (client) => {
+      const conds: string[] = ['tenant_id = $1']
+      const values: unknown[] = [params.tenantId]
+      if (params.branchId) { conds.push(`branch_id = $${values.length + 1}::uuid`); values.push(params.branchId) }
+      if (params.status) { conds.push(`status = $${values.length + 1}`); values.push(params.status) }
       const res = await client.query(
         `
-          SELECT id, tenant_id, branch_id, order_id, doc_type, status, error_message, created_at, updated_at
+          SELECT id, tenant_id, branch_id, order_id, doc_type, status,
+                 error_message, numero, serie, access_key, protocol,
+                 authorized_at, xml_url, pdf_url, total_cents,
+                 created_at, updated_at
           FROM fiscal_documents
-          WHERE tenant_id = $1 AND branch_id = $2::uuid
-            AND ($3::text IS NULL OR status = $3)
+          WHERE ${conds.join(' AND ')}
           ORDER BY created_at DESC
           LIMIT 200
         `,
-        [params.tenantId, params.branchId, params.status ?? null],
+        values,
       )
-      return res.rows.map((r) => ({
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        orderId: r.order_id,
-        docType: r.doc_type,
-        status: r.status,
-        errorMessage: r.error_message,
-        createdAt: toIso(r.created_at) as string,
-        updatedAt: toIso(r.updated_at) as string,
-      }))
+      return res.rows.map((r) => this.mapFiscalDocumentRow(r))
     })
   }
 
@@ -1373,26 +1605,17 @@ export class PostgresStore {
     return this.withTenantClient(params.tenantId, async (client) => {
       const res = await client.query(
         `
-          SELECT id, tenant_id, branch_id, order_id, doc_type, status, error_message, created_at, updated_at
+          SELECT id, tenant_id, branch_id, order_id, doc_type, status,
+                 error_message, numero, serie, access_key, protocol,
+                 authorized_at, xml_url, pdf_url, total_cents,
+                 created_at, updated_at
           FROM fiscal_documents
           WHERE tenant_id = $1 AND id = $2::uuid
           LIMIT 1
         `,
         [params.tenantId, params.fiscalDocumentId],
       )
-      const r = res.rows[0]
-      if (!r) return null
-      return {
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        orderId: r.order_id,
-        docType: r.doc_type,
-        status: r.status,
-        errorMessage: r.error_message,
-        createdAt: toIso(r.created_at) as string,
-        updatedAt: toIso(r.updated_at) as string,
-      }
+      return res.rows[0] ? this.mapFiscalDocumentRow(res.rows[0]) : null
     })
   }
 
@@ -1402,17 +1625,30 @@ export class PostgresStore {
     patch: Partial<FiscalDocument>
   }): Promise<FiscalDocument | null> {
     return this.withTenantClient(params.tenantId, async (client) => {
-      const nextStatus = params.patch.status ?? null
-      const nextError = params.patch.errorMessage ?? null
+      const p = params.patch
+      const fields: string[] = []
+      const values: unknown[] = []
+      let i = 1
+      if (p.status !== undefined) { fields.push(`status = $${i++}`); values.push(p.status) }
+      if (p.errorMessage !== undefined) { fields.push(`error_message = $${i++}`); values.push(p.errorMessage) }
+      if (p.numero !== undefined) { fields.push(`numero = $${i++}`); values.push(p.numero) }
+      if (p.serie !== undefined) { fields.push(`serie = $${i++}`); values.push(p.serie) }
+      if (p.accessKey !== undefined) { fields.push(`access_key = $${i++}`); values.push(p.accessKey) }
+      if (p.protocol !== undefined) { fields.push(`protocol = $${i++}`); values.push(p.protocol) }
+      if (p.authorizedAt !== undefined) { fields.push(`authorized_at = $${i++}`); values.push(p.authorizedAt) }
+      if (p.xmlUrl !== undefined) { fields.push(`xml_url = $${i++}`); values.push(p.xmlUrl) }
+      if (p.pdfUrl !== undefined) { fields.push(`pdf_url = $${i++}`); values.push(p.pdfUrl) }
+      if (p.totalCents !== undefined) { fields.push(`total_cents = $${i++}`); values.push(p.totalCents) }
+      if (fields.length === 0) {
+        return this.getFiscalDocument({ tenantId: params.tenantId, fiscalDocumentId: params.fiscalDocumentId })
+      }
+      fields.push(`updated_at = NOW()`)
+      values.push(params.tenantId)
+      values.push(params.fiscalDocumentId)
       await client.query(
-        `
-          UPDATE fiscal_documents
-          SET status = COALESCE($1, status),
-              error_message = COALESCE($2, error_message),
-              updated_at = NOW()
-          WHERE tenant_id = $3 AND id = $4::uuid
-        `,
-        [nextStatus, nextError, params.tenantId, params.fiscalDocumentId],
+        `UPDATE fiscal_documents SET ${fields.join(', ')}
+          WHERE tenant_id = $${i++} AND id = $${i}::uuid`,
+        values,
       )
       return this.getFiscalDocument({ tenantId: params.tenantId, fiscalDocumentId: params.fiscalDocumentId })
     })
@@ -1422,7 +1658,10 @@ export class PostgresStore {
     return this.withTenantClient(params.tenantId, async (client) => {
       const res = await client.query(
         `
-          SELECT id, tenant_id, branch_id, order_id, doc_type, status, error_message, created_at, updated_at
+          SELECT id, tenant_id, branch_id, order_id, doc_type, status,
+                 error_message, numero, serie, access_key, protocol,
+                 authorized_at, xml_url, pdf_url, total_cents,
+                 created_at, updated_at
           FROM fiscal_documents
           WHERE tenant_id = $1 AND status = 'PENDING'
           ORDER BY created_at ASC
@@ -1430,55 +1669,410 @@ export class PostgresStore {
         `,
         [params.tenantId],
       )
-      return res.rows.map((r) => ({
-        id: r.id,
-        tenantId: r.tenant_id,
-        branchId: r.branch_id,
-        orderId: r.order_id,
-        docType: r.doc_type,
-        status: r.status,
-        errorMessage: r.error_message,
-        createdAt: toIso(r.created_at) as string,
-        updatedAt: toIso(r.updated_at) as string,
-      }))
+      return res.rows.map((r) => this.mapFiscalDocumentRow(r))
     })
   }
 
-  // ===== Categorias — implementação Postgres (stub) =====
-  // NOTA: implementação completa requer migration `categories`. Por enquanto,
-  // mantemos compatibilidade de tipo (lança erro explícito se chamado com
-  // STORE_BACKEND=postgres). O backend memory é o default e tem a impl real.
-  async listCategories(_params: { tenantId: string; includeArchived?: boolean }): Promise<Category[]> {
-    throw new Error('PostgresStore: listCategories não implementado — rode migration 0003 ou use STORE_BACKEND=memory')
+  private mapFiscalDocumentRow(r: Record<string, unknown>): FiscalDocument {
+    return {
+      id: String(r.id),
+      tenantId: String(r.tenant_id),
+      branchId: String(r.branch_id),
+      orderId: r.order_id ? String(r.order_id) : null,
+      docType: r.doc_type as FiscalDocument['docType'],
+      status: r.status as FiscalDocument['status'],
+      errorMessage: (r.error_message as string | null) ?? null,
+      numero: (r.numero as string | null) ?? null,
+      serie: (r.serie as string | null) ?? null,
+      accessKey: (r.access_key as string | null) ?? null,
+      protocol: (r.protocol as string | null) ?? null,
+      authorizedAt: toIso(r.authorized_at),
+      xmlUrl: (r.xml_url as string | null) ?? null,
+      pdfUrl: (r.pdf_url as string | null) ?? null,
+      totalCents: r.total_cents == null ? null : Number(r.total_cents),
+      createdAt: toIso(r.created_at) as string,
+      updatedAt: toIso(r.updated_at) as string,
+    }
   }
-  async getCategory(_params: { tenantId: string; categoryId: string }): Promise<Category | null> {
-    throw new Error('PostgresStore: getCategory não implementado')
+
+  // ===== Categorias — implementação Postgres =====
+  // ID determinístico da categoria "Sem categoria" (per-tenant). Usado pelo seed
+  // e por `ensureSystemCategory` para criar a categoria de sistema idempotentemente.
+  private static readonly SYSTEM_CATEGORY_SLUG = '__system_uncategorized__'
+
+  /**
+   * Garante que existe uma categoria de sistema "Sem categoria" para o tenant.
+   * Idempotente: chamada múltiplas vezes não duplica.
+   *
+   * SECURITY: a categoria é criada com is_system=true e position=-1 para que
+   * sempre apareça por último em listagens ordenadas.
+   */
+  private async ensureSystemCategory(tenantId: string, client: PoolClient): Promise<string> {
+    const systemId = `${PostgresStore.SYSTEM_CATEGORY_SLUG}-${tenantId}`
+    await client.query(
+      `
+        INSERT INTO categories(id, tenant_id, name, description, color, icon, position, is_system, archived_at)
+        VALUES ($1, $2, 'Sem categoria', 'Itens sem categoria definida', '#64748b', 'Package', -1, true, NULL)
+        ON CONFLICT (id) DO NOTHING
+      `,
+      [systemId, tenantId],
+    )
+    return systemId
   }
-  async getSystemCategoryId(_params: { tenantId: string }): Promise<string | null> {
-    throw new Error('PostgresStore: getSystemCategoryId não implementado')
+
+  private mapCategoryRow(r: Record<string, unknown>): Category {
+    return {
+      id: String(r.id),
+      tenantId: String(r.tenant_id),
+      name: String(r.name),
+      description: (r.description as string | null) ?? null,
+      color: (r.color as string | null) ?? null,
+      icon: (r.icon as string | null) ?? null,
+      position: Number(r.position ?? 0),
+      isSystem: Boolean(r.is_system),
+      archivedAt: toIso(r.archived_at),
+      createdAt: toIso(r.created_at) as string,
+      updatedAt: toIso(r.updated_at) as string,
+    }
   }
-  async createCategory(_params: { tenantId: string; name: string; description?: string | null; color?: string | null; icon?: string | null; createdBy: string }): Promise<Category> {
-    throw new Error('PostgresStore: createCategory não implementado')
+
+  async listCategories(params: { tenantId: string; includeArchived?: boolean }): Promise<Category[]> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      await this.ensureSystemCategory(params.tenantId, client)
+      const archived = params.includeArchived ? '' : 'AND archived_at IS NULL'
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, name, description, color, icon, position, is_system,
+                 archived_at, created_at, updated_at
+          FROM categories
+          WHERE tenant_id = $1 ${archived}
+          ORDER BY is_system ASC, position ASC, lower(name) ASC
+        `,
+        [params.tenantId],
+      )
+      return res.rows.map((r) => this.mapCategoryRow(r))
+    })
   }
-  async updateCategory(_params: { tenantId: string; categoryId: string; patch: Partial<Pick<Category, 'name' | 'description' | 'color' | 'icon' | 'position'>>; updatedBy: string }): Promise<Category | null> {
-    throw new Error('PostgresStore: updateCategory não implementado')
+
+  async getCategory(params: { tenantId: string; categoryId: string }): Promise<Category | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      await this.ensureSystemCategory(params.tenantId, client)
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, name, description, color, icon, position, is_system,
+                 archived_at, created_at, updated_at
+          FROM categories
+          WHERE tenant_id = $1 AND id = $2
+          LIMIT 1
+        `,
+        [params.tenantId, params.categoryId],
+      )
+      const r = res.rows[0]
+      return r ? this.mapCategoryRow(r) : null
+    })
   }
-  async archiveCategory(_params: { tenantId: string; categoryId: string; updatedBy: string }): Promise<Category | null> {
-    throw new Error('PostgresStore: archiveCategory não implementado')
+
+  async getSystemCategoryId(params: { tenantId: string }): Promise<string | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const systemId = await this.ensureSystemCategory(params.tenantId, client)
+      return systemId
+    })
   }
-  async restoreCategory(_params: { tenantId: string; categoryId: string; updatedBy: string }): Promise<Category | null> {
-    throw new Error('PostgresStore: restoreCategory não implementado')
+
+  async createCategory(params: {
+    tenantId: string
+    name: string
+    description?: string | null
+    color?: string | null
+    icon?: string | null
+    createdBy: string
+  }): Promise<Category> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const name = params.name.trim()
+      if (!name) throw new Error('Nome da categoria é obrigatório')
+      if (name.length > 80) throw new Error('Nome da categoria muito longo (máx 80)')
+
+      const client = tx.client as PoolClient
+      await this.ensureSystemCategory(params.tenantId, client)
+
+      // Unicidade: case-insensitive, não-arquivada
+      const dup = await client.query(
+        `SELECT id FROM categories WHERE tenant_id = $1 AND lower(name) = lower($2) AND archived_at IS NULL LIMIT 1`,
+        [params.tenantId, name],
+      )
+      if (dup.rows.length > 0) {
+        throw new Error(`Já existe uma categoria com o nome "${name}"`)
+      }
+
+      // Próxima posição (max position + 1, apenas não-sistema não-arquivada)
+      const posRes = await client.query(
+        `SELECT COALESCE(MAX(position), 0) AS max_pos
+           FROM categories
+          WHERE tenant_id = $1 AND is_system = false AND archived_at IS NULL`,
+        [params.tenantId],
+      )
+      const nextPos = Number(posRes.rows[0]?.max_pos ?? 0) + 1
+
+      const id = crypto.randomUUID()
+      const res = await client.query(
+        `
+          INSERT INTO categories(id, tenant_id, name, description, color, icon, position, is_system)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, false)
+          RETURNING id, tenant_id, name, description, color, icon, position, is_system,
+                    archived_at, created_at, updated_at
+        `,
+        [id, params.tenantId, name, params.description ?? null, params.color ?? null, params.icon ?? null, nextPos],
+      )
+      return this.mapCategoryRow(res.rows[0])
+    }) as unknown as Promise<Category>
   }
-  async deleteCategory(_params: { tenantId: string; categoryId: string; fallbackCategoryId: string | null; updatedBy: string }): Promise<{ deletedId: string; movedItems: number }> {
-    throw new Error('PostgresStore: deleteCategory não implementado')
+
+  async updateCategory(params: {
+    tenantId: string
+    categoryId: string
+    patch: Partial<Pick<Category, 'name' | 'description' | 'color' | 'icon' | 'position'>>
+    updatedBy: string
+  }): Promise<Category | null> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      const cur = await client.query(
+        `SELECT * FROM categories WHERE tenant_id = $1 AND id = $2 LIMIT 1`,
+        [params.tenantId, params.categoryId],
+      )
+      const row = cur.rows[0]
+      if (!row) return null
+
+      const isSystem = Boolean(row.is_system)
+      const fields: string[] = []
+      const values: unknown[] = []
+      let i = 1
+      const p = params.patch
+
+      // Categoria de sistema: nome e posição travados. Só descrição/cor/ícone.
+      if (!isSystem) {
+        if (p.name !== undefined) {
+          const name = String(p.name).trim()
+          if (!name) throw new Error('Nome da categoria é obrigatório')
+          if (name.length > 80) throw new Error('Nome da categoria muito longo (máx 80)')
+          // Unicidade
+          const dup = await client.query(
+            `SELECT id FROM categories
+              WHERE tenant_id = $1 AND id <> $2 AND lower(name) = lower($3) AND archived_at IS NULL
+              LIMIT 1`,
+            [params.tenantId, params.categoryId, name],
+          )
+          if (dup.rows.length > 0) throw new Error(`Já existe uma categoria com o nome "${name}"`)
+          fields.push(`name = $${i++}`)
+          values.push(name)
+        }
+        if (p.position !== undefined) {
+          fields.push(`position = $${i++}`)
+          values.push(p.position)
+        }
+      }
+      if (p.description !== undefined) {
+        fields.push(`description = $${i++}`)
+        values.push(p.description)
+      }
+      if (p.color !== undefined) {
+        fields.push(`color = $${i++}`)
+        values.push(p.color)
+      }
+      if (p.icon !== undefined) {
+        fields.push(`icon = $${i++}`)
+        values.push(p.icon)
+      }
+
+      if (fields.length === 0) {
+        // nada para atualizar — retorna atual
+        return this.mapCategoryRow(row)
+      }
+
+      fields.push(`updated_at = NOW()`)
+      values.push(params.tenantId, params.categoryId)
+      const res = await client.query(
+        `UPDATE categories SET ${fields.join(', ')}
+          WHERE tenant_id = $${i++}::uuid AND id = $${i}::uuid
+          RETURNING id, tenant_id, name, description, color, icon, position, is_system,
+                    archived_at, created_at, updated_at`,
+        values,
+      )
+      return this.mapCategoryRow(res.rows[0])
+    }) as unknown as Promise<Category | null>
   }
-  async reorderCategories(_params: { tenantId: string; orderedIds: string[]; updatedBy: string }): Promise<Category[]> {
-    throw new Error('PostgresStore: reorderCategories não implementado')
+
+  async archiveCategory(params: { tenantId: string; categoryId: string; updatedBy: string }): Promise<Category | null> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      const cur = await client.query(
+        `SELECT is_system, archived_at FROM categories WHERE tenant_id = $1 AND id = $2 LIMIT 1`,
+        [params.tenantId, params.categoryId],
+      )
+      const row = cur.rows[0]
+      if (!row) return null
+      if (row.is_system) throw new Error('Categoria padrão do sistema não pode ser arquivada')
+      if (row.archived_at) {
+        // já arquivada — retorna atual
+        const full = await client.query(
+          `SELECT * FROM categories WHERE tenant_id = $1 AND id = $2`,
+          [params.tenantId, params.categoryId],
+        )
+        return this.mapCategoryRow(full.rows[0])
+      }
+      const res = await client.query(
+        `UPDATE categories SET archived_at = NOW(), updated_at = NOW()
+          WHERE tenant_id = $1 AND id = $2
+          RETURNING id, tenant_id, name, description, color, icon, position, is_system,
+                    archived_at, created_at, updated_at`,
+        [params.tenantId, params.categoryId],
+      )
+      return this.mapCategoryRow(res.rows[0])
+    }) as unknown as Promise<Category | null>
   }
-  async bulkMoveProducts(_params: { tenantId: string; productIds: string[]; targetCategoryId: string | null; updatedBy: string }): Promise<number> {
-    throw new Error('PostgresStore: bulkMoveProducts não implementado')
+
+  async restoreCategory(params: { tenantId: string; categoryId: string; updatedBy: string }): Promise<Category | null> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      const res = await client.query(
+        `UPDATE categories SET archived_at = NULL, updated_at = NOW()
+          WHERE tenant_id = $1 AND id = $2
+          RETURNING id, tenant_id, name, description, color, icon, position, is_system,
+                    archived_at, created_at, updated_at`,
+        [params.tenantId, params.categoryId],
+      )
+      return res.rows[0] ? this.mapCategoryRow(res.rows[0]) : null
+    }) as unknown as Promise<Category | null>
   }
-  async updateProduct(params: { tenantId: string; productId: string; patch: Partial<Pick<Product, 'name' | 'baseUnit' | 'categoryId' | 'active' | 'sku' | 'averageCostCents'>> }): Promise<Product | null> {
+
+  async deleteCategory(params: {
+    tenantId: string
+    categoryId: string
+    fallbackCategoryId: string | null
+    updatedBy: string
+  }): Promise<{ deletedId: string; movedItems: number }> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      const cur = await client.query(
+        `SELECT is_system FROM categories WHERE tenant_id = $1 AND id = $2 LIMIT 1`,
+        [params.tenantId, params.categoryId],
+      )
+      const row = cur.rows[0]
+      if (!row) throw new Error('Categoria não encontrada')
+      if (row.is_system) throw new Error('Categoria padrão do sistema não pode ser excluída')
+
+      // Regra: pelo menos 1 categoria não-arquivada e não-sistema deve restar
+      const activeNonSystem = await client.query(
+        `SELECT COUNT(*)::int AS n
+           FROM categories
+          WHERE tenant_id = $1 AND id <> $2 AND is_system = false AND archived_at IS NULL`,
+        [params.tenantId, params.categoryId],
+      )
+      if (Number(activeNonSystem.rows[0]?.n ?? 0) === 0) {
+        throw new Error('Não é possível excluir a única categoria restante. Crie outra antes.')
+      }
+
+      // Resolve fallback (null = "Sem categoria" = categoria de sistema)
+      let fallbackId: string
+      if (params.fallbackCategoryId === null) {
+        fallbackId = await this.ensureSystemCategory(params.tenantId, client)
+      } else {
+        const fb = await client.query(
+          `SELECT id FROM categories WHERE tenant_id = $1 AND id = $2 LIMIT 1`,
+          [params.tenantId, params.fallbackCategoryId],
+        )
+        if (fb.rows.length === 0) throw new Error('Categoria de fallback inválida')
+        fallbackId = String(fb.rows[0].id)
+      }
+
+      // Move produtos para o fallback
+      const movRes = await client.query(
+        `UPDATE products SET category_id = $1 WHERE tenant_id = $2 AND category_id = $3`,
+        [fallbackId, params.tenantId, params.categoryId],
+      )
+      const movedItems = movRes.rowCount ?? 0
+
+      // Deleta categoria
+      await client.query(`DELETE FROM categories WHERE tenant_id = $1 AND id = $2`, [
+        params.tenantId,
+        params.categoryId,
+      ])
+      return { deletedId: params.categoryId, movedItems }
+    }) as unknown as Promise<{ deletedId: string; movedItems: number }>
+  }
+
+  async reorderCategories(params: { tenantId: string; orderedIds: string[]; updatedBy: string }): Promise<Category[]> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      let pos = 0
+      for (const id of params.orderedIds) {
+        await client.query(
+          `UPDATE categories SET position = $1, updated_at = NOW()
+            WHERE tenant_id = $2 AND id = $3 AND is_system = false`,
+          [pos++, params.tenantId, id],
+        )
+      }
+      const all = await this.listCategories({ tenantId: params.tenantId, includeArchived: true })
+      return all
+    }) as unknown as Promise<Category[]>
+  }
+
+  async bulkMoveProducts(params: {
+    tenantId: string
+    productIds: string[]
+    targetCategoryId: string | null
+    updatedBy: string
+  }): Promise<number> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      let targetId: string
+      if (params.targetCategoryId === null) {
+        targetId = await this.ensureSystemCategory(params.tenantId, client)
+      } else {
+        const cat = await client.query(
+          `SELECT id FROM categories
+            WHERE tenant_id = $1 AND id = $2 AND archived_at IS NULL
+            LIMIT 1`,
+          [params.tenantId, params.targetCategoryId],
+        )
+        if (cat.rows.length === 0) throw new Error('Categoria destino inválida ou arquivada')
+        targetId = String(cat.rows[0].id)
+      }
+      if (params.productIds.length === 0) return 0
+      const res = await client.query(
+        `UPDATE products SET category_id = $1
+          WHERE tenant_id = $2 AND id = ANY($3::uuid[])`,
+        [targetId, params.tenantId, params.productIds],
+      )
+      return res.rowCount ?? 0
+    }) as unknown as Promise<number>
+  }
+
+  async countProductsByCategory(params: { tenantId: string; categoryId: string | null }): Promise<number> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      // null = "Sem categoria" = categoria de sistema
+      if (params.categoryId === null) {
+        const systemId = await this.ensureSystemCategory(params.tenantId, client)
+        const res = await client.query(
+          `SELECT COUNT(*)::int AS n FROM products
+            WHERE tenant_id = $1 AND active = true AND category_id = $2`,
+          [params.tenantId, systemId],
+        )
+        return Number(res.rows[0]?.n ?? 0)
+      }
+      const res = await client.query(
+        `SELECT COUNT(*)::int AS n FROM products
+          WHERE tenant_id = $1 AND active = true AND category_id = $2`,
+        [params.tenantId, params.categoryId],
+      )
+      return Number(res.rows[0]?.n ?? 0)
+    })
+  }
+
+  async updateProduct(params: {
+    tenantId: string
+    productId: string
+    patch: Partial<Pick<Product, 'name' | 'baseUnit' | 'categoryId' | 'active' | 'sku' | 'averageCostCents'>>
+  }): Promise<Product | null> {
     return this.withTenantClient(params.tenantId, async (client) => {
       const p = params.patch
       // monta UPDATE dinâmico
@@ -1493,13 +2087,18 @@ export class PostgresStore {
       if (p.averageCostCents !== undefined) { fields.push(`average_cost_cents = $${i++}`); values.push(p.averageCostCents) }
       if (fields.length === 0) {
         // nada a atualizar — só retorna atual
-        const res = await client.query(`SELECT * FROM products WHERE tenant_id = $1 AND id = $2::uuid`, [params.tenantId, params.productId])
+        const res = await client.query(
+          `SELECT * FROM products WHERE tenant_id = $1 AND id = $2::uuid`,
+          [params.tenantId, params.productId],
+        )
         return res.rows[0] ? this.mapProduct(res.rows[0]) : null
       }
       values.push(params.tenantId)
       values.push(params.productId)
       const res = await client.query(
-        `UPDATE products SET ${fields.join(', ')} WHERE tenant_id = $${i++} AND id = $${i}::uuid RETURNING *`,
+        `UPDATE products SET ${fields.join(', ')}
+          WHERE tenant_id = $${i++} AND id = $${i}::uuid
+          RETURNING *`,
         values,
       )
       return res.rows[0] ? this.mapProduct(res.rows[0]) : null
@@ -1519,7 +2118,445 @@ export class PostgresStore {
       createdAt: String(row.created_at),
     }
   }
-  async countProductsByCategory(_params: { tenantId: string; categoryId: string | null }): Promise<number> {
-    throw new Error('PostgresStore: countProductsByCategory não implementado')
+
+  // ===== Suppliers =====
+  private mapSupplierRow(r: Record<string, unknown>): Supplier {
+    return {
+      id: String(r.id),
+      tenantId: String(r.tenant_id),
+      name: String(r.name),
+      document: (r.document as string | null) ?? null,
+      email: (r.email as string | null) ?? null,
+      phone: (r.phone as string | null) ?? null,
+      contactName: (r.contact_name as string | null) ?? null,
+      address: (r.address as string | null) ?? null,
+      city: (r.city as string | null) ?? null,
+      state: (r.state as string | null) ?? null,
+      zip: (r.zip as string | null) ?? null,
+      paymentTerms: (r.payment_terms as string | null) ?? null,
+      leadTimeDays: r.lead_time_days == null ? null : Number(r.lead_time_days),
+      notes: (r.notes as string | null) ?? null,
+      active: Boolean(r.active),
+      createdAt: toIso(r.created_at) as string,
+      updatedAt: toIso(r.updated_at) as string,
+    }
+  }
+
+  async listSuppliers(params: { tenantId: string; query?: string; includeArchived?: boolean }): Promise<Supplier[]> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const archived = params.includeArchived ? '' : 'AND active = true'
+      const q = params.query?.trim().toLowerCase()
+      const like = q ? `%${q}%` : null
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, name, document, email, phone, contact_name, address,
+                 city, state, zip, payment_terms, lead_time_days, notes, active,
+                 created_at, updated_at
+          FROM suppliers
+          WHERE tenant_id = $1 ${archived}
+            AND ($2::text IS NULL OR lower(name) LIKE $2 OR lower(coalesce(document, '')) LIKE $2)
+          ORDER BY lower(name) ASC
+          LIMIT 200
+        `,
+        [params.tenantId, like],
+      )
+      return res.rows.map((r) => this.mapSupplierRow(r))
+    })
+  }
+
+  async getSupplier(params: { tenantId: string; supplierId: string }): Promise<Supplier | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const res = await client.query(
+        `
+          SELECT id, tenant_id, name, document, email, phone, contact_name, address,
+                 city, state, zip, payment_terms, lead_time_days, notes, active,
+                 created_at, updated_at
+          FROM suppliers WHERE tenant_id = $1 AND id = $2::uuid LIMIT 1
+        `,
+        [params.tenantId, params.supplierId],
+      )
+      return res.rows[0] ? this.mapSupplierRow(res.rows[0]) : null
+    })
+  }
+
+  async createSupplier(params: Omit<Supplier, 'id' | 'createdAt' | 'updatedAt'>): Promise<Supplier> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const name = params.name.trim()
+      if (!name) throw new Error('Nome do fornecedor é obrigatório')
+      const dup = await client.query(
+        `SELECT id FROM suppliers WHERE tenant_id = $1 AND lower(name) = lower($2) AND active = true LIMIT 1`,
+        [params.tenantId, name],
+      )
+      if (dup.rows.length > 0) throw new Error(`Já existe um fornecedor com o nome "${name}"`)
+      const id = crypto.randomUUID()
+      const res = await client.query(
+        `
+          INSERT INTO suppliers(
+            id, tenant_id, name, document, email, phone, contact_name, address,
+            city, state, zip, payment_terms, lead_time_days, notes, active
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
+          RETURNING id, tenant_id, name, document, email, phone, contact_name, address,
+                    city, state, zip, payment_terms, lead_time_days, notes, active,
+                    created_at, updated_at
+        `,
+        [
+          id, params.tenantId, name, params.document ?? null, params.email ?? null,
+          params.phone ?? null, params.contactName ?? null, params.address ?? null,
+          params.city ?? null, params.state ?? null, params.zip ?? null,
+          params.paymentTerms ?? null, params.leadTimeDays ?? null, params.notes ?? null,
+          params.active,
+        ],
+      )
+      return this.mapSupplierRow(res.rows[0])
+    })
+  }
+
+  async updateSupplier(params: { tenantId: string; supplierId: string; patch: Partial<Omit<Supplier, 'id' | 'tenantId' | 'createdAt'>> }): Promise<Supplier | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const p = params.patch
+      const fields: string[] = []
+      const values: unknown[] = []
+      let i = 1
+      if (p.name !== undefined) {
+        const name = String(p.name).trim()
+        if (!name) throw new Error('Nome do fornecedor é obrigatório')
+        const dup = await client.query(
+          `SELECT id FROM suppliers WHERE tenant_id = $1 AND id <> $2 AND lower(name) = lower($3) AND active = true LIMIT 1`,
+          [params.tenantId, params.supplierId, name],
+        )
+        if (dup.rows.length > 0) throw new Error(`Já existe um fornecedor com o nome "${name}"`)
+        fields.push(`name = $${i++}`); values.push(name)
+      }
+      if (p.document !== undefined) { fields.push(`document = $${i++}`); values.push(p.document) }
+      if (p.email !== undefined) { fields.push(`email = $${i++}`); values.push(p.email) }
+      if (p.phone !== undefined) { fields.push(`phone = $${i++}`); values.push(p.phone) }
+      if (p.contactName !== undefined) { fields.push(`contact_name = $${i++}`); values.push(p.contactName) }
+      if (p.address !== undefined) { fields.push(`address = $${i++}`); values.push(p.address) }
+      if (p.city !== undefined) { fields.push(`city = $${i++}`); values.push(p.city) }
+      if (p.state !== undefined) { fields.push(`state = $${i++}`); values.push(p.state) }
+      if (p.zip !== undefined) { fields.push(`zip = $${i++}`); values.push(p.zip) }
+      if (p.paymentTerms !== undefined) { fields.push(`payment_terms = $${i++}`); values.push(p.paymentTerms) }
+      if (p.leadTimeDays !== undefined) { fields.push(`lead_time_days = $${i++}`); values.push(p.leadTimeDays) }
+      if (p.notes !== undefined) { fields.push(`notes = $${i++}`); values.push(p.notes) }
+      if (p.active !== undefined) { fields.push(`active = $${i++}`); values.push(p.active) }
+      if (fields.length === 0) {
+        return this.getSupplier({ tenantId: params.tenantId, supplierId: params.supplierId })
+      }
+      fields.push(`updated_at = NOW()`)
+      values.push(params.tenantId); values.push(params.supplierId)
+      await client.query(
+        `UPDATE suppliers SET ${fields.join(', ')} WHERE tenant_id = $${i++} AND id = $${i}::uuid`,
+        values,
+      )
+      return this.getSupplier({ tenantId: params.tenantId, supplierId: params.supplierId })
+    })
+  }
+
+  async archiveSupplier(params: { tenantId: string; supplierId: string }): Promise<Supplier | null> {
+    return this.updateSupplier({ tenantId: params.tenantId, supplierId: params.supplierId, patch: { active: false } })
+  }
+
+  async restoreSupplier(params: { tenantId: string; supplierId: string }): Promise<Supplier | null> {
+    return this.updateSupplier({ tenantId: params.tenantId, supplierId: params.supplierId, patch: { active: true } })
+  }
+
+  async deleteSupplier(params: { tenantId: string; supplierId: string }): Promise<{ deletedId: string }> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      // Regra: bloqueia se houver pedidos de compra
+      const usage = await client.query(
+        `SELECT COUNT(*)::int AS n FROM purchase_orders WHERE tenant_id = $1 AND supplier_id = $2`,
+        [params.tenantId, params.supplierId],
+      )
+      if (Number(usage.rows[0]?.n ?? 0) > 0) {
+        throw new Error('Fornecedor possui pedidos de compra. Arquive-o em vez de excluir.')
+      }
+      await client.query(`DELETE FROM suppliers WHERE tenant_id = $1 AND id = $2::uuid`, [params.tenantId, params.supplierId])
+      return { deletedId: params.supplierId }
+    })
+  }
+
+  // ===== Purchase Orders =====
+  private mapPurchaseOrderRow(r: Record<string, unknown>, items: PurchaseOrderItem[]): PurchaseOrder {
+    return {
+      id: String(r.id),
+      tenantId: String(r.tenant_id),
+      supplierId: String(r.supplier_id),
+      supplierName: String(r.supplier_name),
+      status: r.status as PurchaseOrder['status'],
+      items,
+      totalCents: Number(r.total_cents),
+      expectedDate: (r.expected_date as string | null) ?? null,
+      notes: (r.notes as string | null) ?? null,
+      createdAt: toIso(r.created_at) as string,
+      updatedAt: toIso(r.updated_at) as string,
+      receivedAt: toIso(r.received_at),
+      receivedBy: r.received_by ? String(r.received_by) : null,
+      createdBy: String(r.created_by),
+    }
+  }
+
+  private mapPurchaseOrderItemRow(r: Record<string, unknown>): PurchaseOrderItem {
+    return {
+      productId: String(r.product_id),
+      productName: String(r.product_name),
+      sku: String(r.sku),
+      unitCode: String(r.unit_code),
+      quantity: Number(r.quantity),
+      unitCostCents: Number(r.unit_cost_cents),
+      totalCents: Number(r.total_cents),
+    }
+  }
+
+  async listPurchaseOrders(params: { tenantId: string; status?: 'DRAFT' | 'SENT' | 'CONFIRMED' | 'RECEIVED' | 'CANCELED' | 'all'; supplierId?: string }): Promise<PurchaseOrder[]> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const conds: string[] = ['po.tenant_id = $1']
+      const values: unknown[] = [params.tenantId]
+      if (params.status && params.status !== 'all') { conds.push(`po.status = $${values.length + 1}`); values.push(params.status) }
+      if (params.supplierId) { conds.push(`po.supplier_id = $${values.length + 1}::uuid`); values.push(params.supplierId) }
+      const ordersRes = await client.query(
+        `
+          SELECT po.id, po.tenant_id, po.supplier_id, po.supplier_name, po.status,
+                 po.total_cents, po.expected_date, po.notes, po.created_at, po.updated_at,
+                 po.received_at, po.received_by, po.created_by
+          FROM purchase_orders po
+          WHERE ${conds.join(' AND ')}
+          ORDER BY po.created_at DESC
+          LIMIT 200
+        `,
+        values,
+      )
+      if (ordersRes.rows.length === 0) return []
+      const ids = ordersRes.rows.map((r) => String(r.id))
+      const itemsRes = await client.query(
+        `SELECT tenant_id, purchase_order_id, product_id, product_name, sku, unit_code,
+                quantity, unit_cost_cents, total_cents
+         FROM purchase_order_items
+         WHERE tenant_id = $1 AND purchase_order_id = ANY($2::uuid[])
+         ORDER BY purchase_order_id, sku`,
+        [params.tenantId, ids],
+      )
+      const itemsByOrder = new Map<string, PurchaseOrderItem[]>()
+      for (const r of itemsRes.rows) {
+        const list = itemsByOrder.get(String(r.purchase_order_id)) ?? []
+        list.push(this.mapPurchaseOrderItemRow(r))
+        itemsByOrder.set(String(r.purchase_order_id), list)
+      }
+      return ordersRes.rows.map((r) => this.mapPurchaseOrderRow(r, itemsByOrder.get(String(r.id)) ?? []))
+    })
+  }
+
+  async getPurchaseOrder(params: { tenantId: string; orderId: string }): Promise<PurchaseOrder | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const orderRes = await client.query(
+        `
+          SELECT id, tenant_id, supplier_id, supplier_name, status, total_cents, expected_date, notes,
+                 created_at, updated_at, received_at, received_by, created_by
+          FROM purchase_orders WHERE tenant_id = $1 AND id = $2::uuid LIMIT 1
+        `,
+        [params.tenantId, params.orderId],
+      )
+      if (orderRes.rows.length === 0) return null
+      const itemsRes = await client.query(
+        `SELECT tenant_id, purchase_order_id, product_id, product_name, sku, unit_code,
+                quantity, unit_cost_cents, total_cents
+         FROM purchase_order_items WHERE tenant_id = $1 AND purchase_order_id = $2::uuid`,
+        [params.tenantId, params.orderId],
+      )
+      return this.mapPurchaseOrderRow(orderRes.rows[0], itemsRes.rows.map((r) => this.mapPurchaseOrderItemRow(r)))
+    })
+  }
+
+  async createPurchaseOrder(
+    params: Omit<PurchaseOrder, 'id' | 'createdAt' | 'updatedAt' | 'totalCents' | 'receivedAt' | 'receivedBy' | 'supplierName'> & {
+      items: Array<Omit<PurchaseOrderItem, 'productName' | 'sku' | 'totalCents'>>
+    },
+  ): Promise<PurchaseOrder> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      // Carrega supplier para snapshot
+      const sup = await client.query(
+        `SELECT name FROM suppliers WHERE tenant_id = $1 AND id = $2::uuid LIMIT 1`,
+        [params.tenantId, params.supplierId],
+      )
+      if (sup.rows.length === 0) throw new Error('Fornecedor não encontrado')
+
+      // Carrega produtos para snapshot
+      const productIds = params.items.map((it) => it.productId)
+      const productsRes = await client.query(
+        `SELECT id, name, sku FROM products WHERE tenant_id = $1 AND id = ANY($2::uuid[])`,
+        [params.tenantId, productIds],
+      )
+      const productById = new Map(productsRes.rows.map((r) => [String(r.id), { name: String(r.name), sku: String(r.sku) }]))
+      for (const it of params.items) {
+        if (!productById.has(it.productId)) {
+          throw new Error(`Produto ${it.productId} não encontrado`)
+        }
+      }
+
+      // totalCents
+      const totalCents = params.items.reduce((acc, it) => acc + it.unitCostCents * it.quantity, 0)
+
+      const id = crypto.randomUUID()
+      const orderRes = await client.query(
+        `
+          INSERT INTO purchase_orders(
+            id, tenant_id, supplier_id, supplier_name, status, total_cents,
+            expected_date, notes, created_by
+          ) VALUES ($1, $2, $3::uuid, $4, $5, $6, $7, $8, $9::uuid)
+          RETURNING id, tenant_id, supplier_id, supplier_name, status, total_cents,
+                    expected_date, notes, created_at, updated_at,
+                    received_at, received_by, created_by
+        `,
+        [
+          id, params.tenantId, params.supplierId, String(sup.rows[0].name), params.status,
+          totalCents, params.expectedDate ?? null, params.notes ?? null, params.createdBy,
+        ],
+      )
+
+      // Insere items com snapshot
+      for (const it of params.items) {
+        const p = productById.get(it.productId)!
+        const total = it.unitCostCents * it.quantity
+        await client.query(
+          `
+            INSERT INTO purchase_order_items(
+              tenant_id, purchase_order_id, product_id, product_name, sku,
+              unit_code, quantity, unit_cost_cents, total_cents
+            ) VALUES ($1, $2::uuid, $3::uuid, $4, $5, $6, $7, $8, $9)
+          `,
+          [params.tenantId, id, it.productId, p.name, p.sku, it.unitCode, it.quantity, it.unitCostCents, total],
+        )
+      }
+      // Retorna com items
+      const items: PurchaseOrderItem[] = params.items.map((it) => {
+        const p = productById.get(it.productId)!
+        return {
+          productId: it.productId,
+          productName: p.name,
+          sku: p.sku,
+          unitCode: it.unitCode,
+          quantity: it.quantity,
+          unitCostCents: it.unitCostCents,
+          totalCents: it.unitCostCents * it.quantity,
+        }
+      })
+      return this.mapPurchaseOrderRow(orderRes.rows[0], items)
+    }) as unknown as Promise<PurchaseOrder>
+  }
+
+  async updatePurchaseOrderStatus(params: {
+    tenantId: string
+    orderId: string
+    status: PurchaseOrder['status']
+    expectedDate?: string | null
+    notes?: string | null
+    receivedBy?: string | null
+  }): Promise<PurchaseOrder | null> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const fields: string[] = ['status = $1', 'updated_at = NOW()']
+      const values: unknown[] = [params.status]
+      let i = 2
+      if (params.expectedDate !== undefined) { fields.push(`expected_date = $${i++}`); values.push(params.expectedDate) }
+      if (params.notes !== undefined) { fields.push(`notes = $${i++}`); values.push(params.notes) }
+      if (params.receivedBy !== undefined) { fields.push(`received_by = $${i++}::uuid`); values.push(params.receivedBy) }
+      values.push(params.tenantId); values.push(params.orderId)
+      await client.query(
+        `UPDATE purchase_orders SET ${fields.join(', ')} WHERE tenant_id = $${i++} AND id = $${i}::uuid`,
+        values,
+      )
+      return this.getPurchaseOrder({ tenantId: params.tenantId, orderId: params.orderId })
+    })
+  }
+
+  async deletePurchaseOrder(params: { tenantId: string; orderId: string }): Promise<{ deletedId: string }> {
+    return this.withTenantClient(params.tenantId, async (client) => {
+      const cur = await client.query(
+        `SELECT status FROM purchase_orders WHERE tenant_id = $1 AND id = $2::uuid`,
+        [params.tenantId, params.orderId],
+      )
+      if (cur.rows.length === 0) throw new Error('Pedido não encontrado')
+      if (cur.rows[0].status === 'RECEIVED') {
+        throw new Error('Pedido já recebido não pode ser excluído (preserva auditoria)')
+      }
+      await client.query(`DELETE FROM purchase_orders WHERE tenant_id = $1 AND id = $2::uuid`, [params.tenantId, params.orderId])
+      return { deletedId: params.orderId }
+    })
+  }
+
+  async receivePurchaseOrder(params: { tenantId: string; orderId: string; branchId: string; receivedBy: string }): Promise<{ order: PurchaseOrder; movementsCreated: number }> {
+    return this.transaction(params.tenantId, async (tx) => {
+      const client = tx.client as PoolClient
+      const orderRes = await client.query(
+        `SELECT status FROM purchase_orders WHERE tenant_id = $1 AND id = $2::uuid FOR UPDATE`,
+        [params.tenantId, params.orderId],
+      )
+      if (orderRes.rows.length === 0) throw new Error('Pedido não encontrado')
+      if (orderRes.rows[0].status === 'RECEIVED') throw new Error('Pedido já foi recebido')
+
+      const itemsRes = await client.query(
+        `SELECT product_id, product_name, quantity, unit_cost_cents
+         FROM purchase_order_items WHERE tenant_id = $1 AND purchase_order_id = $2::uuid`,
+        [params.tenantId, params.orderId],
+      )
+
+      // Cria inventory_movements de ENTRADA para cada item
+      for (const it of itemsRes.rows) {
+        await client.query(
+          `
+            INSERT INTO inventory_movements(
+              id, tenant_id, branch_id, product_id, movement_type, quantity_base,
+              ref_type, ref_id, reason, created_by, unit_cost_cents, unit_revenue_cents
+            ) VALUES (
+              $1, $2, $3::uuid, $4::uuid, 'PURCHASE_IN', $5, 'PURCHASE_ORDER', $6::uuid, $7, $8::uuid, $9, NULL
+            )
+          `,
+          [
+            crypto.randomUUID(), params.tenantId, params.branchId, String(it.product_id),
+            Number(it.quantity), params.orderId, `Recebimento de pedido de compra`,
+            params.receivedBy, Number(it.unit_cost_cents),
+          ],
+        )
+        // Atualiza/atualiza inventory_balances
+        await client.query(
+          `
+            INSERT INTO inventory_balances(tenant_id, branch_id, product_id, quantity_base, updated_at)
+            VALUES ($1, $2::uuid, $3::uuid, $4, NOW())
+            ON CONFLICT (tenant_id, branch_id, product_id)
+            DO UPDATE SET quantity_base = inventory_balances.quantity_base + EXCLUDED.quantity_base, updated_at = NOW()
+          `,
+          [params.tenantId, params.branchId, String(it.product_id), Number(it.quantity)],
+        )
+        // Atualiza CMV (average_cost_cents) do produto
+        const productId = String(it.product_id)
+        const cur = await client.query(
+          `SELECT COALESCE(average_cost_cents, 0) AS avg FROM products WHERE tenant_id = $1 AND id = $2::uuid`,
+          [params.tenantId, productId],
+        )
+        const stock = await client.query(
+          `SELECT COALESCE(SUM(quantity_base), 0) AS qty FROM inventory_balances
+            WHERE tenant_id = $1 AND product_id = $2::uuid`,
+          [params.tenantId, productId],
+        )
+        const currentAvg = cur.rows[0] ? Number(cur.rows[0].avg) : 0
+        const currentStock = Number(stock.rows[0]?.qty ?? 0) - Number(it.quantity) // antes desta entrada
+        const inQty = Number(it.quantity)
+        const costIn = Number(it.unit_cost_cents)
+        const totalQty = currentStock + inQty
+        const newAvg = totalQty > 0 ? Math.round((currentStock * currentAvg + inQty * costIn) / totalQty) : costIn
+        await client.query(
+          `UPDATE products SET average_cost_cents = $3 WHERE tenant_id = $1 AND id = $2::uuid`,
+          [params.tenantId, productId, newAvg],
+        )
+      }
+
+      // Marca como RECEIVED
+      await client.query(
+        `UPDATE purchase_orders SET status = 'RECEIVED', received_at = NOW(), received_by = $1::uuid, updated_at = NOW()
+          WHERE tenant_id = $2 AND id = $3::uuid`,
+        [params.receivedBy, params.tenantId, params.orderId],
+      )
+      const order = await this.getPurchaseOrder({ tenantId: params.tenantId, orderId: params.orderId })
+      return { order: order!, movementsCreated: itemsRes.rows.length }
+    }) as unknown as Promise<{ order: PurchaseOrder; movementsCreated: number }>
   }
 }
