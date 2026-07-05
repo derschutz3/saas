@@ -138,7 +138,7 @@ export default function OrderNew() {
     <div className="space-y-6">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-app-text">Pedido rápido</div>
+          <div className="text-sm font-medium text-app-text">Pedido rápido</div>
           <div className="text-xs text-app-muted">Crie pedidos em poucos cliques com busca de produtos</div>
         </div>
         <div className="flex items-center gap-2">
@@ -159,13 +159,13 @@ export default function OrderNew() {
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_420px]">
         <div className="space-y-4">
           <div className="ui-panel p-4">
-            <div className="flex items-center gap-2 rounded-xl border border-app-border bg-app-s2 px-3 py-2 focus-within:ring-2 focus-within:ring-app-primary/25">
+            <div className="flex items-center gap-2 rounded-lg border border-app-border bg-app-s2 px-3 py-2 focus-within:border-app-primary">
               <Search className="size-4 text-app-muted" />
               <input
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar produto por nome ou SKU…"
-                className="w-full bg-transparent text-sm text-app-text outline-none placeholder:text-app-muted/60"
+                className="w-full bg-transparent text-sm text-app-text outline-none placeholder:text-app-faint"
               />
               {loadingProducts ? <div className="text-xs text-app-muted">…</div> : null}
             </div>
@@ -176,17 +176,17 @@ export default function OrderNew() {
                   type="button"
                   key={p.id}
                   onClick={() => addProduct(p)}
-                  className="rounded-xl border border-app-border bg-app-s1 p-3 text-left transition hover:bg-app-s2"
+                  className="rounded-lg border border-app-border bg-app-s1 p-3 text-left transition-colors duration-150 hover:bg-app-s2 hover:border-app-borderStrong"
                 >
-                  <div className="truncate text-sm font-semibold text-app-text">{p.name}</div>
+                  <div className="truncate text-sm font-medium text-app-text">{p.name}</div>
                   <div className="mt-1 flex items-center justify-between text-xs text-app-muted">
-                    <span className="font-mono text-app-muted/85">{p.sku}</span>
+                    <span className="font-mono text-app-faint">{p.sku}</span>
                     <span className="uppercase">{p.baseUnit}</span>
                   </div>
                 </button>
               ))}
               {products.length === 0 ? (
-                <div className="col-span-full rounded-xl border border-app-border bg-app-s1 px-3 py-4 text-sm text-app-muted">
+                <div className="col-span-full rounded-lg border border-app-border bg-app-s1 px-3 py-4 text-sm text-app-muted">
                   Nenhum produto encontrado
                 </div>
               ) : null}
@@ -196,7 +196,7 @@ export default function OrderNew() {
 
         <div className="space-y-4">
           <div className="ui-panel p-4">
-            <div className="text-sm font-semibold text-app-text">Cliente</div>
+            <div className="text-sm font-medium text-app-text">Cliente</div>
             <div className="mt-3 grid grid-cols-1 gap-3">
               <input
                 value={customerName}
@@ -221,8 +221,8 @@ export default function OrderNew() {
 
               {loadingCustomers ? <div className="text-xs text-app-muted">Buscando clientes…</div> : null}
               {customerSuggestions.length > 0 ? (
-                <div className="rounded-xl border border-app-border bg-app-s1 p-2">
-                  <div className="px-2 pb-2 text-[11px] font-semibold text-app-muted">Sugestões</div>
+                <div className="rounded-lg border border-app-border bg-app-s1 p-2">
+                  <div className="px-2 pb-2 text-[11px] font-medium text-app-muted">Sugestões</div>
                   <div className="space-y-1">
                     {customerSuggestions.map((c) => (
                       <button
@@ -234,7 +234,7 @@ export default function OrderNew() {
                           setDeliveryAddress(c.address ?? '')
                           setCustomerSuggestions([])
                         }}
-                        className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-xs text-app-text transition hover:bg-app-s2"
+                        className="flex w-full items-center justify-between rounded-lg px-2 py-2 text-left text-xs text-app-text transition-colors duration-150 hover:bg-app-s2"
                       >
                         <span className="truncate">{c.name}</span>
                         <span className="ml-3 font-mono text-app-muted">{c.phone}</span>
@@ -248,22 +248,22 @@ export default function OrderNew() {
 
           <div className="ui-panel p-4">
             <div className="flex items-center justify-between">
-              <div className="text-sm font-semibold text-app-text">Itens</div>
+              <div className="text-sm font-medium text-app-text">Itens</div>
               <div className="text-xs text-app-muted">{lines.length} itens</div>
             </div>
 
             <div className="mt-3 space-y-2">
               {lines.length === 0 ? (
-                <div className="rounded-xl border border-app-border bg-app-s1 px-3 py-4 text-sm text-app-muted">
+                <div className="rounded-lg border border-app-border bg-app-s1 px-3 py-4 text-sm text-app-muted">
                   Adicione produtos à esquerda
                 </div>
               ) : null}
 
               {lines.map((l) => (
-                <div key={`${l.product.id}:${l.unitCode}`} className="rounded-xl border border-app-border bg-app-s1 p-3">
+                <div key={`${l.product.id}:${l.unitCode}`} className="rounded-lg border border-app-border bg-app-s1 p-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-semibold text-app-text">{l.product.name}</div>
+                      <div className="truncate text-sm font-medium text-app-text">{l.product.name}</div>
                       <div className="mt-1 text-xs text-app-muted">
                         <span className="font-mono">{l.product.sku}</span> · {l.product.baseUnit}
                       </div>
@@ -271,14 +271,14 @@ export default function OrderNew() {
                     <button
                       type="button"
                       onClick={() => setLines((prev) => prev.filter((x) => x.product.id !== l.product.id))}
-                      className="rounded-lg border border-app-border bg-app-s2 px-2 py-1 text-xs text-app-muted transition hover:bg-[#232B3B] hover:text-app-text"
+                      className="rounded-lg border border-app-border bg-app-s2 px-2 py-1 text-xs text-app-muted transition-colors duration-150 hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong"
                     >
                       Remover
                     </button>
                   </div>
 
                   <div className="mt-3 grid grid-cols-2 gap-3">
-                    <div className="rounded-xl border border-app-border bg-app-s2 p-2">
+                    <div className="rounded-lg border border-app-border bg-app-s2 p-2">
                       <div className="text-[11px] text-app-muted">Quantidade</div>
                       <div className="mt-1 flex items-center justify-between gap-2">
                         <button
@@ -298,11 +298,11 @@ export default function OrderNew() {
                               ),
                             )
                           }
-                          className="grid size-8 place-items-center rounded-lg border border-app-border bg-app-s1 text-app-muted transition hover:bg-[#232B3B] hover:text-app-text"
+                          className="grid size-8 place-items-center rounded-lg border border-app-border bg-app-s1 text-app-muted transition-colors duration-150 hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong"
                         >
                           <Minus className="size-4" />
                         </button>
-                        <div className="text-lg font-semibold text-app-text">{l.quantity}</div>
+                        <div className="text-lg font-medium text-app-text">{l.quantity}</div>
                         <button
                           type="button"
                           onClick={() =>
@@ -320,7 +320,7 @@ export default function OrderNew() {
                               ),
                             )
                           }
-                          className="grid size-8 place-items-center rounded-lg border border-app-border bg-app-s1 text-app-muted transition hover:bg-[#232B3B] hover:text-app-text"
+                          className="grid size-8 place-items-center rounded-lg border border-app-border bg-app-s1 text-app-muted transition-colors duration-150 hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong"
                         >
                           <Plus className="size-4" />
                         </button>
@@ -345,7 +345,7 @@ export default function OrderNew() {
                               }),
                             )
                           }}
-                          className="rounded-lg border border-app-border bg-app-s1 px-2 py-1 text-xs text-app-text outline-none focus:ring-2 focus:ring-app-primary/25"
+                          className="rounded-lg border border-app-border bg-app-s1 px-2 py-1 text-xs text-app-text outline-none focus:border-app-primary"
                         >
                           {(l.product.saleUnits ?? []).map((u) => (
                             <option key={u.unitCode} value={u.unitCode}>
@@ -354,12 +354,12 @@ export default function OrderNew() {
                           ))}
                         </select>
                       </div>
-                      <div className="mt-2 text-[11px] text-app-muted/80">
+                      <div className="mt-2 text-[11px] text-app-faint">
                         Base: {l.quantityBase} {l.product.baseUnit}
                       </div>
                     </div>
 
-                    <div className="rounded-xl border border-app-border bg-app-s2 p-2">
+                    <div className="rounded-lg border border-app-border bg-app-s2 p-2">
                       <div className="text-[11px] text-app-muted">Preço unitário</div>
                       <input
                         value={(l.unitPriceCents / 100).toFixed(2).replace('.', ',')}
@@ -371,28 +371,28 @@ export default function OrderNew() {
                             prev.map((x) => (x.product.id === l.product.id ? { ...x, unitPriceCents: Math.max(0, Math.round(n * 100)) } : x)),
                           )
                         }}
-                        className="mt-1 w-full rounded-lg border border-app-border bg-app-s1 px-2 py-1 text-sm text-app-text outline-none focus:ring-2 focus:ring-app-primary/25"
+                        className="mt-1 w-full rounded-lg border border-app-border bg-app-s1 px-2 py-1 text-sm text-app-text outline-none focus:border-app-primary"
                       />
                     </div>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between text-xs text-app-muted">
                     <span>Total</span>
-                    <span className="font-semibold text-app-text">{formatMoney(l.quantity * l.unitPriceCents)}</span>
+                    <span className="font-medium text-app-text">{formatMoney(l.quantity * l.unitPriceCents)}</span>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-4 rounded-xl border border-app-border bg-app-s2 p-3">
+            <div className="mt-4 rounded-lg border border-app-border bg-app-s2 p-3">
               <div className="flex items-center justify-between text-sm text-app-muted">
                 <span>Subtotal</span>
-                <span className="font-semibold text-app-text">{formatMoney(subtotalCents)}</span>
+                <span className="font-medium text-app-text">{formatMoney(subtotalCents)}</span>
               </div>
             </div>
 
             {error ? (
-              <div className="mt-3 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs text-rose-100">
+              <div className="mt-3 rounded-lg border border-app-danger/30 bg-app-danger/10 px-3 py-2 text-xs text-app-danger">
                 {error}
               </div>
             ) : null}
@@ -429,7 +429,7 @@ export default function OrderNew() {
               }}
               className={cn(
                 'ui-btn ui-btn-primary mt-4 w-full',
-                !canSubmit ? 'opacity-50' : '',
+                !canSubmit ? 'opacity-40' : '',
               )}
             >
               {submitting ? 'Criando…' : 'Confirmar pedido'}

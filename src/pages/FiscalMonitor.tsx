@@ -46,7 +46,7 @@ export default function FiscalMonitor() {
     <div className="space-y-4">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="text-sm font-semibold text-app-text">Monitor fiscal</div>
+          <div className="text-sm font-medium text-app-text">Monitor fiscal</div>
           <div className="text-xs text-app-muted">Fila demo (processamento simulado em background)</div>
         </div>
         <button
@@ -67,12 +67,14 @@ export default function FiscalMonitor() {
 
       {loading ? <div className="text-sm text-app-muted">Carregando…</div> : null}
       {error ? (
-        <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">{error}</div>
+        <div className="rounded-lg border border-app-danger/30 bg-app-danger/10 px-4 py-3 text-sm text-app-danger">
+          {error}
+        </div>
       ) : null}
 
       {!loading && !error ? (
         <div className="ui-panel">
-          <div className="grid grid-cols-[160px_120px_1fr_140px] gap-3 px-4 py-3 text-xs font-semibold text-app-muted">
+          <div className="grid grid-cols-[160px_120px_1fr_140px] gap-3 border-b border-app-border px-4 py-3 text-xs font-medium text-app-muted">
             <div>Pedido</div>
             <div>Tipo</div>
             <div>Status</div>
@@ -84,8 +86,8 @@ export default function FiscalMonitor() {
             ) : (
               items.slice(0, 30).map((d) => (
                 <div key={d.id} className="grid grid-cols-[160px_120px_1fr_140px] items-center gap-3 px-4 py-3">
-                  <div className="font-mono text-xs text-app-muted/85">{d.orderId.slice(0, 8)}</div>
-                  <div className="text-xs text-app-muted/85">{d.docType}</div>
+                  <div className="font-mono text-xs text-app-faint">{d.orderId.slice(0, 8)}</div>
+                  <div className="text-xs text-app-faint">{d.docType}</div>
                   <div className="flex min-w-0 items-center gap-3">
                     <Pill
                       label={d.status}
@@ -110,17 +112,17 @@ export default function FiscalMonitor() {
                           }
                         }}
                         className={cn(
-                          'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition',
+                          'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition-colors duration-150',
                           busyId === d.id
-                            ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-muted/60'
-                            : 'border-app-border bg-app-s2 text-app-muted hover:bg-[#232B3B] hover:text-app-text',
+                            ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-faint'
+                            : 'border-app-border bg-app-s2 text-app-muted hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong',
                         )}
                       >
                         <RotateCcw className="size-4" />
                         Reprocessar
                       </button>
                     ) : (
-                      <div className="text-xs text-app-muted/60">—</div>
+                      <div className="text-xs text-app-faint">—</div>
                     )}
                   </div>
                 </div>

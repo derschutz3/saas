@@ -43,7 +43,7 @@ export default function Cash() {
     <div className="space-y-4">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="text-sm font-semibold text-app-text">Caixa do dia</div>
+          <div className="text-sm font-medium text-app-text">Caixa do dia</div>
           <div className="text-xs text-app-muted">Abertura/fechamento e recebimentos</div>
         </div>
         <button
@@ -58,7 +58,9 @@ export default function Cash() {
 
       {loading ? <div className="text-sm text-app-muted">Carregando…</div> : null}
       {error ? (
-        <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">{error}</div>
+        <div className="rounded-lg border border-app-danger/30 bg-app-danger/10 px-4 py-3 text-sm text-app-danger">
+          {error}
+        </div>
       ) : null}
 
       {!loading && !error ? (
@@ -66,7 +68,7 @@ export default function Cash() {
           <div className="space-y-4">
             <div className="ui-panel p-4">
               <div className="flex items-center justify-between">
-                <div className="text-sm font-semibold text-app-text">Sessão</div>
+                <div className="text-sm font-medium text-app-text">Sessão</div>
                 {openCash?.session ? <Pill label="Aberto" tone="good" /> : <Pill label="Fechado" tone="neutral" />}
               </div>
 
@@ -74,24 +76,24 @@ export default function Cash() {
                 <div className="mt-3 space-y-2 text-xs text-app-muted">
                   <div className="flex items-center justify-between">
                     <span>Abertura</span>
-                    <span className="font-mono text-app-muted/85">{new Date(openCash.session.openedAt).toLocaleString('pt-BR')}</span>
+                    <span className="font-mono text-app-faint">{new Date(openCash.session.openedAt).toLocaleString('pt-BR')}</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span>Fundo</span>
-                    <span className="font-semibold text-app-text">{formatMoney(openCash.session.openingFloatCents)}</span>
+                    <span className="font-medium text-app-text">{formatMoney(openCash.session.openingFloatCents)}</span>
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-2">
-                    <div className="rounded-xl border border-app-border bg-app-s2 p-2">
+                    <div className="rounded-lg border border-app-border bg-app-s2 p-2">
                       <div className="text-[11px] text-app-muted">Recebido</div>
-                      <div className="mt-1 text-sm font-semibold text-app-text">{formatMoney(totals.receiveCents)}</div>
+                      <div className="mt-1 text-sm font-medium text-app-text">{formatMoney(totals.receiveCents)}</div>
                     </div>
-                    <div className="rounded-xl border border-app-border bg-app-s2 p-2">
+                    <div className="rounded-lg border border-app-border bg-app-s2 p-2">
                       <div className="text-[11px] text-app-muted">Suprimento</div>
-                      <div className="mt-1 text-sm font-semibold text-app-text">{formatMoney(totals.supplyCents)}</div>
+                      <div className="mt-1 text-sm font-medium text-app-text">{formatMoney(totals.supplyCents)}</div>
                     </div>
-                    <div className="rounded-xl border border-app-border bg-app-s2 p-2">
+                    <div className="rounded-lg border border-app-border bg-app-s2 p-2">
                       <div className="text-[11px] text-app-muted">Sangria</div>
-                      <div className="mt-1 text-sm font-semibold text-app-text">{formatMoney(totals.withdrawCents)}</div>
+                      <div className="mt-1 text-sm font-medium text-app-text">{formatMoney(totals.withdrawCents)}</div>
                     </div>
                   </div>
 
@@ -115,7 +117,7 @@ export default function Cash() {
                     }}
                     className={cn(
                       'ui-btn ui-btn-primary mt-4 w-full',
-                      busy ? 'opacity-50' : '',
+                      busy ? 'opacity-40' : '',
                     )}
                   >
                     Fechar caixa (demo)
@@ -142,7 +144,7 @@ export default function Cash() {
                     }}
                     className={cn(
                       'ui-btn ui-btn-primary w-full',
-                      busy ? 'opacity-50' : '',
+                      busy ? 'opacity-40' : '',
                     )}
                   >
                     <DoorOpen className="size-4" />
@@ -155,55 +157,53 @@ export default function Cash() {
           </div>
 
           <div className="ui-panel">
-            <div className="flex items-center justify-between px-4 py-3">
-              <div className="text-sm font-semibold text-app-text">Contas a receber (OPEN)</div>
+            <div className="flex items-center justify-between border-b border-app-border px-4 py-3">
+              <div className="text-sm font-medium text-app-text">Contas a receber (OPEN)</div>
               <Pill label={`${receivables.length}`} tone={receivables.length > 0 ? 'warn' : 'good'} />
             </div>
-            <div className="ui-divider">
-              {receivables.length === 0 ? (
-                <div className="px-4 py-6 text-sm text-app-muted">Nenhum título em aberto</div>
-              ) : (
-                <div className="divide-y divide-app-border">
-                  {receivables.slice(0, 12).map((r) => (
-                    <div key={r.id} className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
-                      <div className="min-w-0">
-                        <div className="truncate text-sm text-app-text">
-                          Pedido <span className="font-mono">{r.orderId.slice(0, 8)}</span>
-                        </div>
-                        <div className="mt-1 text-xs text-app-muted">Venc.: {new Date(r.dueDate).toLocaleDateString('pt-BR')}</div>
+            {receivables.length === 0 ? (
+              <div className="px-4 py-6 text-sm text-app-muted">Nenhum título em aberto</div>
+            ) : (
+              <div className="divide-y divide-app-border">
+                {receivables.slice(0, 12).map((r) => (
+                  <div key={r.id} className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
+                    <div className="min-w-0">
+                      <div className="truncate text-sm text-app-text">
+                        Pedido <span className="font-mono">{r.orderId.slice(0, 8)}</span>
                       </div>
-                      <div className="flex items-center justify-between gap-3 md:justify-end">
-                        <div className="text-sm font-semibold text-app-text">{formatMoney(r.amountCents)}</div>
-                        <button
-                          type="button"
-                          disabled={busy}
-                          onClick={async () => {
-                            setBusy(true)
-                            try {
-                              await apiFetch(`/api/v1/finance/ar/${r.id}/settle`, { method: 'POST' })
-                              load()
-                            } catch (e) {
-                              setError(e instanceof Error ? e.message : 'Falha ao baixar')
-                            } finally {
-                              setBusy(false)
-                            }
-                          }}
-                          className={cn(
-                            'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition',
-                            busy
-                              ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-muted/60'
-                              : 'border-app-border bg-app-s2 text-app-muted hover:bg-[#232B3B] hover:text-app-text',
-                          )}
-                        >
-                          <Check className="size-4" />
-                          Baixar
-                        </button>
-                      </div>
+                      <div className="mt-1 text-xs text-app-muted">Venc.: {new Date(r.dueDate).toLocaleDateString('pt-BR')}</div>
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
+                    <div className="flex items-center justify-between gap-3 md:justify-end">
+                      <div className="text-sm font-medium text-app-text">{formatMoney(r.amountCents)}</div>
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={async () => {
+                          setBusy(true)
+                          try {
+                            await apiFetch(`/api/v1/finance/ar/${r.id}/settle`, { method: 'POST' })
+                            load()
+                          } catch (e) {
+                            setError(e instanceof Error ? e.message : 'Falha ao baixar')
+                          } finally {
+                            setBusy(false)
+                          }
+                        }}
+                        className={cn(
+                          'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition-colors duration-150',
+                          busy
+                            ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-faint'
+                            : 'border-app-border bg-app-s2 text-app-muted hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong',
+                        )}
+                      >
+                        <Check className="size-4" />
+                        Baixar
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       ) : null}

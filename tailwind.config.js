@@ -10,17 +10,25 @@ export default {
     extend: {
       colors: {
         app: {
-          bg: "#0F1115",
-          s1: "#151922",
-          s2: "#1C2230",
-          border: "#2A3142",
-          text: "#E8ECF3",
-          muted: "#A7B0C0",
-          primary: "#2F6FED",
-          primaryHover: "#255ED0",
-          accent: "#C6A96B",
-          success: "#2E9E6F",
+          bg: "#0A0E14",
+          s1: "#111722",
+          s2: "#1A2330",
+          s3: "#242F3E",
+          border: "#1E2836",
+          borderStrong: "#2D3A4E",
+          text: "#DDE3EC",
+          muted: "#7A8699",
+          faint: "#525C6E",
+          primary: "#6366F1",
+          primaryHover: "#7C7FF7",
+          accent: "#F59E0B",
+          success: "#22C55E",
+          danger: "#EF4444",
+          info: "#3B82F6",
         },
+      },
+      borderRadius: {
+        panel: "12px",
       },
       fontFamily: {
         sans: [
@@ -35,10 +43,6 @@ export default {
           "sans-serif",
         ],
         mono: ['"IBM Plex Mono"', "ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", '"Liberation Mono"', "monospace"],
-      },
-      boxShadow: {
-        panel: "0 1px 0 rgba(255,255,255,0.03), 0 0 0 1px rgba(42,49,66,0.85)",
-        raise: "0 10px 30px rgba(0,0,0,0.55)",
       },
     },
   },

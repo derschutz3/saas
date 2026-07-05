@@ -65,7 +65,7 @@ export default function OrderQueue() {
     <div className="space-y-4">
       <div className="flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
         <div>
-          <div className="text-sm font-semibold text-app-text">Fila de pedidos</div>
+          <div className="text-sm font-medium text-app-text">Fila de pedidos</div>
           <div className="text-xs text-app-muted">Kanban operacional por status</div>
         </div>
         <button
@@ -80,7 +80,9 @@ export default function OrderQueue() {
 
       {loading ? <div className="text-sm text-app-muted">Carregando…</div> : null}
       {error ? (
-        <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">{error}</div>
+        <div className="rounded-lg border border-app-danger/30 bg-app-danger/10 px-4 py-3 text-sm text-app-danger">
+          {error}
+        </div>
       ) : null}
 
       {!loading && !error ? (
@@ -88,24 +90,24 @@ export default function OrderQueue() {
           {columns.map((c) => (
             <div key={c.key} className="ui-panel">
               <div className="flex items-center justify-between px-3 py-2">
-                <div className="text-xs font-semibold text-app-text">{c.title}</div>
+                <div className="text-xs font-medium text-app-text">{c.title}</div>
                 <Pill label={`${byStatus.get(c.key)?.length ?? 0}`} tone={c.tone} />
               </div>
               <div className="max-h-[60vh] space-y-2 overflow-auto border-t border-app-border p-3">
                 {(byStatus.get(c.key) ?? []).map((o) => {
                   const next = nextStatus[o.status]
                   return (
-                    <div key={o.id} className="rounded-xl border border-app-border bg-app-s1 p-3">
+                    <div key={o.id} className="rounded-lg border border-app-border bg-app-s1 p-3">
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
-                          <div className="truncate text-sm font-semibold text-app-text">{o.customerName ?? 'Cliente'}</div>
+                          <div className="truncate text-sm font-medium text-app-text">{o.customerName ?? 'Cliente'}</div>
                           <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-app-muted">
-                            <span className="font-mono text-app-muted/85">{o.id.slice(0, 8)}</span>
+                            <span className="font-mono text-app-faint">{o.id.slice(0, 8)}</span>
                             <span className="text-app-border">•</span>
                             <span className="uppercase">{o.channel}</span>
                           </div>
                         </div>
-                        <div className="text-sm font-semibold text-app-text">{formatMoney(o.totalCents)}</div>
+                        <div className="text-sm font-medium text-app-text">{formatMoney(o.totalCents)}</div>
                       </div>
 
                       <div className="mt-2 line-clamp-2 text-xs text-app-muted">
@@ -145,10 +147,10 @@ export default function OrderQueue() {
                                 }
                               }}
                               className={cn(
-                                'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition',
+                                'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition-colors duration-150',
                                 busyOrderId === o.id
-                                  ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-muted/60'
-                                  : 'border-app-border bg-app-s2 text-app-muted hover:bg-[#232B3B] hover:text-app-text',
+                                  ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-faint'
+                                  : 'border-app-border bg-app-s2 text-app-muted hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong',
                               )}
                             >
                               <FileText className="size-4" />
@@ -173,10 +175,10 @@ export default function OrderQueue() {
                                 }
                               }}
                               className={cn(
-                                'rounded-lg border px-2 py-1 text-xs transition',
+                                'rounded-lg border px-2 py-1 text-xs transition-colors duration-150',
                                 busyOrderId === o.id
-                                  ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-muted/60'
-                                  : 'border-app-border bg-app-s2 text-app-muted hover:bg-[#232B3B] hover:text-app-text',
+                                  ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-faint'
+                                  : 'border-app-border bg-app-s2 text-app-muted hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong',
                               )}
                             >
                               Avançar
@@ -189,7 +191,7 @@ export default function OrderQueue() {
                 })}
 
                 {(byStatus.get(c.key) ?? []).length === 0 ? (
-                  <div className="rounded-xl border border-app-border bg-app-s1 px-3 py-4 text-xs text-app-muted">
+                  <div className="rounded-lg border border-app-border bg-app-s1 px-3 py-4 text-xs text-app-muted">
                     Sem pedidos
                   </div>
                 ) : null}

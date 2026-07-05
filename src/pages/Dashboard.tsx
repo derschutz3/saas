@@ -70,12 +70,19 @@ export default function Dashboard() {
   const recentOrders = useMemo(() => orders.slice(0, 8), [orders])
 
   if (loading) {
-    return <div className="text-sm text-app-muted">Carregando…</div>
+    return (
+      <div className="flex items-center gap-2 text-sm text-app-muted">
+        <div className="size-4 animate-spin rounded-full border-2 border-app-border border-t-app-primary" />
+        Carregando…
+      </div>
+    )
   }
 
   if (error) {
     return (
-      <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">{error}</div>
+      <div className="rounded-lg border border-app-danger/30 bg-app-danger/10 px-4 py-3 text-sm text-app-danger">
+        {error}
+      </div>
     )
   }
 
@@ -114,47 +121,45 @@ export default function Dashboard() {
       </div>
 
       <div className="ui-panel">
-        <div className="flex items-center justify-between px-4 py-3">
-          <div className="text-sm font-semibold text-app-text">Últimos pedidos</div>
+        <div className="flex items-center justify-between border-b border-app-border px-4 py-3">
+          <div className="text-sm font-medium text-app-text">Últimos pedidos</div>
           <div className="text-xs text-app-muted">{orders.length} no total</div>
         </div>
-        <div className="ui-divider">
-          {recentOrders.length === 0 ? (
-            <div className="px-4 py-6 text-sm text-app-muted">Nenhum pedido ainda</div>
-          ) : (
-            <div className="divide-y divide-app-border">
-              {recentOrders.map((o) => (
-                <div key={o.id} className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
-                  <div className="min-w-0">
-                    <div className="truncate text-sm text-app-text">{o.customerName ?? 'Cliente'}</div>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-app-muted">
-                      <span className="font-mono text-app-muted/80">{o.id.slice(0, 8)}</span>
-                      <span className="text-app-border">•</span>
-                      <span>{new Date(o.createdAt).toLocaleString('pt-BR')}</span>
-                      <span className="text-app-border">•</span>
-                      <span className="uppercase">{o.channel}</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-4 md:justify-end">
-                    <Pill
-                      label={o.status.split('_').join(' ')}
-                      tone={
-                        o.status === 'ENTREGUE'
-                          ? 'good'
-                          : o.status === 'CANCELADO'
-                            ? 'bad'
-                            : o.status === 'CONFIRMADO' || o.status === 'EM_SEPARACAO'
-                              ? 'warn'
-                              : 'neutral'
-                      }
-                    />
-                    <div className={cn('text-sm font-semibold text-app-text')}>{formatMoney(o.totalCents)}</div>
+        {recentOrders.length === 0 ? (
+          <div className="px-4 py-6 text-sm text-app-muted">Nenhum pedido ainda</div>
+        ) : (
+          <div className="divide-y divide-app-border">
+            {recentOrders.map((o) => (
+              <div key={o.id} className="flex flex-col gap-2 px-4 py-3 md:flex-row md:items-center md:justify-between">
+                <div className="min-w-0">
+                  <div className="truncate text-sm text-app-text">{o.customerName ?? 'Cliente'}</div>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-app-muted">
+                    <span className="font-mono text-app-faint">{o.id.slice(0, 8)}</span>
+                    <span className="text-app-border">•</span>
+                    <span>{new Date(o.createdAt).toLocaleString('pt-BR')}</span>
+                    <span className="text-app-border">•</span>
+                    <span className="uppercase">{o.channel}</span>
                   </div>
                 </div>
-              ))}
-            </div>
-          )}
-        </div>
+                <div className="flex items-center justify-between gap-4 md:justify-end">
+                  <Pill
+                    label={o.status.split('_').join(' ')}
+                    tone={
+                      o.status === 'ENTREGUE'
+                        ? 'good'
+                        : o.status === 'CANCELADO'
+                          ? 'bad'
+                          : o.status === 'CONFIRMADO' || o.status === 'EM_SEPARACAO'
+                            ? 'warn'
+                            : 'neutral'
+                    }
+                  />
+                  <div className={cn('text-sm font-medium text-app-text')}>{formatMoney(o.totalCents)}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )

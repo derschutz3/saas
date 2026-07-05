@@ -48,7 +48,7 @@ export default function Inventory() {
     <div className="space-y-4">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <div className="text-sm font-semibold text-app-text">Estoque</div>
+          <div className="text-sm font-medium text-app-text">Estoque</div>
           <div className="text-xs text-app-muted">Saldo por produto (unidade base)</div>
         </div>
         <button
@@ -63,12 +63,14 @@ export default function Inventory() {
 
       {loading ? <div className="text-sm text-app-muted">Carregando…</div> : null}
       {error ? (
-        <div className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-sm text-rose-100">{error}</div>
+        <div className="rounded-lg border border-app-danger/30 bg-app-danger/10 px-4 py-3 text-sm text-app-danger">
+          {error}
+        </div>
       ) : null}
 
       {!loading && !error ? (
         <div className="ui-panel">
-          <div className="grid grid-cols-[1fr_110px_240px] gap-3 px-4 py-3 text-xs font-semibold text-app-muted">
+          <div className="grid grid-cols-[1fr_110px_240px] gap-3 px-4 py-3 text-xs font-medium text-app-muted">
             <div>Produto</div>
             <div className="text-right">Saldo</div>
             <div className="text-right">Ação</div>
@@ -77,9 +79,9 @@ export default function Inventory() {
             {rows.map((r) => (
               <div key={r.id} className="grid grid-cols-[1fr_110px_240px] items-center gap-3 px-4 py-3">
                 <div className="min-w-0">
-                  <div className="truncate text-sm font-semibold text-app-text">{r.name}</div>
+                  <div className="truncate text-sm font-medium text-app-text">{r.name}</div>
                   <div className="mt-1 flex items-center gap-2 text-xs text-app-muted">
-                    <span className="font-mono text-app-muted/85">{r.sku}</span>
+                    <span className="font-mono text-app-faint">{r.sku}</span>
                     <span className="text-app-border">•</span>
                     <span className="uppercase">{r.baseUnit}</span>
                   </div>
@@ -106,10 +108,10 @@ export default function Inventory() {
                       }
                     }}
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition',
+                      'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition-colors duration-150',
                       busyId === r.id
-                        ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-muted/60'
-                        : 'border-app-border bg-app-s2 text-app-muted hover:bg-[#232B3B] hover:text-app-text',
+                        ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-faint'
+                        : 'border-app-border bg-app-s2 text-app-muted hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong',
                     )}
                   >
                     <ArrowUp className="size-4" />
@@ -131,10 +133,10 @@ export default function Inventory() {
                       }
                     }}
                     className={cn(
-                      'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition',
+                      'inline-flex items-center gap-2 rounded-lg border px-2 py-1 text-xs transition-colors duration-150',
                       busyId === r.id || r.quantityBase <= 0
-                        ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-muted/60'
-                        : 'border-app-border bg-app-s2 text-app-muted hover:bg-[#232B3B] hover:text-app-text',
+                        ? 'cursor-not-allowed border-app-border bg-app-s2 text-app-faint'
+                        : 'border-app-border bg-app-s2 text-app-muted hover:bg-app-s3 hover:text-app-text hover:border-app-borderStrong',
                     )}
                   >
                     <ArrowDown className="size-4" />
