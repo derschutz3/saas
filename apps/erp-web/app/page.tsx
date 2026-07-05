@@ -207,7 +207,7 @@ export default function LandingPage() {
               <Boxes className="h-4 w-4" strokeWidth={1.4} />
             </div>
             <div className="leading-tight">
-              <div className="font-display text-base font-semibold tracking-tight">ERP <span className="italic-accent">Universal</span><sup className="text-[9px] font-mono text-paper-3 ml-0.5">®</sup></div>
+              <div className="font-display text-base font-semibold tracking-tight"><span className="italic-accent">Garciat</span><sup className="text-[9px] font-mono text-paper-3 ml-0.5">®</sup></div>
             </div>
           </Link>
           <nav className="hidden md:flex items-center gap-9">
@@ -949,7 +949,7 @@ export default function LandingPage() {
                 <div className="flex h-8 w-8 items-center justify-center border border-paper text-paper">
                   <Boxes className="h-4 w-4" strokeWidth={1.4} />
                 </div>
-                <div className="font-display text-base font-semibold">ERP <span className="italic-accent">Universal</span><sup className="text-[9px] font-mono text-paper-3 ml-0.5">®</sup></div>
+                <div className="font-display text-base font-semibold"><span className="italic-accent">Garciat</span><sup className="text-[9px] font-mono text-paper-3 ml-0.5">®</sup></div>
               </div>
               <p className="text-paper-2/80 text-sm leading-relaxed max-w-xs">
                 Operação de alta performance para negócios que pararam de improvisar. Construído em Brasília, operado em todo o Brasil.

@@ -138,7 +138,7 @@ export default function LoginPage() {
                 <Boxes className="size-5" strokeWidth={1.5} />
               </span>
               <span className="font-display text-lg tracking-tight text-paper">
-                ERP <span className="italic-accent text-accent">Universal</span>
+                <span className="italic-accent text-accent">Garciat</span>
               </span>
             </Link>
             <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-paper-3">

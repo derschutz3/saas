@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Pre-commit Hook - ERP Universal
+ * Pre-commit Hook - Garciat
  * Executa validações antes de cada commit
  */
 

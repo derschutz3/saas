@@ -240,7 +240,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <div className="min-w-0 flex-1">
               <Link href="/app/dashboard" className="block truncate">
                 <div className="font-display text-base font-semibold tracking-tight text-ink">
-                  ERP <span className="italic-accent">Universal</span>
+                  <span className="italic-accent">Garciat</span>
                 </div>
                 <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-ink-3 mt-0.5">
                   Ed. 2026 · v4

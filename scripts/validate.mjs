@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Script de Validação - ERP Universal
+ * Script de Validação - Garciat
  * Executa todas as validações antes de commit ou deploy
  */
 
@@ -43,7 +43,7 @@ function checkFile(filePath, description) {
 
 async function main() {
   log('\n═══════════════════════════════════════════', 'bright');
-  log('  ERP UNIVERSAL - SCRIPT DE VALIDAÇÃO', 'bright');
+  log('  GARCIAT - SCRIPT DE VALIDAÇÃO', 'bright');
   log('═══════════════════════════════════════════\n', 'bright');
 
   let allPassed = true;

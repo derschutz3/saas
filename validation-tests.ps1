@@ -73,7 +73,7 @@ function Login {
 }
 
 Write-Host "========================================"
-Write-Host " VALIDACAO FUNCIONAL v3 - ERP Universal"
+Write-Host " VALIDACAO FUNCIONAL v3 - Garciat"
 Write-Host " (curl.exe com cookie jar isolado)"
 Write-Host "========================================"
 Write-Host ""
