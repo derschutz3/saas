@@ -294,11 +294,11 @@ export default function SuppliersPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Factory className="h-5 w-5 text-slate-400" />
+          <h1 className="text-xl font-bold text-paper flex items-center gap-2">
+            <Factory className="h-5 w-5 text-paper-3" />
             Fornecedores
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-paper-3">
             {active.length} {active.length === 1 ? 'fornecedor ativo' : 'fornecedores ativos'}
             {archived.length > 0 && ` · ${archived.length} arquivado(s)`}
           </p>
@@ -324,7 +324,7 @@ export default function SuppliersPage() {
       {/* Filtros */}
       <div className="card p-3 flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-paper-3" />
           <input
             type="text"
             placeholder="Buscar por nome, CNPJ/CPF, e-mail, contato ou cidade…"
@@ -338,7 +338,7 @@ export default function SuppliersPage() {
           className={`h-10 px-3 text-xs font-semibold rounded-md border flex items-center gap-1.5 transition-colors ${
             showArchived
               ? 'border-amber-600 bg-amber-950/40 text-amber-200'
-              : 'border-slate-700 bg-slate-800/40 text-slate-300 hover:bg-slate-800/70'
+              : 'border-line bg-bg-2 text-paper-2 hover:bg-bg-3'
           }`}
           onClick={() => setShowArchived((v) => !v)}
           disabled={busy}
@@ -352,17 +352,17 @@ export default function SuppliersPage() {
       {/* Lista de fornecedores */}
       <div className="card overflow-hidden">
         <div className="card-top-line" />
-        <div className="px-5 py-3 border-b border-slate-800/40 flex items-center gap-3">
-          <Factory className="h-4 w-4 text-slate-400" />
-          <span className="text-sm font-semibold text-slate-200">Lista de fornecedores</span>
-          <span className="text-xs text-slate-500 ml-auto">
+        <div className="px-5 py-3 border-b border-line/40 flex items-center gap-3">
+          <Factory className="h-4 w-4 text-paper-3" />
+          <span className="text-sm font-semibold text-paper-2">Lista de fornecedores</span>
+          <span className="text-xs text-paper-3 ml-auto">
             {isLoading ? 'carregando…' : `${filtered.length} de ${list.length}`}
           </span>
         </div>
 
-        <div className="divide-y divide-slate-800/40">
+        <div className="divide-y divide-line/40">
           {filtered.length === 0 && !isLoading && (
-            <div className="p-8 text-center text-sm text-slate-500">
+            <div className="p-8 text-center text-sm text-paper-3">
               {query
                 ? `Nenhum fornecedor encontrado para "${query}".`
                 : showArchived
@@ -403,10 +403,10 @@ export default function SuppliersPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 id="sup-form-title" className="text-lg font-bold text-slate-100">
+                <h2 id="sup-form-title" className="text-lg font-bold text-paper">
                   {editingSupplier ? 'Editar fornecedor' : 'Novo fornecedor'}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-paper-3 mt-0.5">
                   {editingSupplier
                     ? `Alterando "${editingSupplier.name}"`
                     : 'Cadastre um novo fornecedor com dados de contato e condições comerciais'}
@@ -414,7 +414,7 @@ export default function SuppliersPage() {
               </div>
               <button
                 type="button"
-                className="p-1.5 rounded hover:bg-slate-800 text-slate-400"
+                className="p-1.5 rounded hover:bg-bg-2 text-paper-3"
                 onClick={closeForm}
                 disabled={busy}
                 aria-label="Fechar"
@@ -426,7 +426,7 @@ export default function SuppliersPage() {
             {/* DADOS BÁSICOS */}
             <div className="space-y-3">
               <div>
-                <label htmlFor="sup-name" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                <label htmlFor="sup-name" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                   <Building2 className="h-3.5 w-3.5" /> Nome / Razão social *
                 </label>
                 <input
@@ -445,7 +445,7 @@ export default function SuppliersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="sup-document" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                  <label htmlFor="sup-document" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                     <FileText className="h-3.5 w-3.5" /> CNPJ / CPF
                   </label>
                   <input
@@ -461,7 +461,7 @@ export default function SuppliersPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="sup-contact" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                  <label htmlFor="sup-contact" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                     <User className="h-3.5 w-3.5" /> Contato
                   </label>
                   <input
@@ -480,7 +480,7 @@ export default function SuppliersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="sup-email" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                  <label htmlFor="sup-email" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                     <Mail className="h-3.5 w-3.5" /> E-mail
                   </label>
                   <input
@@ -496,7 +496,7 @@ export default function SuppliersPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="sup-phone" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                  <label htmlFor="sup-phone" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                     <Phone className="h-3.5 w-3.5" /> Telefone
                   </label>
                   <input
@@ -515,23 +515,23 @@ export default function SuppliersPage() {
             </div>
 
             {/* ENDEREÇO (collapsible) */}
-            <div className="border border-slate-800 rounded-lg">
+            <div className="border border-line rounded-lg">
               <button
                 type="button"
-                className="w-full px-3 py-2 flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-slate-300 hover:bg-slate-800/40"
+                className="w-full px-3 py-2 flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-paper-2 hover:bg-bg-2"
                 onClick={() => setFields((f) => ({ ...f, showAddress: !f.showAddress }))}
                 disabled={busy}
               >
                 {fields.showAddress ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                 <MapPin className="h-3.5 w-3.5" /> Endereço
-                <span className="text-[10px] text-slate-500 font-normal normal-case ml-auto">
+                <span className="text-[10px] text-paper-3 font-normal normal-case ml-auto">
                   {fields.city ? `${fields.city}${fields.state ? `/${fields.state}` : ''}` : 'opcional'}
                 </span>
               </button>
               {fields.showAddress && (
-                <div className="p-3 space-y-3 border-t border-slate-800">
+                <div className="p-3 space-y-3 border-t border-line">
                   <div>
-                    <label htmlFor="sup-address" className="text-xs text-slate-400">Logradouro</label>
+                    <label htmlFor="sup-address" className="text-xs text-paper-3">Logradouro</label>
                     <input
                       id="sup-address"
                       type="text"
@@ -545,7 +545,7 @@ export default function SuppliersPage() {
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                     <div className="col-span-2 md:col-span-2">
-                      <label htmlFor="sup-city" className="text-xs text-slate-400">Cidade</label>
+                      <label htmlFor="sup-city" className="text-xs text-paper-3">Cidade</label>
                       <input
                         id="sup-city"
                         type="text"
@@ -558,7 +558,7 @@ export default function SuppliersPage() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="sup-state" className="text-xs text-slate-400">UF</label>
+                      <label htmlFor="sup-state" className="text-xs text-paper-3">UF</label>
                       <select
                         id="sup-state"
                         className="input-base h-10 w-full px-3 mt-1 text-sm"
@@ -573,7 +573,7 @@ export default function SuppliersPage() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="sup-zip" className="text-xs text-slate-400">CEP</label>
+                      <label htmlFor="sup-zip" className="text-xs text-paper-3">CEP</label>
                       <input
                         id="sup-zip"
                         type="text"
@@ -591,24 +591,24 @@ export default function SuppliersPage() {
             </div>
 
             {/* CONDIÇÕES COMERCIAIS (collapsible) */}
-            <div className="border border-slate-800 rounded-lg">
+            <div className="border border-line rounded-lg">
               <button
                 type="button"
-                className="w-full px-3 py-2 flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-slate-300 hover:bg-slate-800/40"
+                className="w-full px-3 py-2 flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-paper-2 hover:bg-bg-2"
                 onClick={() => setFields((f) => ({ ...f, showTerms: !f.showTerms }))}
                 disabled={busy}
               >
                 {fields.showTerms ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                 <Clock className="h-3.5 w-3.5" /> Condições comerciais
-                <span className="text-[10px] text-slate-500 font-normal normal-case ml-auto">
+                <span className="text-[10px] text-paper-3 font-normal normal-case ml-auto">
                   {fields.paymentTerms ? fields.paymentTerms : 'opcional'}
                 </span>
               </button>
               {fields.showTerms && (
-                <div className="p-3 space-y-3 border-t border-slate-800">
+                <div className="p-3 space-y-3 border-t border-line">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div>
-                      <label htmlFor="sup-payment" className="text-xs text-slate-400">Condição de pagamento</label>
+                      <label htmlFor="sup-payment" className="text-xs text-paper-3">Condição de pagamento</label>
                       <input
                         id="sup-payment"
                         type="text"
@@ -621,7 +621,7 @@ export default function SuppliersPage() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="sup-lead" className="text-xs text-slate-400">Prazo de entrega (dias)</label>
+                      <label htmlFor="sup-lead" className="text-xs text-paper-3">Prazo de entrega (dias)</label>
                       <input
                         id="sup-lead"
                         type="number"
@@ -636,7 +636,7 @@ export default function SuppliersPage() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="sup-notes" className="text-xs text-slate-400">Observações</label>
+                    <label htmlFor="sup-notes" className="text-xs text-paper-3">Observações</label>
                     <textarea
                       id="sup-notes"
                       className="input-base min-h-[60px] w-full px-3 py-2 mt-1 text-sm resize-y"
@@ -652,7 +652,7 @@ export default function SuppliersPage() {
             </div>
 
             {/* BOTÕES */}
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-800/40">
+            <div className="flex justify-end gap-2 pt-2 border-t border-line/40">
               <button
                 type="button"
                 className="btn-ghost h-10 text-sm px-4"
@@ -669,7 +669,7 @@ export default function SuppliersPage() {
               >
                 {busy ? (
                   <>
-                    <span className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="h-3.5 w-3.5 border-2 border-paper-3/50 border-t-paper-2 rounded-full animate-spin" />
                     Salvando…
                   </>
                 ) : (
@@ -701,8 +701,8 @@ export default function SuppliersPage() {
                 <Trash2 className="h-6 w-6 text-rose-400" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-100">Excluir fornecedor</h2>
-                <p className="text-sm text-slate-400">
+                <h2 className="text-lg font-bold text-paper">Excluir fornecedor</h2>
+                <p className="text-sm text-paper-3">
                   <strong>{delSupplier.name}</strong> será removido permanentemente.
                 </p>
               </div>
@@ -730,7 +730,7 @@ export default function SuppliersPage() {
               >
                 {busy ? (
                   <>
-                    <span className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="h-3.5 w-3.5 border-2 border-paper-3/50 border-t-paper-2 rounded-full animate-spin" />
                     Excluindo…
                   </>
                 ) : (
@@ -773,12 +773,12 @@ type SupplierRowProps = {
 
 function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }: SupplierRowProps) {
   return (
-    <div className={`px-5 py-3 flex items-center gap-3 hover:bg-slate-900/40 ${!supplier.active ? 'opacity-60' : ''}`}>
-      <span className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 bg-gradient-to-br from-sky-500 to-indigo-600">
+    <div className={`px-5 py-3 flex items-center gap-3 hover:bg-bg-2 ${!supplier.active ? 'opacity-60' : ''}`}>
+      <span className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 bg-accent text-bg">
         {supplier.name.charAt(0).toUpperCase()}
       </span>
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold text-slate-100 truncate flex items-center gap-2">
+        <div className="text-sm font-semibold text-paper truncate flex items-center gap-2">
           {supplier.name}
           {!supplier.active && (
             <span className="text-[10px] uppercase tracking-wider text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded">
@@ -786,7 +786,7 @@ function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }:
             </span>
           )}
         </div>
-        <div className="text-xs text-slate-500 truncate flex items-center gap-2">
+        <div className="text-xs text-paper-3 truncate flex items-center gap-2">
           {supplier.document && <span className="font-mono">{formatDocument(supplier.document)}</span>}
           {supplier.document && (supplier.contactName || supplier.email || supplier.phone) && <span>·</span>}
           {supplier.contactName && <span>{supplier.contactName}</span>}
@@ -804,7 +804,7 @@ function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }:
           )}
         </div>
         {(supplier.city || supplier.paymentTerms || supplier.leadTimeDays != null) && (
-          <div className="text-[10px] text-slate-500 truncate flex items-center gap-2 mt-0.5">
+          <div className="text-[10px] text-paper-3 truncate flex items-center gap-2 mt-0.5">
             {(supplier.city || supplier.state) && (
               <span className="inline-flex items-center gap-1">
                 <MapPin className="h-3 w-3" />

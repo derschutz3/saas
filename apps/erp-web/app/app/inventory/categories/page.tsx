@@ -274,8 +274,8 @@ export default function CategoriesPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-slate-100">Categorias</h1>
-          <p className="text-sm text-slate-500">
+          <h1 className="text-xl font-bold text-paper">Categorias</h1>
+          <p className="text-sm text-paper-3">
             {active.length} {active.length === 1 ? 'categoria ativa' : 'categorias ativas'}
             {archived.length > 0 && ` · ${archived.length} arquivada(s)`}
           </p>
@@ -301,17 +301,17 @@ export default function CategoriesPage() {
       {/* Lista de categorias ativas */}
       <div className="card overflow-hidden">
         <div className="card-top-line" />
-        <div className="px-5 py-3 border-b border-slate-800/40 flex items-center gap-3">
-          <Tag className="h-4 w-4 text-slate-400" />
-          <span className="text-sm font-semibold text-slate-200">Lista de categorias</span>
-          <span className="text-xs text-slate-500 ml-auto">
+        <div className="px-5 py-3 border-b border-line/40 flex items-center gap-3">
+          <Tag className="h-4 w-4 text-paper-3" />
+          <span className="text-sm font-semibold text-paper-2">Lista de categorias</span>
+          <span className="text-xs text-paper-3 ml-auto">
             {isLoading ? 'carregando…' : `${active.length} ativa(s)`}
           </span>
         </div>
 
-        <div className="divide-y divide-slate-800/40">
+        <div className="divide-y divide-line/40">
           {active.length === 0 && !isLoading && (
-            <div className="p-8 text-center text-sm text-slate-500">
+            <div className="p-8 text-center text-sm text-paper-3">
               Nenhuma categoria cadastrada. Clique em <strong>Nova categoria</strong> para começar.
             </div>
           )}
@@ -325,10 +325,10 @@ export default function CategoriesPage() {
               onDragEnd={() => { setDragId(null); setDragOverId(null) }}
               onDrop={(e) => onDrop(e, c.id)}
               className={`px-5 py-3 flex items-center gap-3 transition-colors ${
-                dragOverId === c.id ? 'bg-sky-900/30' : 'hover:bg-slate-900/40'
+                dragOverId === c.id ? 'bg-accent/10' : 'hover:bg-bg-2'
               } ${dragId === c.id ? 'opacity-50' : ''}`}
             >
-              <GripVertical className="h-5 w-5 text-slate-600 cursor-grab active:cursor-grabbing shrink-0" />
+              <GripVertical className="h-5 w-5 text-paper-3 cursor-grab active:cursor-grabbing shrink-0" />
               <span
                 className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 shadow-sm"
                 style={{ background: c.color ?? '#64748b' }}
@@ -337,14 +337,14 @@ export default function CategoriesPage() {
                 {c.name.charAt(0).toUpperCase()}
               </span>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold text-slate-100 truncate">
+                <div className="text-sm font-semibold text-paper truncate">
                   {c.name}
                 </div>
                 {c.description && (
-                  <div className="text-xs text-slate-500 truncate">{c.description}</div>
+                  <div className="text-xs text-paper-3 truncate">{c.description}</div>
                 )}
               </div>
-              <div className="text-xs text-slate-400 bg-slate-800/60 px-2.5 py-1 rounded-md shrink-0">
+              <div className="text-xs text-paper-3 bg-bg-3 px-2.5 py-1 rounded-md shrink-0">
                 {c.productCount ?? 0} {c.productCount === 1 ? 'item' : 'itens'}
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
@@ -383,8 +383,8 @@ export default function CategoriesPage() {
           ))}
 
           {systemCat && (
-            <div className="px-5 py-3 flex items-center gap-3 bg-slate-900/30">
-              <Package className="h-5 w-5 text-slate-600 shrink-0" />
+            <div className="px-5 py-3 flex items-center gap-3 bg-bg-2">
+              <Package className="h-5 w-5 text-paper-3 shrink-0" />
               <span
                 className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 opacity-70"
                 style={{ background: systemCat.color ?? '#64748b' }}
@@ -392,15 +392,15 @@ export default function CategoriesPage() {
                 {systemCat.name.charAt(0).toUpperCase()}
               </span>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-semibold text-slate-300 truncate flex items-center gap-2">
+                <div className="text-sm font-semibold text-paper-2 truncate flex items-center gap-2">
                   {systemCat.name}
-                  <span className="text-[10px] uppercase tracking-wider text-slate-500 bg-slate-800/60 px-1.5 py-0.5 rounded">
+                  <span className="text-[10px] uppercase tracking-wider text-paper-3 bg-bg-3 px-1.5 py-0.5 rounded">
                     sistema
                   </span>
                 </div>
-                <div className="text-xs text-slate-500 truncate">{systemCat.description}</div>
+                <div className="text-xs text-paper-3 truncate">{systemCat.description}</div>
               </div>
-              <div className="text-xs text-slate-500 bg-slate-800/60 px-2.5 py-1 rounded-md shrink-0">
+              <div className="text-xs text-paper-3 bg-bg-3 px-2.5 py-1 rounded-md shrink-0">
                 {systemCat.productCount ?? 0} {systemCat.productCount === 1 ? 'item' : 'itens'}
               </div>
             </div>
@@ -413,17 +413,17 @@ export default function CategoriesPage() {
         <div className="card overflow-hidden">
           <button
             type="button"
-            className="w-full px-5 py-3 flex items-center gap-2 text-sm text-slate-400 hover:bg-slate-900/40"
+            className="w-full px-5 py-3 flex items-center gap-2 text-sm text-paper-3 hover:bg-bg-2"
             onClick={() => setExpandedArchived((v) => !v)}
           >
             <ChevronRight className={`h-4 w-4 transition-transform ${expandedArchived ? 'rotate-90' : ''}`} />
             <span>{archived.length} {archived.length === 1 ? 'categoria arquivada' : 'categorias arquivadas'}</span>
           </button>
           {expandedArchived && (
-            <div className="divide-y divide-slate-800/40 border-t border-slate-800/40">
+            <div className="divide-y divide-line/40 border-t border-line/40">
               {archived.map((c) => (
                 <div key={c.id} className="px-5 py-3 flex items-center gap-3">
-                  <Archive className="h-4 w-4 text-slate-600" />
+                  <Archive className="h-4 w-4 text-paper-3" />
                   <span
                     className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm opacity-50"
                     style={{ background: c.color ?? '#64748b' }}
@@ -431,7 +431,7 @@ export default function CategoriesPage() {
                     {c.name.charAt(0).toUpperCase()}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm text-slate-400 truncate line-through">{c.name}</div>
+                    <div className="text-sm text-paper-3 truncate line-through">{c.name}</div>
                   </div>
                   <button
                     type="button"
@@ -463,10 +463,10 @@ export default function CategoriesPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 id="cat-form-title" className="text-lg font-bold text-slate-100">
+                <h2 id="cat-form-title" className="text-lg font-bold text-paper">
                   {form.category ? 'Editar categoria' : 'Nova categoria'}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-paper-3 mt-0.5">
                   {form.category
                     ? `Alterando "${form.category.name}"`
                     : 'Defina um nome e escolha uma cor'}
@@ -474,7 +474,7 @@ export default function CategoriesPage() {
               </div>
               <button
                 type="button"
-                className="p-1.5 rounded hover:bg-slate-800 text-slate-400"
+                className="p-1.5 rounded hover:bg-bg-2 text-paper-3"
                 onClick={() => setForm((f) => ({ ...f, open: false }))}
                 disabled={busy}
                 aria-label="Fechar"
@@ -484,7 +484,7 @@ export default function CategoriesPage() {
             </div>
 
             {/* PREVIEW GRANDE */}
-            <div className="flex items-center gap-3 p-4 bg-slate-900/60 border border-slate-800 rounded-lg">
+            <div className="flex items-center gap-3 p-4 bg-bg-3 border border-line rounded-lg">
               <span
                 className="h-14 w-14 rounded-lg flex items-center justify-center text-paper font-bold text-xl shadow shrink-0 transition-colors"
                 style={{ background: previewColor }}
@@ -492,13 +492,13 @@ export default function CategoriesPage() {
                 {(form.name.trim().charAt(0) || '?').toUpperCase()}
               </span>
               <div className="flex-1 min-w-0">
-                <div className="text-sm font-bold text-slate-100 truncate">
+                <div className="text-sm font-bold text-paper truncate">
                   {form.name.trim() || 'Nome da categoria'}
                 </div>
-                <div className="text-xs text-slate-500 truncate">
+                <div className="text-xs text-paper-3 truncate">
                   {form.description.trim() || 'Sem descrição'}
                 </div>
-                <div className="text-[10px] text-slate-600 font-mono mt-0.5">
+                <div className="text-[10px] text-paper-3 font-mono mt-0.5">
                   {previewColor}
                 </div>
               </div>
@@ -506,7 +506,7 @@ export default function CategoriesPage() {
 
             {/* NOME */}
             <div>
-              <label htmlFor="cat-name" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+              <label htmlFor="cat-name" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                 <Tag className="h-3.5 w-3.5" /> Nome *
               </label>
               <input
@@ -529,7 +529,7 @@ export default function CategoriesPage() {
 
             {/* DESCRIÇÃO */}
             <div>
-              <label htmlFor="cat-desc" className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+              <label htmlFor="cat-desc" className="text-xs uppercase tracking-wider text-paper-3 font-semibold">
                 Descrição (opcional)
               </label>
               <input
@@ -546,7 +546,7 @@ export default function CategoriesPage() {
 
             {/* COR — PRESETS */}
             <div>
-              <label className="text-xs uppercase tracking-wider text-slate-400 font-semibold">
+              <label className="text-xs uppercase tracking-wider text-paper-3 font-semibold">
                 Cor
               </label>
               <div className="flex flex-wrap gap-2.5 mt-2">
@@ -573,12 +573,12 @@ export default function CategoriesPage() {
 
             {/* COR — CUSTOM HEX */}
             <div>
-              <label htmlFor="cat-color-hex" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+              <label htmlFor="cat-color-hex" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                 <Hash className="h-3.5 w-3.5" /> Cor personalizada (hex)
               </label>
               <div className="flex items-center gap-2 mt-2">
                 <div
-                  className="h-10 w-10 rounded-lg border border-slate-700 shrink-0"
+                  className="h-10 w-10 rounded-lg border border-line shrink-0"
                   style={{ background: HEX_RE.test(form.colorCustom) ? form.colorCustom : 'transparent' }}
                 />
                 <input
@@ -599,7 +599,7 @@ export default function CategoriesPage() {
                 />
                 <input
                   type="color"
-                  className="h-10 w-10 rounded-lg border border-slate-700 bg-transparent cursor-pointer shrink-0"
+                  className="h-10 w-10 rounded-lg border border-line bg-transparent cursor-pointer shrink-0"
                   value={HEX_RE.test(form.colorCustom) ? form.colorCustom : '#0ea5e9'}
                   onChange={(e) => setForm((f) => ({ ...f, colorCustom: e.target.value, color: null }))}
                   disabled={busy}
@@ -615,7 +615,7 @@ export default function CategoriesPage() {
             </div>
 
             {/* BOTÕES */}
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-800/40">
+            <div className="flex justify-end gap-2 pt-2 border-t border-line/40">
               <button
                 type="button"
                 className="btn-ghost h-10 text-sm px-4"
@@ -632,7 +632,7 @@ export default function CategoriesPage() {
               >
                 {busy ? (
                   <>
-                    <span className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="h-3.5 w-3.5 border-2 border-paper-3/50 border-t-paper-2 rounded-full animate-spin" />
                     Salvando…
                   </>
                 ) : (
@@ -664,8 +664,8 @@ export default function CategoriesPage() {
                 <Trash2 className="h-6 w-6 text-rose-400" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-100">Excluir categoria</h2>
-                <p className="text-sm text-slate-400">
+                <h2 className="text-lg font-bold text-paper">Excluir categoria</h2>
+                <p className="text-sm text-paper-3">
                   <strong>{del.category.name}</strong> será removida permanentemente.
                 </p>
               </div>
@@ -677,7 +677,7 @@ export default function CategoriesPage() {
             </div>
 
             <div>
-              <label htmlFor="del-fallback" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+              <label htmlFor="del-fallback" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                 <FolderOpen className="h-3.5 w-3.5" /> Mover itens para:
               </label>
               <select
@@ -720,7 +720,7 @@ export default function CategoriesPage() {
               >
                 {busy ? (
                   <>
-                    <span className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="h-3.5 w-3.5 border-2 border-paper-3/50 border-t-paper-2 rounded-full animate-spin" />
                     Excluindo…
                   </>
                 ) : (

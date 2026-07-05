@@ -286,11 +286,11 @@ export default function CustomersPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-slate-100 flex items-center gap-2">
-            <Users className="h-5 w-5 text-slate-400" />
+          <h1 className="text-xl font-bold text-paper flex items-center gap-2">
+            <Users className="h-5 w-5 text-paper-3" />
             Clientes
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-paper-3">
             {stats ? `${stats.active} ativos · ${stats.vip} VIP` : 'carregando…'}
             {stats && stats.archived > 0 && ` · ${stats.archived} arquivado(s)`}
           </p>
@@ -309,7 +309,7 @@ export default function CustomersPage() {
       {/* KPIs */}
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <StatCard icon={Users} label="Total" value={stats.total} color="text-slate-200" />
+          <StatCard icon={Users} label="Total" value={stats.total} color="text-paper-2" />
           <StatCard icon={Check} label="Ativos" value={stats.active} color="text-emerald-300" />
           <StatCard icon={User} label="Leads" value={stats.byLifecycle.lead} color="text-sky-300" />
           <StatCard icon={Star} label="VIP" value={stats.vip} color="text-amber-300" />
@@ -326,7 +326,7 @@ export default function CustomersPage() {
       {/* Filtros */}
       <div className="card p-3 flex items-center gap-3 flex-wrap">
         <div className="relative flex-1 min-w-[200px]">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-paper-3" />
           <input
             type="text"
             placeholder="Buscar por nome, CNPJ/CPF, e-mail, telefone, tag ou cidade…"
@@ -353,7 +353,7 @@ export default function CustomersPage() {
           className={`h-10 px-3 text-xs font-semibold rounded-md border flex items-center gap-1.5 transition-colors ${
             showArchived
               ? 'border-amber-600 bg-amber-950/40 text-amber-200'
-              : 'border-slate-700 bg-slate-800/40 text-slate-300 hover:bg-slate-800/70'
+              : 'border-line bg-bg-2 text-paper-2 hover:bg-bg-3'
           }`}
           onClick={() => setShowArchived((v) => !v)}
           disabled={busy}
@@ -367,16 +367,16 @@ export default function CustomersPage() {
       {/* Lista */}
       <div className="card overflow-hidden">
         <div className="card-top-line" />
-        <div className="px-5 py-3 border-b border-slate-800/40 flex items-center gap-3">
-          <Users className="h-4 w-4 text-slate-400" />
-          <span className="text-sm font-semibold text-slate-200">Lista de clientes</span>
-          <span className="text-xs text-slate-500 ml-auto">
+        <div className="px-5 py-3 border-b border-line/40 flex items-center gap-3">
+          <Users className="h-4 w-4 text-paper-3" />
+          <span className="text-sm font-semibold text-paper-2">Lista de clientes</span>
+          <span className="text-xs text-paper-3 ml-auto">
             {isLoading ? 'carregando…' : `${filtered.length} de ${all.length}`}
           </span>
         </div>
-        <div className="divide-y divide-slate-800/40">
+        <div className="divide-y divide-line/40">
           {filtered.length === 0 && !isLoading && (
-            <div className="p-8 text-center text-sm text-slate-500">
+            <div className="p-8 text-center text-sm text-paper-3">
               {query
                 ? `Nenhum cliente encontrado para "${query}".`
                 : showArchived
@@ -415,10 +415,10 @@ export default function CustomersPage() {
           >
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-slate-100">
+                <h2 className="text-lg font-bold text-paper">
                   {editingCustomer ? 'Editar cliente' : 'Novo cliente'}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-paper-3 mt-0.5">
                   {editingCustomer
                     ? `Alterando "${editingCustomer.name}"`
                     : 'Cadastre um novo cliente com dados de contato e ciclo de vida'}
@@ -426,7 +426,7 @@ export default function CustomersPage() {
               </div>
               <button
                 type="button"
-                className="p-1.5 rounded hover:bg-slate-800 text-slate-400"
+                className="p-1.5 rounded hover:bg-bg-2 text-paper-3"
                 onClick={closeForm}
                 disabled={busy}
                 aria-label="Fechar"
@@ -438,7 +438,7 @@ export default function CustomersPage() {
             {/* DADOS BÁSICOS */}
             <div className="space-y-3">
               <div>
-                <label htmlFor="cust-name" className="text-xs uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+                <label htmlFor="cust-name" className="text-xs uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
                   <Building2 className="h-3.5 w-3.5" /> Nome / Razão social *
                 </label>
                 <input
@@ -457,7 +457,7 @@ export default function CustomersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="cust-trade" className="text-xs text-slate-400">Nome fantasia</label>
+                  <label htmlFor="cust-trade" className="text-xs text-paper-3">Nome fantasia</label>
                   <input
                     key={`trade-${fieldsKey}`}
                     id="cust-trade"
@@ -471,7 +471,7 @@ export default function CustomersPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="cust-taxid" className="text-xs text-slate-400">CNPJ / CPF</label>
+                  <label htmlFor="cust-taxid" className="text-xs text-paper-3">CNPJ / CPF</label>
                   <input
                     key={`taxid-${fieldsKey}`}
                     id="cust-taxid"
@@ -488,7 +488,7 @@ export default function CustomersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="cust-email" className="text-xs text-slate-400">E-mail</label>
+                  <label htmlFor="cust-email" className="text-xs text-paper-3">E-mail</label>
                   <input
                     key={`email-${fieldsKey}`}
                     id="cust-email"
@@ -502,7 +502,7 @@ export default function CustomersPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="cust-phone" className="text-xs text-slate-400">Telefone</label>
+                  <label htmlFor="cust-phone" className="text-xs text-paper-3">Telefone</label>
                   <input
                     key={`phone-${fieldsKey}`}
                     id="cust-phone"
@@ -519,7 +519,7 @@ export default function CustomersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="cust-wa" className="text-xs text-slate-400">WhatsApp</label>
+                  <label htmlFor="cust-wa" className="text-xs text-paper-3">WhatsApp</label>
                   <input
                     key={`wa-${fieldsKey}`}
                     id="cust-wa"
@@ -533,7 +533,7 @@ export default function CustomersPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="cust-lifecycle" className="text-xs text-slate-400">Ciclo de vida</label>
+                  <label htmlFor="cust-lifecycle" className="text-xs text-paper-3">Ciclo de vida</label>
                   <select
                     id="cust-lifecycle"
                     className="input-base h-10 w-full px-3 mt-1 text-sm"
@@ -551,7 +551,7 @@ export default function CustomersPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 <div>
-                  <label htmlFor="cust-tags" className="text-xs text-slate-400">Tags (separadas por vírgula)</label>
+                  <label htmlFor="cust-tags" className="text-xs text-paper-3">Tags (separadas por vírgula)</label>
                   <input
                     id="cust-tags"
                     type="text"
@@ -563,7 +563,7 @@ export default function CustomersPage() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="cust-credit" className="text-xs text-slate-400">Limite de crédito (R$)</label>
+                  <label htmlFor="cust-credit" className="text-xs text-paper-3">Limite de crédito (R$)</label>
                   <input
                     id="cust-credit"
                     type="text"
@@ -579,23 +579,23 @@ export default function CustomersPage() {
             </div>
 
             {/* ENDEREÇO (collapsible) */}
-            <div className="border border-slate-800 rounded-lg">
+            <div className="border border-line rounded-lg">
               <button
                 type="button"
-                className="w-full px-3 py-2 flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-slate-300 hover:bg-slate-800/40"
+                className="w-full px-3 py-2 flex items-center gap-2 text-xs uppercase tracking-wider font-semibold text-paper-2 hover:bg-bg-2"
                 onClick={() => setFields((f) => ({ ...f, showAddress: !f.showAddress }))}
                 disabled={busy}
               >
                 {fields.showAddress ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                 <MapPin className="h-3.5 w-3.5" /> Endereço
-                <span className="text-[10px] text-slate-500 font-normal normal-case ml-auto">
+                <span className="text-[10px] text-paper-3 font-normal normal-case ml-auto">
                   {fields.city ? `${fields.city}${fields.state ? `/${fields.state}` : ''}` : 'opcional'}
                 </span>
               </button>
               {fields.showAddress && (
-                <div className="p-3 space-y-3 border-t border-slate-800">
+                <div className="p-3 space-y-3 border-t border-line">
                   <div>
-                    <label htmlFor="cust-address" className="text-xs text-slate-400">Logradouro</label>
+                    <label htmlFor="cust-address" className="text-xs text-paper-3">Logradouro</label>
                     <input
                       id="cust-address"
                       type="text"
@@ -609,7 +609,7 @@ export default function CustomersPage() {
                   </div>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
                     <div className="col-span-2">
-                      <label htmlFor="cust-city" className="text-xs text-slate-400">Cidade</label>
+                      <label htmlFor="cust-city" className="text-xs text-paper-3">Cidade</label>
                       <input
                         id="cust-city"
                         type="text"
@@ -622,7 +622,7 @@ export default function CustomersPage() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="cust-state" className="text-xs text-slate-400">UF</label>
+                      <label htmlFor="cust-state" className="text-xs text-paper-3">UF</label>
                       <select
                         id="cust-state"
                         className="input-base h-10 w-full px-3 mt-1 text-sm"
@@ -637,7 +637,7 @@ export default function CustomersPage() {
                       </select>
                     </div>
                     <div>
-                      <label htmlFor="cust-zip" className="text-xs text-slate-400">CEP</label>
+                      <label htmlFor="cust-zip" className="text-xs text-paper-3">CEP</label>
                       <input
                         id="cust-zip"
                         type="text"
@@ -656,7 +656,7 @@ export default function CustomersPage() {
 
             {/* OBSERVAÇÕES */}
             <div>
-              <label htmlFor="cust-notes" className="text-xs uppercase tracking-wider text-slate-400 font-semibold">Observações</label>
+              <label htmlFor="cust-notes" className="text-xs uppercase tracking-wider text-paper-3 font-semibold">Observações</label>
               <textarea
                 id="cust-notes"
                 className="input-base min-h-[60px] w-full px-3 py-2 mt-1.5 text-sm resize-y"
@@ -669,7 +669,7 @@ export default function CustomersPage() {
             </div>
 
             {/* BOTÕES */}
-            <div className="flex justify-end gap-2 pt-2 border-t border-slate-800/40">
+            <div className="flex justify-end gap-2 pt-2 border-t border-line/40">
               <button
                 type="button"
                 className="btn-ghost h-10 text-sm px-4"
@@ -686,7 +686,7 @@ export default function CustomersPage() {
               >
                 {busy ? (
                   <>
-                    <span className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="h-3.5 w-3.5 border-2 border-paper-3/50 border-t-paper-2 rounded-full animate-spin" />
                     Salvando…
                   </>
                 ) : (
@@ -718,8 +718,8 @@ export default function CustomersPage() {
                 <Trash2 className="h-6 w-6 text-rose-400" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-100">Excluir cliente</h2>
-                <p className="text-sm text-slate-400">
+                <h2 className="text-lg font-bold text-paper">Excluir cliente</h2>
+                <p className="text-sm text-paper-3">
                   <strong>{delCustomer.name}</strong> será removido permanentemente.
                 </p>
               </div>
@@ -745,7 +745,7 @@ export default function CustomersPage() {
               >
                 {busy ? (
                   <>
-                    <span className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    <span className="h-3.5 w-3.5 border-2 border-paper-3/50 border-t-paper-2 rounded-full animate-spin" />
                     Excluindo…
                   </>
                 ) : (
@@ -780,12 +780,12 @@ export default function CustomersPage() {
 function StatCard({ icon: Icon, label, value, color }: { icon: typeof Users; label: string; value: number; color: string }) {
   return (
     <div className="card p-3 flex items-center gap-3">
-      <div className="h-9 w-9 rounded-lg bg-slate-800/60 flex items-center justify-center shrink-0">
+      <div className="h-9 w-9 rounded-lg bg-bg-3 flex items-center justify-center shrink-0">
         <Icon className={`h-4 w-4 ${color}`} />
       </div>
       <div>
         <div className={`text-2xl font-bold ${color}`}>{value}</div>
-        <div className="text-[10px] text-slate-500 uppercase tracking-wider">{label}</div>
+        <div className="text-[10px] text-paper-3 uppercase tracking-wider">{label}</div>
       </div>
     </div>
   )
@@ -802,12 +802,12 @@ type CustomerRowProps = {
 
 function CustomerRow({ customer, busy, onEdit, onArchive, onRestore, onDelete }: CustomerRowProps) {
   return (
-    <div className={`px-5 py-3 flex items-center gap-3 hover:bg-slate-900/40 ${!customer.active ? 'opacity-60' : ''}`}>
-      <span className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 bg-gradient-to-br from-emerald-500 to-teal-600">
+    <div className={`px-5 py-3 flex items-center gap-3 hover:bg-bg-2 ${!customer.active ? 'opacity-60' : ''}`}>
+      <span className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 bg-emerald text-bg">
         {customer.name.charAt(0).toUpperCase()}
       </span>
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-semibold text-slate-100 truncate flex items-center gap-2 flex-wrap">
+        <div className="text-sm font-semibold text-paper truncate flex items-center gap-2 flex-wrap">
           {customer.name}
           <span className={`text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded border ${LIFECYCLE_TONE[customer.lifecycle]}`}>
             {LIFECYCLE_LABELS[customer.lifecycle]}
@@ -823,7 +823,7 @@ function CustomerRow({ customer, busy, onEdit, onArchive, onRestore, onDelete }:
             </span>
           )}
         </div>
-        <div className="text-xs text-slate-500 truncate flex items-center gap-2">
+        <div className="text-xs text-paper-3 truncate flex items-center gap-2">
           {customer.taxId && <span className="font-mono">{formatDocument(customer.taxId)}</span>}
           {customer.taxId && (customer.email || customer.phone) && <span>·</span>}
           {customer.email && (
@@ -838,7 +838,7 @@ function CustomerRow({ customer, busy, onEdit, onArchive, onRestore, onDelete }:
             </span>
           )}
         </div>
-        <div className="text-[10px] text-slate-500 truncate flex items-center gap-2 mt-0.5">
+        <div className="text-[10px] text-paper-3 truncate flex items-center gap-2 mt-0.5">
           {customer.whatsapp && (
             <span className="inline-flex items-center gap-1">
               <MessageCircle className="h-3 w-3" /> {formatPhone(customer.whatsapp)}
