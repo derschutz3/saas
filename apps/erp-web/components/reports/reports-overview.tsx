@@ -7,6 +7,7 @@ import {
   Sparkles, ArrowUpRight, ArrowDownRight,
   ChevronDown,
 } from 'lucide-react'
+import { DateRangePicker, type DateRange } from '@/components/ui/date-range-picker'
 import {
   AreaChart, DonutChart, BarChart, Sparkline, Heatmap, StackedBar, GaugeChart, AnimatedNumber,
 } from '@/components/dashboard/charts'
@@ -160,30 +161,44 @@ const ReportsKpi = memo(function ReportsKpi({ k, idx }: { k: typeof KPI_REPORTS[
 })
 
 const RevenueTrend = memo(function RevenueTrend() {
-  const [period, setPeriod] = useState<'7d' | '30d' | '90d'>('30d')
-  const data = period === '7d' ? REVENUE_DAILY : REVENUE_30D
+  const [range, setRange] = useState<DateRange>(() => {
+    // Default: últimos 30 dias
+    const today = new Date(); today.setHours(0, 0, 0, 0)
+    const start = new Date(today); start.setDate(today.getDate() - 29)
+    return {
+      from: start.toISOString().slice(0, 10),
+      to: today.toISOString().slice(0, 10),
+      presetId: '30d',
+    }
+  })
+
+  // Seleciona a série mock com base no range.
+  const days = Math.max(
+    1,
+    Math.round(
+      (new Date(range.to).getTime() - new Date(range.from).getTime()) / 86400000,
+    ) + 1,
+  )
+  const data = days <= 7 ? REVENUE_DAILY : REVENUE_30D
+
   return (
     <article className="card p-6 anim-fade-up" style={{ animationDelay: '320ms' }}>
-      <header className="flex items-start justify-between mb-6">
+      <header className="flex items-start justify-between mb-6 flex-wrap gap-4">
         <div>
           <span className="label">Evolução temporal</span>
           <h2 className="mt-1 serif-h2 text-[28px] text-paper">
             Receita por <span className="italic-accent text-accent">período.</span>
           </h2>
         </div>
-        <div className="flex gap-1 rounded-full bg-bg p-1 border border-line">
-          {(['7d', '30d', '90d'] as const).map((p) => (
-            <button
-              key={p}
-              onClick={() => setPeriod(p)}
-              className={`px-3 h-7 rounded-full font-mono text-[10px] tracking-[0.18em] uppercase transition-all duration-200 ${
-                period === p ? 'bg-accent text-bg' : 'text-paper-3 hover:text-paper'
-              }`}
-            >
-              {p}
-            </button>
-          ))}
-        </div>
+        <DateRangePicker
+          presets={[
+            { id: '7d',  label: '7 dias',  days: 7  },
+            { id: '30d', label: '30 dias', days: 30 },
+            { id: '90d', label: '90 dias', days: 90 },
+          ]}
+          value={range}
+          onChange={setRange}
+        />
       </header>
 
       <div className="grid grid-cols-3 gap-4 mb-6">
