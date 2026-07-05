@@ -242,13 +242,13 @@ export default function NewOrderPage() {
           <button
             type="button"
             onClick={() => router.push('/app/orders/queue')}
-            className="inline-flex items-center gap-1 text-[11px] text-white/50 hover:text-white mb-1 transition-colors"
+            className="btn-icon gap-1 text-[11px] text-paper-3 hover:text-paper mb-1"
           >
             <ArrowLeft className="size-3" />
             Voltar para fila
           </button>
-          <h1 className="text-xl font-semibold text-white">Novo Pedido</h1>
-          <p className="text-sm text-white/50 mt-1">
+          <h1 className="text-xl font-semibold text-paper">Novo Pedido</h1>
+          <p className="text-sm text-paper-3 mt-1">
             Selecione o canal, adicione produtos e finalize o pedido
           </p>
         </div>
@@ -271,7 +271,7 @@ export default function NewOrderPage() {
                     className={`px-3 h-9 rounded-lg text-xs font-semibold transition-colors ${
                       active
                         ? 'bg-accent/15 text-accent border border-accent/30'
-                        : 'bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white border border-transparent'
+                        : 'bg-bg-2 text-paper-2 hover:bg-bg-3 hover:text-paper border border-transparent'
                     }`}
                   >
                     {c.label}
@@ -285,55 +285,55 @@ export default function NewOrderPage() {
           <section className="card p-5">
             <SectionTitle icon={Search} title="Adicionar produtos" />
             <div className="relative mb-3">
-              <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+              <Search className="size-4 absolute left-3 top-1/2 -translate-y-1/2 text-paper-3" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Buscar por nome ou SKU…"
-                className="w-full h-10 pl-10 pr-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50"
+                className="input-base pl-10"
               />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 size-6 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.05]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 size-6 rounded flex items-center justify-center text-paper-3 hover:text-paper hover:bg-bg-3"
                 >
                   <X className="size-3" />
                 </button>
               )}
             </div>
 
-            <div className="max-h-[280px] overflow-y-auto rounded-lg border border-white/[0.05]">
+            <div className="max-h-[280px] overflow-y-auto rounded-lg border border-line">
               {isLoadingProducts && products.length === 0 ? (
-                <div className="p-8 text-center text-xs text-white/40 flex items-center justify-center gap-2">
+                <div className="p-8 text-center text-xs text-paper-3 flex items-center justify-center gap-2">
                   <Loader2 className="size-3.5 animate-spin" />
                   Buscando produtos…
                 </div>
               ) : products.length === 0 ? (
                 <div className="p-8 text-center">
-                  <Package className="size-6 text-white/20 mx-auto mb-2" />
-                  <div className="text-xs text-white/60">
+                  <Package className="size-6 text-paper-3/60 mx-auto mb-2" />
+                  <div className="text-xs text-paper-2">
                     {debouncedSearch
                       ? 'Nenhum produto encontrado'
                       : 'Digite algo para buscar ou aguarde'}
                   </div>
                 </div>
               ) : (
-                <ul className="divide-y divide-white/[0.05]">
+                <ul className="divide-y divide-line">
                   {products.map((p) => {
                     const unit = defaultUnit(p)
                     const price = priceForUnit(unit, channel)
                     return (
                       <li
                         key={p.id}
-                        className="flex items-center gap-3 px-3 py-2.5 hover:bg-white/[0.03] transition-colors"
+                        className="flex items-center gap-3 px-3 py-2.5 hover:bg-bg-2 transition-colors"
                       >
                         <div className="flex-1 min-w-0">
-                          <div className="text-sm font-medium text-white truncate">
+                          <div className="text-sm font-medium text-paper truncate">
                             {p.name}
                           </div>
-                          <div className="flex items-center gap-1.5 text-[10px] text-white/40 mt-0.5">
+                          <div className="flex items-center gap-1.5 text-[10px] text-paper-3 mt-0.5">
                             <Hash className="size-2.5" />
                             <span className="font-mono">{p.sku}</span>
                             <span>·</span>
@@ -341,7 +341,7 @@ export default function NewOrderPage() {
                           </div>
                         </div>
                         <div className="text-right shrink-0">
-                          <div className="text-sm font-bold text-white tabular-nums">
+                          <div className="text-sm font-bold text-paper tabular-nums">
                             {price > 0 ? centsToBRL(price) : 's/ preço'}
                           </div>
                         </div>
@@ -365,16 +365,16 @@ export default function NewOrderPage() {
           <section className="card p-5">
             <div className="flex items-center justify-between mb-3">
               <SectionTitle icon={ShoppingBag} title="Itens do pedido" inline />
-              <div className="text-[10px] text-white/40">
+              <div className="text-[10px] text-paper-3">
                 {cart.length} {cart.length === 1 ? 'item' : 'itens'}
               </div>
             </div>
 
             {cart.length === 0 ? (
               <div className="py-8 text-center">
-                <ShoppingBag className="size-7 text-white/20 mx-auto mb-2" />
-                <div className="text-sm text-white/50">Carrinho vazio</div>
-                <div className="text-[11px] text-white/30 mt-1">
+                <ShoppingBag className="size-7 text-paper-3/60 mx-auto mb-2" />
+                <div className="text-sm text-paper-2">Carrinho vazio</div>
+                <div className="text-[11px] text-paper-3 mt-1">
                   Adicione produtos acima para começar
                 </div>
               </div>
@@ -445,7 +445,7 @@ export default function NewOrderPage() {
                     onChange={(e) => setDeliveryFeeReais(e.target.value)}
                     placeholder="Frete R$"
                     inputMode="decimal"
-                    className="w-full h-10 px-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50 tabular-nums"
+                    className="input-base tabular-nums"
                   />
                 </div>
               </div>
@@ -469,9 +469,9 @@ export default function NewOrderPage() {
                   mono
                 />
               )}
-              <div className="border-t border-white/[0.05] pt-2 mt-2">
+              <div className="border-t border-line pt-2 mt-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-white">Total</span>
+                  <span className="text-sm font-semibold text-paper">Total</span>
                   <span className="text-lg font-black text-accent tabular-nums">
                     {centsToBRL(totalCents)}
                   </span>
@@ -480,21 +480,21 @@ export default function NewOrderPage() {
             </div>
 
             {hasInvalidItems && (
-              <div className="mb-3 p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-[11px] text-red-300 flex items-start gap-2">
+              <div className="mb-3 p-2.5 rounded-lg border border-crimson/30 bg-crimson/10 text-[11px] text-crimson flex items-start gap-2">
                 <AlertCircle className="size-3.5 shrink-0 mt-0.5" />
                 <div>{invalidItems.length} item(ns) com quantidade ou preço inválido. Defina um preço unitário maior que zero.</div>
               </div>
             )}
 
             {submitError && (
-              <div className="mb-3 p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-[11px] text-red-300 flex items-start gap-2">
+              <div className="mb-3 p-2.5 rounded-lg border border-crimson/30 bg-crimson/10 text-[11px] text-crimson flex items-start gap-2">
                 <AlertCircle className="size-3.5 shrink-0 mt-0.5" />
                 <div>{submitError}</div>
               </div>
             )}
 
             {submitSuccess && (
-              <div className="mb-3 p-2.5 rounded-lg bg-green-500/10 border border-green-500/20 text-[11px] text-green-300 flex items-start gap-2">
+              <div className="mb-3 p-2.5 rounded-lg border border-emerald/40 bg-emerald/10 text-[11px] text-emerald flex items-start gap-2">
                 <CheckCircle2 className="size-3.5 shrink-0 mt-0.5" />
                 <div>Pedido criado! Redirecionando…</div>
               </div>
@@ -505,7 +505,7 @@ export default function NewOrderPage() {
                 type="button"
                 onClick={() => router.push('/app/orders/queue')}
                 disabled={submitting}
-                className="flex-1 h-10 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-white/70 hover:text-white transition-colors disabled:opacity-50"
+                className="btn-ghost flex-1 h-10 disabled:opacity-50"
               >
                 Cancelar
               </button>
@@ -513,7 +513,7 @@ export default function NewOrderPage() {
                 type="button"
                 onClick={handleSubmit}
                 disabled={!canSubmit}
-                className="flex-[2] h-10 rounded-lg bg-accent hover:bg-accent/90 text-accent-foreground text-sm font-bold transition-colors disabled:opacity-40 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
+                className="btn-primary flex-[2] h-10 disabled:opacity-40"
               >
                 {submitting ? (
                   <>
@@ -550,10 +550,10 @@ function SectionTitle({
 }) {
   return (
     <div className={`flex items-center gap-2 ${inline ? '' : 'mb-3'}`}>
-      <Icon className="size-3.5 text-white/40" />
-      <h2 className="text-sm font-semibold text-white">{title}</h2>
+      <Icon className="size-3.5 text-paper-3" />
+      <h2 className="text-sm font-semibold text-paper">{title}</h2>
       {subtitle && (
-        <span className="text-[10px] text-white/30 font-normal">({subtitle})</span>
+        <span className="text-[10px] text-paper-3 font-normal">({subtitle})</span>
       )}
     </div>
   )
@@ -574,14 +574,14 @@ function Field({
 }) {
   return (
     <div className="relative">
-      <Icon className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+      <Icon className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-paper-3" />
       <input
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         inputMode={inputMode}
-        className="w-full h-10 pl-9 pr-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50"
+        className="input-base pl-9"
       />
     </div>
   )
@@ -590,8 +590,8 @@ function Field({
 function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
   return (
     <div className="flex items-center justify-between text-xs">
-      <span className="text-white/50">{label}</span>
-      <span className={`text-white ${mono ? 'tabular-nums font-semibold' : ''}`}>{value}</span>
+      <span className="text-paper-2">{label}</span>
+      <span className={`text-paper ${mono ? 'tabular-nums font-semibold' : ''}`}>{value}</span>
     </div>
   )
 }
@@ -628,10 +628,10 @@ function CartRow({
   }
 
   return (
-    <div className="flex items-center gap-3 p-2.5 rounded-lg bg-white/[0.02] border border-white/[0.04]">
+    <div className="flex items-center gap-3 p-2.5 rounded-lg bg-bg-3 border border-line">
       <div className="flex-1 min-w-0">
-        <div className="text-sm font-medium text-white truncate">{item.productName}</div>
-        <div className="text-[10px] text-white/40 mt-0.5 font-mono">
+        <div className="text-sm font-medium text-paper truncate">{item.productName}</div>
+        <div className="text-[10px] text-paper-3 mt-0.5 font-mono">
           {item.sku} · {item.unitLabel}
         </div>
       </div>
@@ -641,7 +641,7 @@ function CartRow({
         <button
           type="button"
           onClick={() => onQuantity(item.quantity - 1)}
-          className="size-6 rounded-md flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] transition-colors"
+          className="size-6 rounded-md flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 transition-colors"
         >
           <Minus className="size-3" />
         </button>
@@ -650,12 +650,12 @@ function CartRow({
           min={1}
           value={item.quantity}
           onChange={(e) => onQuantity(Math.max(0, parseInt(e.target.value, 10) || 0))}
-          className="w-12 h-7 text-center text-sm font-bold text-white bg-white/[0.04] border border-white/[0.08] rounded-md focus:outline-none focus:border-accent/50 tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+          className="input-base w-12 h-7 text-center !bg-bg-2 !border-line"
         />
         <button
           type="button"
           onClick={() => onQuantity(item.quantity + 1)}
-          className="size-6 rounded-md flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] transition-colors"
+          className="size-6 rounded-md flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 transition-colors"
         >
           <Plus className="size-3" />
         </button>
@@ -663,7 +663,7 @@ function CartRow({
 
       {/* Preço unitário (editável) */}
       <div className="relative w-24">
-        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-white/40">
+        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[10px] text-paper-3">
           R$
         </span>
         <input
@@ -675,7 +675,7 @@ function CartRow({
           onKeyDown={(e) => {
             if (e.key === 'Enter') (e.target as HTMLInputElement).blur()
           }}
-          className="w-full h-7 pl-6 pr-1 text-right text-sm font-semibold text-white bg-white/[0.04] border border-white/[0.08] rounded-md focus:outline-none focus:border-accent/50 tabular-nums"
+          className="input-base pl-6 pr-1 text-right !h-7 !bg-bg-2 !border-line tabular-nums"
         />
       </div>
 
@@ -688,7 +688,7 @@ function CartRow({
       <button
         type="button"
         onClick={onRemove}
-        className="size-7 rounded-md flex items-center justify-center text-white/40 hover:text-red-400 hover:bg-red-500/10 transition-colors"
+        className="size-7 rounded-md flex items-center justify-center text-paper-3 hover:text-crimson hover:bg-crimson/10 transition-colors"
         aria-label="Remover"
       >
         <Trash2 className="size-3.5" />

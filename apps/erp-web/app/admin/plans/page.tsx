@@ -99,8 +99,8 @@ export default function PlansPage() {
     <div className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-xl font-semibold text-white">Planos</h1>
-          <p className="text-sm text-white/50 mt-1">Gerencie planos, preços e features oferecidas</p>
+          <h1 className="text-xl font-semibold text-paper">Planos</h1>
+          <p className="text-sm text-paper-2 mt-1">Gerencie planos, preços e features oferecidas</p>
         </div>
         <button className="btn-primary h-9 gap-2 px-4 text-xs">+ Novo plano</button>
       </div>

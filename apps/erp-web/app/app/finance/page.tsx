@@ -240,12 +240,12 @@ export default function FinancePage() {
       {/* HEADER */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-white">Contas a Receber</h1>
-          <p className="text-sm text-white/50 mt-1">
+          <h1 className="text-xl font-semibold text-paper">Contas a Receber</h1>
+          <p className="text-sm text-paper-2 mt-1">
             Títulos gerados pelos pedidos · {filtered.length} título
             {filtered.length === 1 ? '' : 's'}
             {filtered.length !== all.length && (
-              <span className="text-white/30"> de {all.length}</span>
+              <span className="text-paper-3/80"> de {all.length}</span>
             )}
           </p>
         </div>
@@ -254,7 +254,7 @@ export default function FinancePage() {
             type="button"
             onClick={() => mutate()}
             disabled={isValidating}
-            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-white/70 hover:text-white transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-bg-2 hover:bg-bg-3 border border-line text-xs text-paper-2 hover:text-paper transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`size-3.5 ${isValidating ? 'animate-spin' : ''}`} />
             Atualizar
@@ -303,19 +303,19 @@ export default function FinancePage() {
       <div className="card p-4 space-y-3">
         <div className="grid gap-2 md:grid-cols-[1fr_auto]">
           <div className="relative">
-            <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+            <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-paper-3" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por ID do título ou do pedido…"
-              className="w-full h-9 pl-9 pr-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50"
+              className="w-full h-9 pl-9 pr-3 rounded-lg bg-bg-2 border border-line text-sm text-paper placeholder:text-paper-3 focus:outline-none focus:border-accent/50"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 size-5 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.05]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 size-5 rounded flex items-center justify-center text-paper-3 hover:text-paper hover:bg-bg-2"
               >
                 <X className="size-3" />
               </button>
@@ -324,7 +324,7 @@ export default function FinancePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-white/40 mr-2 font-semibold">
+          <span className="text-[10px] uppercase tracking-wider text-paper-3 mr-2 font-semibold">
             Status
           </span>
           {STATUS_FILTERS.map((f) => {
@@ -337,7 +337,7 @@ export default function FinancePage() {
                 className={`px-3 h-7 rounded-lg text-[11px] font-medium transition-colors ${
                   active
                     ? 'bg-accent/15 text-accent border border-accent/30'
-                    : 'bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white border border-transparent'
+                    : 'bg-bg-2 text-paper-2 hover:bg-bg-2 hover:text-paper border border-transparent'
                 }`}
               >
                 {f.label}
@@ -350,15 +350,15 @@ export default function FinancePage() {
       {/* TABELA */}
       <div className="card overflow-hidden">
         {isLoading && !data ? (
-          <div className="p-12 text-center text-xs text-white/40 flex items-center justify-center gap-2">
+          <div className="p-12 text-center text-xs text-paper-3 flex items-center justify-center gap-2">
             <Loader2 className="size-3.5 animate-spin" />
             Carregando títulos…
           </div>
         ) : sorted.length === 0 ? (
           <div className="p-12 text-center">
-            <Receipt className="size-8 text-white/20 mx-auto mb-3" />
-            <div className="text-sm text-white/60">Nenhum título encontrado</div>
-            <div className="text-[11px] text-white/30 mt-1">
+            <Receipt className="size-8 text-paper/20 mx-auto mb-3" />
+            <div className="text-sm text-paper-2">Nenhum título encontrado</div>
+            <div className="text-[11px] text-paper-3/80 mt-1">
               Ajuste os filtros ou aguarde novos pedidos
             </div>
           </div>
@@ -367,7 +367,7 @@ export default function FinancePage() {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="text-[10px] text-white/40 uppercase tracking-wider border-b border-white/[0.05]">
+                  <tr className="text-[10px] text-paper-3 uppercase tracking-wider border-b border-line">
                     <SortHeader
                       label="Título"
                       sortKey="createdAt"
@@ -408,17 +408,17 @@ export default function FinancePage() {
                     return (
                       <tr
                         key={ar.id}
-                        className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors"
+                        className="border-b border-line hover:bg-bg-2 transition-colors"
                       >
                         <td
                           className="px-4 py-3 cursor-pointer"
                           onClick={() => setSelected(ar)}
                         >
-                          <div className="flex items-center gap-1.5 text-xs font-bold text-white tabular-nums">
-                            <Hash className="size-3 text-white/30" />
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-paper tabular-nums">
+                            <Hash className="size-3 text-paper-3/80" />
                             {arShortId(ar.id)}
                           </div>
-                          <div className="text-[10px] text-white/40 mt-0.5">
+                          <div className="text-[10px] text-paper-3 mt-0.5">
                             {formatDateTime(ar.createdAt)}
                           </div>
                         </td>
@@ -426,7 +426,7 @@ export default function FinancePage() {
                           className="px-4 py-3 cursor-pointer"
                           onClick={() => setSelected(ar)}
                         >
-                          <div className="text-xs text-white/70 font-mono">
+                          <div className="text-xs text-paper-2 font-mono">
                             {arShortId(ar.orderId)}
                           </div>
                         </td>
@@ -434,7 +434,7 @@ export default function FinancePage() {
                           className="px-4 py-3 cursor-pointer"
                           onClick={() => setSelected(ar)}
                         >
-                          <div className="text-xs text-white tabular-nums">
+                          <div className="text-xs text-paper tabular-nums">
                             {formatDate(ar.dueDate)}
                           </div>
                           {ar.status === 'OPEN' && (
@@ -444,7 +444,7 @@ export default function FinancePage() {
                                   ? 'text-red-400 font-semibold'
                                   : due.isDueToday
                                     ? 'text-yellow-400 font-semibold'
-                                    : 'text-white/40'
+                                    : 'text-paper-3'
                               }`}
                             >
                               {due.label}
@@ -465,7 +465,7 @@ export default function FinancePage() {
                           className="px-4 py-3 text-right cursor-pointer"
                           onClick={() => setSelected(ar)}
                         >
-                          <div className="text-sm font-bold text-white tabular-nums">
+                          <div className="text-sm font-bold text-paper tabular-nums">
                             {centsToBRL(ar.amountCents)}
                           </div>
                         </td>
@@ -484,7 +484,7 @@ export default function FinancePage() {
                             <button
                               type="button"
                               onClick={() => setSelected(ar)}
-                              className="inline-flex items-center gap-1 px-2.5 h-7 rounded-md bg-white/[0.04] hover:bg-white/[0.08] text-white/60 hover:text-white border border-white/[0.06] text-[10px] font-semibold transition-colors"
+                              className="inline-flex items-center gap-1 px-2.5 h-7 rounded-md bg-bg-2 hover:bg-bg-3 text-paper-2 hover:text-paper border border-line text-[10px] font-semibold transition-colors"
                             >
                               Detalhes
                               <ChevronRightIcon className="size-3" />
@@ -499,31 +499,31 @@ export default function FinancePage() {
             </div>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-between px-4 py-3 border-t border-white/[0.05]">
-                <div className="text-[11px] text-white/40">
-                  <span className="text-white/60 font-semibold">{pageStart + 1}</span>–
-                  <span className="text-white/60 font-semibold">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-line">
+                <div className="text-[11px] text-paper-3">
+                  <span className="text-paper-2 font-semibold">{pageStart + 1}</span>–
+                  <span className="text-paper-2 font-semibold">
                     {Math.min(pageStart + PAGE_SIZE, sorted.length)}
                   </span>{' '}
-                  de <span className="text-white/60 font-semibold">{sorted.length}</span>
+                  de <span className="text-paper-2 font-semibold">{sorted.length}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={safePage === 1}
-                    className="px-2 h-7 rounded-md text-[11px] text-white/60 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="px-2 h-7 rounded-md text-[11px] text-paper-2 hover:text-paper hover:bg-bg-2 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     Anterior
                   </button>
-                  <span className="text-[11px] text-white/60 px-2">
+                  <span className="text-[11px] text-paper-2 px-2">
                     {safePage} / {totalPages}
                   </span>
                   <button
                     type="button"
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safePage === totalPages}
-                    className="px-2 h-7 rounded-md text-[11px] text-white/60 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="px-2 h-7 rounded-md text-[11px] text-paper-2 hover:text-paper hover:bg-bg-2 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     Próxima
                   </button>
@@ -589,10 +589,10 @@ function Kpi({
         <Icon className="size-4" style={{ color: t.color }} />
       </div>
       <div className="min-w-0">
-        <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold">
+        <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">
           {label}
         </div>
-        <div className="text-lg font-black text-white tabular-nums">{value}</div>
+        <div className="text-lg font-black text-paper tabular-nums">{value}</div>
       </div>
     </div>
   )
@@ -621,7 +621,7 @@ function SortHeader({
       <button
         type="button"
         onClick={() => onSort(sortKey)}
-        className={`inline-flex items-center gap-1 hover:text-white transition-colors ${
+        className={`inline-flex items-center gap-1 hover:text-paper transition-colors ${
           active ? 'text-accent' : ''
         } ${align === 'right' ? 'flex-row-reverse' : ''}`}
       >
@@ -654,25 +654,25 @@ function ARDrawer({
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-white/[0.08] shadow-2xl flex flex-col">
-        <div className="flex items-start justify-between p-5 border-b border-white/[0.05]">
+      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-line shadow-2xl flex flex-col">
+        <div className="flex items-start justify-between p-5 border-b border-line">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <span className="text-base font-bold text-white">#{arShortId(ar.id)}</span>
+              <span className="text-base font-bold text-paper">#{arShortId(ar.id)}</span>
               <span
                 className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${TONE_BG[tone]}`}
               >
                 {AR_STATUS_LABELS[ar.status]}
               </span>
             </div>
-            <div className="text-xs text-white/50">
+            <div className="text-xs text-paper-2">
               Pedido <span className="font-mono">#{arShortId(ar.orderId)}</span>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="size-8 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] transition-colors shrink-0"
+            className="size-8 rounded-lg flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 transition-colors shrink-0"
           >
             <X className="size-4" />
           </button>
@@ -680,14 +680,14 @@ function ARDrawer({
 
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           <section>
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Valor
             </div>
             <div className="card p-4 text-center">
-              <div className="text-3xl font-black text-white tabular-nums">
+              <div className="text-3xl font-black text-paper tabular-nums">
                 {centsToBRL(ar.amountCents)}
               </div>
-              <div className="text-[10px] text-white/40 mt-1">
+              <div className="text-[10px] text-paper-3 mt-1">
                 {ar.status === 'SETTLED' && ar.settledAt
                   ? `Recebido em ${formatDate(ar.settledAt)}`
                   : ar.status === 'CANCELLED'
@@ -698,46 +698,46 @@ function ARDrawer({
           </section>
 
           <section>
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Datas
             </div>
             <div className="card p-3 space-y-1.5 text-[11px]">
               <div className="flex justify-between">
-                <span className="text-white/50">Criado em</span>
-                <span className="text-white/80">{formatDateTime(ar.createdAt)}</span>
+                <span className="text-paper-2">Criado em</span>
+                <span className="text-paper-2">{formatDateTime(ar.createdAt)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-white/50">Vencimento</span>
-                <span className="text-white/80">{formatDate(ar.dueDate)}</span>
+                <span className="text-paper-2">Vencimento</span>
+                <span className="text-paper-2">{formatDate(ar.dueDate)}</span>
               </div>
               {ar.settledAt && (
                 <div className="flex justify-between">
-                  <span className="text-white/50">Recebido em</span>
-                  <span className="text-white/80">{formatDateTime(ar.settledAt)}</span>
+                  <span className="text-paper-2">Recebido em</span>
+                  <span className="text-paper-2">{formatDateTime(ar.settledAt)}</span>
                 </div>
               )}
             </div>
           </section>
 
           <section>
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Metadados
             </div>
             <div className="card p-3 space-y-1.5 text-[11px]">
               <div className="flex justify-between">
-                <span className="text-white/50">Filial</span>
-                <span className="text-white/80 font-mono text-[10px]">{ar.branchId.slice(0, 8)}</span>
+                <span className="text-paper-2">Filial</span>
+                <span className="text-paper-2 font-mono text-[10px]">{ar.branchId.slice(0, 8)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-white/50">Tenant</span>
-                <span className="text-white/80 font-mono text-[10px]">{ar.tenantId.slice(0, 8)}</span>
+                <span className="text-paper-2">Tenant</span>
+                <span className="text-paper-2 font-mono text-[10px]">{ar.tenantId.slice(0, 8)}</span>
               </div>
             </div>
           </section>
         </div>
 
         {ar.status === 'OPEN' && (
-          <div className="p-5 border-t border-white/[0.05]">
+          <div className="p-5 border-t border-line">
             <button
               type="button"
               onClick={onSettle}

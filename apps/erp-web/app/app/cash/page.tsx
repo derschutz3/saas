@@ -121,7 +121,7 @@ export default function CashPage() {
         {openSession ? (
           <button
             type="button"
-            className="h-10 px-4 text-sm font-semibold bg-rose-700 hover:bg-rose-600 text-white rounded-md flex items-center gap-2 shadow-lg shadow-rose-900/30"
+            className="h-10 px-4 text-sm font-semibold bg-rose-700 hover:bg-rose-600 text-paper rounded-md flex items-center gap-2 shadow-lg shadow-rose-900/30"
             onClick={() => setCloseFormOpen(true)}
             disabled={busy}
           >
@@ -631,7 +631,7 @@ function CloseCashForm({ session, expectedCents, onClose, busy, setBusy, refresh
         )}
         <div className="flex justify-end gap-2 pt-2 border-t border-slate-800/40">
           <button type="button" className="btn-ghost h-10 text-sm px-4" onClick={onClose} disabled={busy}>Cancelar</button>
-          <button type="button" className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-white rounded-md disabled:opacity-50 flex items-center gap-2" onClick={submit} disabled={busy}>
+          <button type="button" className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-paper rounded-md disabled:opacity-50 flex items-center gap-2" onClick={submit} disabled={busy}>
             {busy ? <><span className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Fechando…</> : <><Lock className="h-4 w-4" /> Fechar caixa</>}
           </button>
         </div>

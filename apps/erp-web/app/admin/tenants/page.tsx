@@ -82,8 +82,8 @@ export default function TenantsPage() {
     <div className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-xl font-semibold text-white">Tenants</h1>
-          <p className="text-sm text-white/50 mt-1">Gerencie todas as empresas cadastradas na plataforma</p>
+          <h1 className="text-xl font-semibold text-paper">Tenants</h1>
+          <p className="text-sm text-paper-2 mt-1">Gerencie todas as empresas cadastradas na plataforma</p>
         </div>
         <button className="btn-primary h-9 gap-2 px-4 text-xs">
           <Plus className="size-3.5" />

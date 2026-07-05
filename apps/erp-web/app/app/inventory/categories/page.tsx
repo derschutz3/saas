@@ -330,7 +330,7 @@ export default function CategoriesPage() {
             >
               <GripVertical className="h-5 w-5 text-slate-600 cursor-grab active:cursor-grabbing shrink-0" />
               <span
-                className="h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0 shadow-sm"
+                className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 shadow-sm"
                 style={{ background: c.color ?? '#64748b' }}
                 title={c.color ?? 'sem cor'}
               >
@@ -386,7 +386,7 @@ export default function CategoriesPage() {
             <div className="px-5 py-3 flex items-center gap-3 bg-slate-900/30">
               <Package className="h-5 w-5 text-slate-600 shrink-0" />
               <span
-                className="h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0 opacity-70"
+                className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 opacity-70"
                 style={{ background: systemCat.color ?? '#64748b' }}
               >
                 {systemCat.name.charAt(0).toUpperCase()}
@@ -425,7 +425,7 @@ export default function CategoriesPage() {
                 <div key={c.id} className="px-5 py-3 flex items-center gap-3">
                   <Archive className="h-4 w-4 text-slate-600" />
                   <span
-                    className="h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold text-sm opacity-50"
+                    className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm opacity-50"
                     style={{ background: c.color ?? '#64748b' }}
                   >
                     {c.name.charAt(0).toUpperCase()}
@@ -486,7 +486,7 @@ export default function CategoriesPage() {
             {/* PREVIEW GRANDE */}
             <div className="flex items-center gap-3 p-4 bg-slate-900/60 border border-slate-800 rounded-lg">
               <span
-                className="h-14 w-14 rounded-lg flex items-center justify-center text-white font-bold text-xl shadow shrink-0 transition-colors"
+                className="h-14 w-14 rounded-lg flex items-center justify-center text-paper font-bold text-xl shadow shrink-0 transition-colors"
                 style={{ background: previewColor }}
               >
                 {(form.name.trim().charAt(0) || '?').toUpperCase()}
@@ -565,7 +565,7 @@ export default function CategoriesPage() {
                     aria-label={`Cor ${c.name}`}
                     disabled={busy}
                   >
-                    {form.color === c.hex && <Check className="h-4 w-4 text-white mx-auto drop-shadow" />}
+                    {form.color === c.hex && <Check className="h-4 w-4 text-paper mx-auto drop-shadow" />}
                   </button>
                 ))}
               </div>
@@ -714,7 +714,7 @@ export default function CategoriesPage() {
               </button>
               <button
                 type="button"
-                className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-white rounded-md disabled:opacity-50 flex items-center gap-2"
+                className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-paper rounded-md disabled:opacity-50 flex items-center gap-2"
                 onClick={submitDelete}
                 disabled={busy}
               >

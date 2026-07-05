@@ -179,7 +179,7 @@ export default function ReportsPage() {
             type="button"
             onClick={refresh}
             disabled={overview.isValidating}
-            className="inline-flex items-center gap-2 px-3 h-9 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-white/70 hover:text-white transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-3 h-9 rounded-lg bg-bg-2 hover:bg-bg-3 border border-line text-xs text-paper-2 hover:text-paper transition-colors disabled:opacity-50"
             aria-label="Atualizar dados"
           >
             <RefreshCw className={`size-3.5 ${overview.isValidating ? 'animate-spin' : ''}`} />
@@ -201,7 +201,7 @@ export default function ReportsPage() {
       {/* ===== SELETOR DE PERÍODO ===== */}
       <div className="card p-4">
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-2 text-white/60 text-xs">
+          <div className="flex items-center gap-2 text-paper-2 text-xs">
             <Calendar className="size-3.5" />
             <span className="font-medium">Período:</span>
           </div>
@@ -220,7 +220,7 @@ export default function ReportsPage() {
                   className={`px-3 h-8 rounded-lg text-xs font-medium transition-colors ${
                     active
                       ? 'bg-accent/15 text-accent border border-accent/30'
-                      : 'bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white border border-transparent'
+                      : 'bg-bg-2 text-paper-2 hover:bg-bg-2 hover:text-paper border border-transparent'
                   }`}
                 >
                   {p.label}
@@ -228,35 +228,35 @@ export default function ReportsPage() {
               )
             })}
           </div>
-          <div className="ml-auto flex items-center gap-3 text-xs text-white/50">
-            <span className="font-medium text-white/80">{range.label}</span>
-            <span className="text-white/30">·</span>
+          <div className="ml-auto flex items-center gap-3 text-xs text-paper-2">
+            <span className="font-medium text-paper-2">{range.label}</span>
+            <span className="text-paper/30">·</span>
             <span>{rangeDays(range)} dias</span>
           </div>
         </div>
 
         {showCustom && (
-          <div className="mt-3 pt-3 border-t border-white/[0.05] flex flex-wrap items-end gap-3">
+          <div className="mt-3 pt-3 border-t border-line flex flex-wrap items-end gap-3">
             <div className="flex items-center gap-2">
-              <CalendarRange className="size-3.5 text-white/40" />
-              <span className="text-xs text-white/50">De:</span>
+              <CalendarRange className="size-3.5 text-paper-3" />
+              <span className="text-xs text-paper-2">De:</span>
               <input
                 type="date"
                 value={custom.from}
                 max={custom.to || range.to}
                 onChange={(e) => setCustom((c) => ({ ...c, from: e.target.value }))}
-                className="h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-white focus:outline-none focus:border-accent/50 [color-scheme:dark]"
+                className="h-8 px-2 rounded-lg bg-bg-2 border border-line text-xs text-paper focus:outline-none focus:border-accent/50 [color-scheme:dark]"
               />
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs text-white/50">Até:</span>
+              <span className="text-xs text-paper-2">Até:</span>
               <input
                 type="date"
                 value={custom.to}
                 min={custom.from}
                 max={range.to}
                 onChange={(e) => setCustom((c) => ({ ...c, to: e.target.value }))}
-                className="h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-white focus:outline-none focus:border-accent/50 [color-scheme:dark]"
+                className="h-8 px-2 rounded-lg bg-bg-2 border border-line text-xs text-paper focus:outline-none focus:border-accent/50 [color-scheme:dark]"
               />
             </div>
             <button
@@ -323,7 +323,7 @@ export default function ReportsPage() {
       />
 
       {/* ===== FOOTER ===== */}
-      <div className="text-[10px] text-white/30 text-center pt-2">
+      <div className="text-[10px] text-paper/30 text-center pt-2">
         Dados atualizados em tempo real · {range.from} → {range.to} · período: {rangeDays(range)} dias
       </div>
     </div>
@@ -461,9 +461,9 @@ function KpiCard({
             </div>
           )}
         </div>
-        <div className="text-2xl font-black tracking-tight text-white tabular-nums">{value}</div>
-        <div className="text-[11px] text-white/40 mt-1">{label}</div>
-        <div className="text-[10px] text-white/30 mt-0.5">
+        <div className="text-2xl font-black tracking-tight text-paper tabular-nums">{value}</div>
+        <div className="text-[11px] text-paper-3 mt-1">{label}</div>
+        <div className="text-[10px] text-paper/30 mt-0.5">
           {!hideDelta ? deltaSuffix : sub}
         </div>
       </div>
@@ -475,11 +475,11 @@ function KpiSkeleton() {
   return (
     <div className="card p-5">
       <div className="flex items-center justify-between mb-3">
-        <div className="size-9 rounded-xl bg-white/[0.05] animate-pulse" />
-        <div className="w-12 h-5 rounded-md bg-white/[0.05] animate-pulse" />
+        <div className="size-9 rounded-xl bg-bg-3 animate-pulse" />
+        <div className="w-12 h-5 rounded-md bg-bg-3 animate-pulse" />
       </div>
-      <div className="h-7 w-32 bg-white/[0.05] rounded animate-pulse mb-2" />
-      <div className="h-3 w-20 bg-white/[0.03] rounded animate-pulse" />
+      <div className="h-7 w-32 bg-bg-3 rounded animate-pulse mb-2" />
+      <div className="h-3 w-20 bg-bg-2 rounded animate-pulse" />
     </div>
   )
 }
@@ -520,27 +520,27 @@ function TimeSeriesCard({
               <TrendingUp className="size-4 text-blue-400" />
             </div>
             <div>
-              <h3 className="text-sm font-semibold text-white">Evolução de Receita</h3>
-              <p className="text-[10px] text-white/40">
+              <h3 className="text-sm font-semibold text-paper">Evolução de Receita</h3>
+              <p className="text-[10px] text-paper-3">
                 {granularity === 'week' ? 'Por semana' : 'Por dia'} · {chartData.length} pontos
               </p>
             </div>
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] text-white/40 uppercase tracking-wider">Total no período</div>
-          <div className="text-base font-black text-white tabular-nums">{centsToBRL(totalRevenue)}</div>
+          <div className="text-[10px] text-paper-3 uppercase tracking-wider">Total no período</div>
+          <div className="text-base font-black text-paper tabular-nums">{centsToBRL(totalRevenue)}</div>
         </div>
       </div>
 
       <div className="h-[280px] w-full">
         {isLoading ? (
           <div className="size-full flex items-center justify-center">
-            <div className="text-xs text-white/40">Carregando dados...</div>
+            <div className="text-xs text-paper-3">Carregando dados...</div>
           </div>
         ) : chartData.length === 0 ? (
           <div className="size-full flex items-center justify-center">
-            <div className="text-xs text-white/40">Nenhum dado no período</div>
+            <div className="text-xs text-paper-3">Nenhum dado no período</div>
           </div>
         ) : (
           <ResponsiveContainer width="100%" height="100%">
@@ -623,19 +623,19 @@ function ChannelsCard({
             <Store className="size-4 text-purple-400" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white">Vendas por Canal</h3>
-            <p className="text-[10px] text-white/40">Distribuição da receita</p>
+            <h3 className="text-sm font-semibold text-paper">Vendas por Canal</h3>
+            <p className="text-[10px] text-paper-3">Distribuição da receita</p>
           </div>
         </div>
       </div>
 
       {isLoading ? (
         <div className="h-[280px] flex items-center justify-center">
-          <div className="text-xs text-white/40">Carregando...</div>
+          <div className="text-xs text-paper-3">Carregando...</div>
         </div>
       ) : sorted.length === 0 ? (
         <div className="h-[280px] flex items-center justify-center">
-          <div className="text-xs text-white/40">Sem dados no período</div>
+          <div className="text-xs text-paper-3">Sem dados no período</div>
         </div>
       ) : (
         <>
@@ -678,9 +678,9 @@ function ChannelsCard({
                   className="size-2.5 rounded-sm shrink-0"
                   style={{ background: channelColor(c.channel) }}
                 />
-                <span className="text-white/70 flex-1 truncate">{channelLabel(c.channel)}</span>
-                <span className="text-white/40 tabular-nums">{c.orders} pedidos</span>
-                <span className="font-semibold text-white tabular-nums w-20 text-right">
+                <span className="text-paper-2 flex-1 truncate">{channelLabel(c.channel)}</span>
+                <span className="text-paper-3 tabular-nums">{c.orders} pedidos</span>
+                <span className="font-semibold text-paper tabular-nums w-20 text-right">
                   {formatPercent(c.percentage, 1)}
                 </span>
               </div>
@@ -716,18 +716,18 @@ function TopProductsCard({
             <Crown className="size-4 text-amber-400" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white">Produtos Mais Vendidos</h3>
-            <p className="text-[10px] text-white/40">Top 10 no período</p>
+            <h3 className="text-sm font-semibold text-paper">Produtos Mais Vendidos</h3>
+            <p className="text-[10px] text-paper-3">Top 10 no período</p>
           </div>
         </div>
-        <div className="flex items-center gap-1 p-0.5 rounded-lg bg-white/[0.04] border border-white/[0.06]">
+        <div className="flex items-center gap-1 p-0.5 rounded-lg bg-bg-2 border border-line">
           <button
             type="button"
             onClick={() => onChangeSort('revenue')}
             className={`px-2.5 h-7 rounded-md text-[11px] font-medium transition-colors ${
               sortBy === 'revenue'
                 ? 'bg-accent/15 text-accent'
-                : 'text-white/50 hover:text-white'
+                : 'text-paper-2 hover:text-paper'
             }`}
           >
             Receita
@@ -738,7 +738,7 @@ function TopProductsCard({
             className={`px-2.5 h-7 rounded-md text-[11px] font-medium transition-colors ${
               sortBy === 'quantity'
                 ? 'bg-accent/15 text-accent'
-                : 'text-white/50 hover:text-white'
+                : 'text-paper-2 hover:text-paper'
             }`}
           >
             Quantidade
@@ -748,11 +748,11 @@ function TopProductsCard({
 
       {isLoading ? (
         <div className="h-[300px] flex items-center justify-center">
-          <div className="text-xs text-white/40">Carregando...</div>
+          <div className="text-xs text-paper-3">Carregando...</div>
         </div>
       ) : !items || items.length === 0 ? (
         <div className="h-[300px] flex items-center justify-center">
-          <div className="text-xs text-white/40">Sem vendas no período</div>
+          <div className="text-xs text-paper-3">Sem vendas no período</div>
         </div>
       ) : (
         <div className="h-[300px] w-full">
@@ -854,7 +854,7 @@ function TopCustomersCard({
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.05]">
+      <div className="flex items-center justify-between px-5 py-4 border-b border-line">
         <div className="flex items-center gap-2">
           <div
             className="size-8 rounded-lg flex items-center justify-center"
@@ -863,23 +863,23 @@ function TopCustomersCard({
             <Users className="size-4 text-green-400" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold text-white">Top Clientes</h3>
-            <p className="text-[10px] text-white/40">Ordenado por receita</p>
+            <h3 className="text-sm font-semibold text-paper">Top Clientes</h3>
+            <p className="text-[10px] text-paper-3">Ordenado por receita</p>
           </div>
         </div>
       </div>
 
       {isLoading ? (
-        <div className="p-12 text-center text-xs text-white/40">Carregando...</div>
+        <div className="p-12 text-center text-xs text-paper-3">Carregando...</div>
       ) : !sorted || sorted.length === 0 ? (
-        <div className="p-12 text-center text-xs text-white/40">
+        <div className="p-12 text-center text-xs text-paper-3">
           Nenhum cliente com pedido no período
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="text-[10px] text-white/40 uppercase tracking-wider border-b border-white/[0.05]">
+              <tr className="text-[10px] text-paper-3 uppercase tracking-wider border-b border-line">
                 <SortHeader label="#" className="w-12" />
                 <SortHeader label="Cliente" sortKey="name" current={sortKey} asc={sortAsc} onSort={handleSort} />
                 <SortHeader label="Pedidos" sortKey="orders" current={sortKey} asc={sortAsc} onSort={handleSort} align="right" />
@@ -891,12 +891,12 @@ function TopCustomersCard({
               {sorted.map((c, idx) => (
                 <tr
                   key={c.customerKey}
-                  className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors"
+                  className="border-b border-line hover:bg-bg-2 transition-colors"
                 >
-                  <td className="px-5 py-3 text-xs text-white/40 tabular-nums w-12">
+                  <td className="px-5 py-3 text-xs text-paper-3 tabular-nums w-12">
                     <span
                       className={`inline-flex items-center justify-center size-5 rounded-md text-[10px] font-bold ${
-                        idx < 3 ? 'bg-amber-500/15 text-amber-300' : 'bg-white/[0.04] text-white/50'
+                        idx < 3 ? 'bg-amber-500/15 text-amber-300' : 'bg-bg-2 text-paper-2'
                       }`}
                     >
                       {idx + 1}
@@ -911,18 +911,18 @@ function TopCustomersCard({
                         {(c.customerName ?? '?').slice(0, 2)}
                       </div>
                       <div>
-                        <div className="text-sm text-white font-medium">{c.customerName ?? '(sem nome)'}</div>
-                        <div className="text-[10px] text-white/30">{c.customerKey}</div>
+                        <div className="text-sm text-paper font-medium">{c.customerName ?? '(sem nome)'}</div>
+                        <div className="text-[10px] text-paper/30">{c.customerKey}</div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-3 text-sm text-white/70 text-right tabular-nums">
+                  <td className="px-5 py-3 text-sm text-paper-2 text-right tabular-nums">
                     {formatNumber(c.orders)}
                   </td>
-                  <td className="px-5 py-3 text-sm font-semibold text-white text-right tabular-nums">
+                  <td className="px-5 py-3 text-sm font-semibold text-paper text-right tabular-nums">
                     {centsToBRL(c.revenueCents)}
                   </td>
-                  <td className="px-5 py-3 text-[11px] text-white/50 text-right tabular-nums">
+                  <td className="px-5 py-3 text-[11px] text-paper-2 text-right tabular-nums">
                     {formatDateTime(c.lastOrderAt)}
                   </td>
                 </tr>
@@ -963,7 +963,7 @@ function SortHeader({
         <button
           type="button"
           onClick={() => onSort(sortKey)}
-          className={`inline-flex items-center gap-1 hover:text-white transition-colors ${
+          className={`inline-flex items-center gap-1 hover:text-paper transition-colors ${
             active ? 'text-accent' : ''
           } ${align === 'right' ? 'flex-row-reverse' : ''}`}
         >

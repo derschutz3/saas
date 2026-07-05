@@ -29,8 +29,8 @@ export default function SettingsPage() {
     <div className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-xl font-semibold text-white">Ajustes da plataforma</h1>
-          <p className="text-sm text-white/50 mt-1">Configurações globais que afetam todos os tenants</p>
+          <h1 className="text-xl font-semibold text-paper">Ajustes da plataforma</h1>
+          <p className="text-sm text-paper-2 mt-1">Configurações globais que afetam todos os tenants</p>
         </div>
         <button className="btn-primary h-9 gap-2 px-4 text-xs">
           <Save className="size-3.5" />

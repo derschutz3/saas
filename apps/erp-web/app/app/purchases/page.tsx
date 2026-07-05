@@ -830,7 +830,7 @@ function DeleteModal({ order, busy, onClose, onConfirm }: { order: PurchaseOrder
           <button
             onClick={onConfirm}
             disabled={busy}
-            className="h-10 px-4 text-sm font-semibold rounded-md bg-crimson hover:bg-crimson/85 text-white transition-colors disabled:opacity-50 flex items-center gap-2"
+            className="h-10 px-4 text-sm font-semibold rounded-md bg-crimson hover:bg-crimson/85 text-paper transition-colors disabled:opacity-50 flex items-center gap-2"
             data-testid="purchase-delete-confirm"
           >
             <Trash2 className="h-4 w-4" />

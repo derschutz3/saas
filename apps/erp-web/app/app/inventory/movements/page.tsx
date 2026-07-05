@@ -171,17 +171,17 @@ export default function InventoryMovementsPage() {
       {/* HEADER */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <div className="text-[10px] text-white/40 uppercase tracking-wider mb-1 font-semibold">
-            <a href="/app/inventory" className="hover:text-white transition-colors">
+          <div className="text-[10px] text-paper-3 uppercase tracking-wider mb-1 font-semibold">
+            <a href="/app/inventory" className="hover:text-paper transition-colors">
               ← Voltar para Estoque
             </a>
           </div>
-          <h1 className="text-xl font-semibold text-white">Movimentações de Estoque</h1>
-          <p className="text-sm text-white/50 mt-1">
+          <h1 className="text-xl font-semibold text-paper">Movimentações de Estoque</h1>
+          <p className="text-sm text-paper-3 mt-1">
             Histórico de entradas, saídas e ajustes · {total} registro
             {total === 1 ? '' : 's'}
             {(typeFilter !== 'ALL' || debouncedSearch.trim()) && movements.length !== total && (
-              <span className="text-white/30"> (filtrado, mostrando {movements.length})</span>
+              <span className="text-paper-3"> (filtrado, mostrando {movements.length})</span>
             )}
           </p>
         </div>
@@ -190,7 +190,7 @@ export default function InventoryMovementsPage() {
             type="button"
             onClick={() => mutateMovements()}
             disabled={isLoadingMovs}
-            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-white/70 hover:text-white transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-bg-2 hover:bg-bg-3 border border-line text-xs text-paper-2 hover:text-paper transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`size-3.5 ${isLoadingMovs ? 'animate-spin' : ''}`} />
             Atualizar
@@ -237,26 +237,26 @@ export default function InventoryMovementsPage() {
       {/* FILTROS */}
       <div className="card p-4 space-y-3">
         <div className="relative">
-          <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+          <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-paper-3" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar por produto, SKU, motivo, ref…"
-            className="w-full h-9 pl-9 pr-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50"
+            className="input-base pl-9"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch('')}
-              className="absolute right-2 top-1/2 -translate-y-1/2 size-5 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.05]"
+              className="absolute right-2 top-1/2 -translate-y-1/2 size-5 rounded flex items-center justify-center text-paper-3 hover:text-paper hover:bg-bg-3"
             >
               <X className="size-3" />
             </button>
           )}
         </div>
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-white/40 mr-2 font-semibold">
+          <span className="text-[10px] uppercase tracking-wider text-paper-3 mr-2 font-semibold">
             Tipo
           </span>
           {MOVEMENT_FILTERS.map((f) => {
@@ -269,7 +269,7 @@ export default function InventoryMovementsPage() {
                 className={`px-3 h-7 rounded-lg text-[11px] font-medium transition-colors ${
                   active
                     ? 'bg-accent/15 text-accent border border-accent/30'
-                    : 'bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white border border-transparent'
+                    : 'bg-bg-2 text-paper-2 hover:bg-bg-3 hover:text-paper border border-transparent'
                 }`}
               >
                 {f.label}
@@ -282,15 +282,15 @@ export default function InventoryMovementsPage() {
       {/* TABELA */}
       <div className="card overflow-hidden">
         {isLoadingMovs && !movementsData ? (
-          <div className="p-12 text-center text-xs text-white/40 flex items-center justify-center gap-2">
+          <div className="p-12 text-center text-xs text-paper-3 flex items-center justify-center gap-2">
             <Loader2 className="size-3.5 animate-spin" />
             Carregando movimentações…
           </div>
         ) : total === 0 ? (
           <div className="p-12 text-center">
-            <Package className="size-8 text-white/20 mx-auto mb-3" />
-            <div className="text-sm text-white/60">Nenhuma movimentação encontrada</div>
-            <div className="text-[11px] text-white/30 mt-1">
+            <Package className="size-8 text-paper-3/60 mx-auto mb-3" />
+            <div className="text-sm text-paper-2">Nenhuma movimentação encontrada</div>
+            <div className="text-[11px] text-paper-3 mt-1">
               Ajuste os filtros ou crie um pedido para gerar saída de estoque
             </div>
           </div>
@@ -299,7 +299,7 @@ export default function InventoryMovementsPage() {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="text-[10px] text-white/40 uppercase tracking-wider border-b border-white/[0.05]">
+                  <tr className="text-[10px] text-paper-3 uppercase tracking-wider border-b border-line">
                     <th className="px-4 py-2.5 text-left font-semibold">Tipo</th>
                     <th className="px-4 py-2.5 text-left font-semibold">Produto</th>
                     <th className="px-4 py-2.5 text-right font-semibold">Quantidade</th>
@@ -317,7 +317,7 @@ export default function InventoryMovementsPage() {
                     return (
                       <tr
                         key={m.id}
-                        className="border-b border-white/[0.03] hover:bg-white/[0.02] transition-colors"
+                        className="border-b border-line hover:bg-bg-2 transition-colors"
                       >
                         <td className="px-4 py-3">
                           <span
@@ -327,11 +327,11 @@ export default function InventoryMovementsPage() {
                           </span>
                         </td>
                         <td className="px-4 py-3">
-                          <div className="text-sm font-medium text-white truncate max-w-[260px]">
+                          <div className="text-sm font-medium text-paper truncate max-w-[260px]">
                             {product?.name ?? '(produto removido)'}
                           </div>
                           {product && (
-                            <div className="text-[10px] text-white/40 mt-0.5 font-mono">
+                            <div className="text-[10px] text-paper-3 mt-0.5 font-mono">
                               {product.sku}
                             </div>
                           )}
@@ -348,22 +348,22 @@ export default function InventoryMovementsPage() {
                         </td>
                         <td className="px-4 py-3">
                           {m.refType ? (
-                            <div className="flex items-center gap-1.5 text-[11px] text-white/60 font-mono">
-                              <Hash className="size-2.5 text-white/30" />
+                            <div className="flex items-center gap-1.5 text-[11px] text-paper-2 font-mono">
+                              <Hash className="size-2.5 text-paper-3" />
                               {m.refId ? m.refId.slice(0, 8).toUpperCase() : '—'}
-                              <span className="text-white/30 text-[10px]">{m.refType}</span>
+                              <span className="text-paper-3 text-[10px]">{m.refType}</span>
                             </div>
                           ) : (
-                            <span className="text-[11px] text-white/30">—</span>
+                            <span className="text-[11px] text-paper-3">—</span>
                           )}
                         </td>
                         <td className="px-4 py-3">
-                          <div className="text-xs text-white/60 max-w-[200px] truncate">
-                            {m.reason ?? <span className="text-white/30">—</span>}
+                          <div className="text-xs text-paper-2 max-w-[200px] truncate">
+                            {m.reason ?? <span className="text-paper-3">—</span>}
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <div className="text-[11px] text-white/70">
+                          <div className="text-[11px] text-paper-2">
                             {formatDateTime(m.createdAt)}
                           </div>
                         </td>
@@ -375,31 +375,31 @@ export default function InventoryMovementsPage() {
             </div>
 
             {totalPages > 1 && (
-              <div className="flex items-center justify-between px-4 py-3 border-t border-white/[0.05]">
-                <div className="text-[11px] text-white/40">
-                  <span className="text-white/60 font-semibold">{offset + 1}</span>–
-                  <span className="text-white/60 font-semibold">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-line">
+                <div className="text-[11px] text-paper-3">
+                  <span className="text-paper-2 font-semibold">{offset + 1}</span>–
+                  <span className="text-paper-2 font-semibold">
                     {Math.min(offset + PAGE_SIZE, total)}
                   </span>{' '}
-                  de <span className="text-white/60 font-semibold">{total}</span>
+                  de <span className="text-paper-2 font-semibold">{total}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={safePage === 1}
-                    className="px-2 h-7 rounded-md text-[11px] text-white/60 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="px-2 h-7 rounded-md text-[11px] text-paper-2 hover:text-paper hover:bg-bg-2 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     Anterior
                   </button>
-                  <span className="text-[11px] text-white/60 px-2">
+                  <span className="text-[11px] text-paper-2 px-2">
                     {safePage} / {totalPages}
                   </span>
                   <button
                     type="button"
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safePage === totalPages}
-                    className="px-2 h-7 rounded-md text-[11px] text-white/60 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="px-2 h-7 rounded-md text-[11px] text-paper-2 hover:text-paper hover:bg-bg-2 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     Próxima
                   </button>
@@ -426,8 +426,8 @@ export default function InventoryMovementsPage() {
         <div
           className={`fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium ${
             toast.kind === 'ok'
-              ? 'bg-green-500/15 text-green-300 border border-green-500/30'
-              : 'bg-red-500/15 text-red-300 border border-red-500/30'
+              ? 'bg-emerald/15 text-emerald border border-emerald/40'
+              : 'bg-crimson/15 text-crimson border border-crimson/30'
           }`}
         >
           {toast.msg}
@@ -466,10 +466,10 @@ function Kpi({
         <Icon className="size-4" style={{ color: t.color }} />
       </div>
       <div className="min-w-0">
-        <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold">
+        <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">
           {label}
         </div>
-        <div className="text-lg font-black text-white tabular-nums">{value}</div>
+        <div className="text-lg font-black text-paper tabular-nums">{value}</div>
       </div>
     </div>
   )
@@ -550,18 +550,18 @@ function AdjustModal({
     <>
       <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={onClose} />
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        <div className="bg-slate-900 border border-white/[0.08] shadow-2xl rounded-2xl w-full max-w-md">
-          <div className="flex items-start justify-between p-5 border-b border-white/[0.05]">
+        <div className="card-elevated max-w-md w-full">
+          <div className="flex items-start justify-between p-5 border-b border-line">
             <div>
-              <h2 className="text-base font-bold text-white">Ajustar Estoque</h2>
-              <p className="text-xs text-white/50 mt-1">
+              <h2 className="text-base font-bold text-paper">Ajustar Estoque</h2>
+              <p className="text-xs text-paper-3 mt-1">
                 Movimentação manual — registra um ajuste de saldo
               </p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="size-8 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] transition-colors"
+              className="size-8 rounded-lg flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 transition-colors"
             >
               <X className="size-4" />
             </button>
@@ -570,28 +570,28 @@ function AdjustModal({
           <div className="p-5 space-y-4">
             {/* Produto */}
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-1.5 block">
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-1.5 block">
                 Produto
               </label>
               {!productId ? (
                 <>
                   <div className="relative mb-2">
-                    <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+                    <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-paper-3" />
                     <input
                       type="text"
                       value={search}
                       onChange={(e) => setSearch(e.target.value)}
                       placeholder="Buscar produto…"
-                      className="w-full h-9 pl-9 pr-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50"
+                      className="input-base pl-9"
                     />
                   </div>
-                  <div className="max-h-[180px] overflow-y-auto rounded-lg border border-white/[0.05]">
+                  <div className="max-h-[180px] overflow-y-auto rounded-lg border border-line">
                     {filteredProducts.length === 0 ? (
-                      <div className="p-4 text-center text-[11px] text-white/40">
+                      <div className="p-4 text-center text-[11px] text-paper-3">
                         Nenhum produto encontrado
                       </div>
                     ) : (
-                      <ul className="divide-y divide-white/[0.05]">
+                      <ul className="divide-y divide-line">
                         {filteredProducts.map((p) => (
                           <li
                             key={p.id}
@@ -599,12 +599,12 @@ function AdjustModal({
                               setProductId(p.id)
                               setSearch('')
                             }}
-                            className="px-3 py-2 hover:bg-white/[0.03] cursor-pointer transition-colors"
+                            className="px-3 py-2 hover:bg-bg-2 cursor-pointer transition-colors"
                           >
-                            <div className="text-sm text-white font-medium truncate">
+                            <div className="text-sm text-paper font-medium truncate">
                               {p.name}
                             </div>
-                            <div className="text-[10px] text-white/40 mt-0.5 font-mono">
+                            <div className="text-[10px] text-paper-3 mt-0.5 font-mono">
                               {p.sku} · {p.baseUnit}
                             </div>
                           </li>
@@ -615,19 +615,19 @@ function AdjustModal({
                 </>
               ) : (
                 <div className="card p-3 flex items-center gap-2">
-                  <Package className="size-4 text-white/40 shrink-0" />
+                  <Package className="size-4 text-paper-3 shrink-0" />
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm text-white font-medium truncate">
+                    <div className="text-sm text-paper font-medium truncate">
                       {selected?.name}
                     </div>
-                    <div className="text-[10px] text-white/40 font-mono">
+                    <div className="text-[10px] text-paper-3 font-mono">
                       {selected?.sku} · {selected?.baseUnit}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setProductId('')}
-                    className="text-[10px] text-white/50 hover:text-white"
+                    className="text-[10px] text-paper-2 hover:text-paper"
                   >
                     Trocar
                   </button>
@@ -637,7 +637,7 @@ function AdjustModal({
 
             {/* Direção */}
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-1.5 block">
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-1.5 block">
                 Direção
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -647,7 +647,7 @@ function AdjustModal({
                   className={`h-10 rounded-lg text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
                     direction === 'in'
                       ? 'bg-green-500/15 text-green-300 border border-green-500/30'
-                      : 'bg-white/[0.04] text-white/60 hover:text-white border border-transparent'
+                      : 'bg-bg-2 text-paper-2 hover:text-paper border border-transparent'
                   }`}
                 >
                   <Plus className="size-3.5" />
@@ -659,7 +659,7 @@ function AdjustModal({
                   className={`h-10 rounded-lg text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
                     direction === 'out'
                       ? 'bg-red-500/15 text-red-300 border border-red-500/30'
-                      : 'bg-white/[0.04] text-white/60 hover:text-white border border-transparent'
+                      : 'bg-bg-2 text-paper-2 hover:text-paper border border-transparent'
                   }`}
                 >
                   <Minus className="size-3.5" />
@@ -670,7 +670,7 @@ function AdjustModal({
 
             {/* Quantidade */}
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-1.5 block">
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-1.5 block">
                 Quantidade ({selected?.baseUnit ?? 'unidade base'})
               </label>
               <input
@@ -679,13 +679,13 @@ function AdjustModal({
                 value={qty}
                 onChange={(e) => setQty(e.target.value)}
                 placeholder="Ex: 10"
-                className="w-full h-10 px-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50 tabular-nums"
+                className="input-base tabular-nums"
               />
             </div>
 
             {/* Motivo */}
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-1.5 block">
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-1.5 block">
                 Motivo
               </label>
               <input
@@ -693,7 +693,7 @@ function AdjustModal({
                 value={reason}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Ex: Inventário, perda, contagem…"
-                className="w-full h-10 px-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50"
+                className="input-base"
               />
             </div>
 
@@ -705,12 +705,12 @@ function AdjustModal({
             )}
           </div>
 
-          <div className="flex gap-2 p-5 border-t border-white/[0.05]">
+          <div className="flex gap-2 p-5 border-t border-line">
             <button
               type="button"
               onClick={onClose}
               disabled={busy}
-              className="flex-1 h-10 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-white/70 hover:text-white transition-colors disabled:opacity-50"
+              className="btn-ghost flex-1 h-10 disabled:opacity-50"
             >
               Cancelar
             </button>

@@ -22,6 +22,7 @@
  *  - Logs/Audit do download e anonimização são registrados no backend.
  */
 import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import {
   Download, ShieldAlert, FileJson, Check, AlertTriangle, Lock, ShieldCheck,
   Trash2, Eye, EyeOff, Search,
@@ -30,14 +31,9 @@ import {
   lgpdApi, downloadJson, type DataExportPayload, type CustomerProfile,
 } from '@/lib/api/lgpd'
 
-type Props = {
-  /** Injetado via query string ?customerId=... ou via busca. */
-  initialCustomerId?: string
-  /** Função para notificar toast global. */
-  onToast?: (kind: 'ok' | 'err', msg: string) => void
-}
-
-export default function LgpdProfilePage({ initialCustomerId, onToast }: Props) {
+export default function LgpdProfilePage() {
+  const searchParams = useSearchParams()
+  const initialCustomerId = searchParams.get('customerId') ?? undefined
   const [customerId, setCustomerId] = useState<string>(initialCustomerId ?? '')
   const [data, setData] = useState<DataExportPayload['data'] | null>(null)
   const [loading, setLoading] = useState(false)
@@ -49,10 +45,9 @@ export default function LgpdProfilePage({ initialCustomerId, onToast }: Props) {
   const [submitting, setSubmitting] = useState(false)
 
   const toast = useCallback((kind: 'ok' | 'err', msg: string) => {
-    if (onToast) onToast(kind, msg)
-    else if (kind === 'err') console.error(msg)
+    if (kind === 'err') console.error(msg)
     else console.log(msg)
-  }, [onToast])
+  }, [])
 
   // Carrega export ao montar se customerId foi passado
   useEffect(() => {

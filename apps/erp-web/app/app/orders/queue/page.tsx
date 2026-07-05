@@ -153,13 +153,13 @@ export default function OrderQueuePage() {
       {/* HEADER */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-white">Fila de Pedidos</h1>
-          <p className="text-sm text-white/50 mt-1">
+          <h1 className="text-xl font-semibold text-paper">Fila de Pedidos</h1>
+          <p className="text-sm text-paper-2 mt-1">
             Operação em tempo real · {totalActive} pedido{totalActive === 1 ? '' : 's'} em andamento
             {!isLoading && orders.length > 0 && (
               <>
                 {' '}
-                · <span className="text-white/40">{orders.length} total</span>
+                · <span className="text-paper-3">{orders.length} total</span>
               </>
             )}
           </p>
@@ -171,7 +171,7 @@ export default function OrderQueuePage() {
             className={`inline-flex items-center gap-1.5 px-3 h-9 rounded-lg border text-xs font-medium transition-colors ${
               autoRefresh
                 ? 'bg-green-500/10 text-green-400 border-green-500/20'
-                : 'bg-white/[0.04] text-white/60 border-white/[0.06] hover:text-white'
+                : 'bg-bg-2 text-paper-2 border-line hover:text-paper'
             }`}
             title="Auto-refresh a cada 30s"
           >
@@ -182,7 +182,7 @@ export default function OrderQueuePage() {
             type="button"
             onClick={() => mutate()}
             disabled={isValidating}
-            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-white/70 hover:text-white transition-colors disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-bg-2 hover:bg-bg-3 border border-line text-xs text-paper-2 hover:text-paper transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`size-3.5 ${isValidating ? 'animate-spin' : ''}`} />
             Atualizar
@@ -192,7 +192,7 @@ export default function OrderQueuePage() {
 
       {/* FILTROS DE CANAL */}
       <div className="flex flex-wrap items-center gap-1.5">
-        <span className="text-[10px] uppercase tracking-wider text-white/40 mr-2 font-semibold">Canal</span>
+        <span className="text-[10px] uppercase tracking-wider text-paper-3 mr-2 font-semibold">Canal</span>
         {CHANNEL_FILTERS.map((f) => {
           const active = channel === f.key
           return (
@@ -203,7 +203,7 @@ export default function OrderQueuePage() {
               className={`px-3 h-7 rounded-lg text-[11px] font-medium transition-colors ${
                 active
                   ? 'bg-accent/15 text-accent border border-accent/30'
-                  : 'bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white border border-transparent'
+                  : 'bg-bg-2 text-paper-2 hover:bg-bg-2 hover:text-paper border border-transparent'
               }`}
             >
               {f.label}
@@ -237,12 +237,12 @@ export default function OrderQueuePage() {
       {/* ESTADO VAZIO GERAL */}
       {!isLoading && orders.length === 0 && (
         <div className="card p-12 text-center">
-          <Inbox className="size-8 text-white/20 mx-auto mb-3" />
-          <div className="text-sm text-white/60">
+          <Inbox className="size-8 text-paper/20 mx-auto mb-3" />
+          <div className="text-sm text-paper-2">
             Nenhum pedido encontrado
             {channel !== 'ALL' && ` no canal ${CHANNEL_LABELS[channel as OrderChannel]}`}
           </div>
-          <div className="text-[11px] text-white/30 mt-1">
+          <div className="text-[11px] text-paper-3/80 mt-1">
             Quando novos pedidos chegarem, eles aparecerão aqui automaticamente
           </div>
         </div>
@@ -306,7 +306,7 @@ function KanbanColumn({
             boxShadow: `0 0 8px ${dotColor}`,
           }}
         />
-        <span className="text-xs font-bold text-white/90 uppercase tracking-wider">
+        <span className="text-xs font-bold text-paper/90 uppercase tracking-wider">
           {STATUS_LABELS[status]}
         </span>
         <span
@@ -324,8 +324,8 @@ function KanbanColumn({
             <CardSkeleton />
           </>
         ) : orders.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-white/[0.08] bg-white/[0.01] p-6 text-center">
-            <div className="text-[11px] text-white/30">Vazio</div>
+          <div className="rounded-xl border border-dashed border-line bg-bg-2 p-6 text-center">
+            <div className="text-[11px] text-paper-3/80">Vazio</div>
           </div>
         ) : (
           orders.map((o) => (
@@ -351,11 +351,11 @@ function CardSkeleton() {
   return (
     <div className="card p-3 animate-pulse">
       <div className="flex justify-between mb-2">
-        <div className="h-3 w-14 bg-white/[0.05] rounded" />
-        <div className="h-3 w-8 bg-white/[0.05] rounded" />
+        <div className="h-3 w-14 bg-bg-3 rounded" />
+        <div className="h-3 w-8 bg-bg-3 rounded" />
       </div>
-      <div className="h-3 w-32 bg-white/[0.05] rounded mb-3" />
-      <div className="h-5 w-20 bg-white/[0.05] rounded" />
+      <div className="h-3 w-32 bg-bg-3 rounded mb-3" />
+      <div className="h-5 w-20 bg-bg-3 rounded" />
     </div>
   )
 }
@@ -385,17 +385,17 @@ function OrderCard({
       onClick={() => onSelect(order)}
     >
       <div className="flex items-center justify-between mb-1.5">
-        <span className="text-[11px] font-bold text-white tabular-nums">
+        <span className="text-[11px] font-bold text-paper tabular-nums">
           #{orderShortId(order.id)}
         </span>
-        <span className="text-[10px] text-white/40 tabular-nums" title={formatTime(order.createdAt)}>
+        <span className="text-[10px] text-paper-3 tabular-nums" title={formatTime(order.createdAt)}>
           {timeAgo(order.createdAt)}
         </span>
       </div>
-      <div className="text-xs text-white/80 font-medium truncate mb-0.5">
+      <div className="text-xs text-paper-2 font-medium truncate mb-0.5">
         {order.customerName ?? '(sem nome)'}
       </div>
-      <div className="flex items-center gap-1.5 text-[10px] text-white/40 mb-2">
+      <div className="flex items-center gap-1.5 text-[10px] text-paper-3 mb-2">
         <span className={`px-1.5 py-0.5 rounded ${TONE_BG['gray']} text-[9px]`}>
           {CHANNEL_LABELS[order.channel as OrderChannel]}
         </span>
@@ -403,10 +403,10 @@ function OrderCard({
         <span>{order.items.length} {order.items.length === 1 ? 'item' : 'itens'}</span>
       </div>
       <div className="flex items-center justify-between mb-2.5">
-        <span className="text-sm font-bold text-white tabular-nums">
+        <span className="text-sm font-bold text-paper tabular-nums">
           {centsToBRL(order.totalCents)}
         </span>
-        <ChevronRight className="size-3.5 text-white/30 group-hover:text-accent transition-colors" />
+        <ChevronRight className="size-3.5 text-paper-3/80 group-hover:text-accent transition-colors" />
       </div>
       <div className="flex gap-1.5" onClick={(e) => e.stopPropagation()}>
         {advanceLabel && (
@@ -460,24 +460,24 @@ function OrderDrawer({
         onClick={onClose}
       />
       {/* drawer */}
-      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-white/[0.08] shadow-2xl flex flex-col">
+      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-line shadow-2xl flex flex-col">
         {/* Header */}
-        <div className="flex items-start justify-between p-5 border-b border-white/[0.05]">
+        <div className="flex items-start justify-between p-5 border-b border-line">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-base font-bold text-white">#{orderShortId(order.id)}</span>
+              <span className="text-base font-bold text-paper">#{orderShortId(order.id)}</span>
               <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${TONE_BG[tone]}`}>
                 {STATUS_LABELS[order.status]}
               </span>
             </div>
-            <div className="text-xs text-white/50">
+            <div className="text-xs text-paper-2">
               {CHANNEL_LABELS[order.channel as OrderChannel]} · {timeAgo(order.createdAt)}
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="size-8 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] transition-colors"
+            className="size-8 rounded-lg flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 transition-colors"
           >
             <X className="size-4" />
           </button>
@@ -487,25 +487,25 @@ function OrderDrawer({
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           {/* Cliente */}
           <section>
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">Cliente</div>
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">Cliente</div>
             <div className="card p-3 space-y-1.5">
-              <div className="text-sm font-semibold text-white">
+              <div className="text-sm font-semibold text-paper">
                 {order.customerName ?? '(sem nome)'}
               </div>
               {order.customerPhone && (
-                <div className="flex items-center gap-2 text-xs text-white/60">
+                <div className="flex items-center gap-2 text-xs text-paper-2">
                   <Phone className="size-3" />
                   {order.customerPhone}
                 </div>
               )}
               {order.deliveryAddress && (
-                <div className="flex items-start gap-2 text-xs text-white/60">
+                <div className="flex items-start gap-2 text-xs text-paper-2">
                   <MapPin className="size-3 mt-0.5 shrink-0" />
                   <span>{order.deliveryAddress}</span>
                 </div>
               )}
               {!order.customerPhone && !order.deliveryAddress && (
-                <div className="text-xs text-white/30">Sem dados de contato</div>
+                <div className="text-xs text-paper-3/80">Sem dados de contato</div>
               )}
             </div>
           </section>
@@ -513,10 +513,10 @@ function OrderDrawer({
           {/* Itens */}
           <section>
             <div className="flex items-center justify-between mb-2">
-              <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold">
+              <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">
                 Itens
               </div>
-              <div className="text-[10px] text-white/40">
+              <div className="text-[10px] text-paper-3">
                 {order.items.length} {order.items.length === 1 ? 'item' : 'itens'}
               </div>
             </div>
@@ -524,14 +524,14 @@ function OrderDrawer({
               {order.items.map((it) => (
                 <div key={it.id} className="card p-3">
                   <div className="flex items-start justify-between gap-3 mb-1">
-                    <div className="text-sm text-white font-medium min-w-0 flex-1">
+                    <div className="text-sm text-paper font-medium min-w-0 flex-1">
                       {it.productName}
                     </div>
-                    <div className="text-sm font-bold text-white tabular-nums shrink-0">
+                    <div className="text-sm font-bold text-paper tabular-nums shrink-0">
                       {centsToBRL(it.totalCents)}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-white/50">
+                  <div className="flex items-center justify-between text-[11px] text-paper-2">
                     <span>
                       {it.quantity} {it.unitLabel} × {centsToBRL(it.unitPriceCents)}
                     </span>
@@ -545,12 +545,12 @@ function OrderDrawer({
           <section>
             <div className="card p-3 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-white/50">Subtotal</span>
-                <span className="text-white tabular-nums">{centsToBRL(order.subtotalCents)}</span>
+                <span className="text-paper-2">Subtotal</span>
+                <span className="text-paper tabular-nums">{centsToBRL(order.subtotalCents)}</span>
               </div>
-              <div className="flex items-center justify-between pt-1.5 border-t border-white/[0.05]">
-                <span className="text-sm font-semibold text-white">Total</span>
-                <span className="text-base font-black text-white tabular-nums">
+              <div className="flex items-center justify-between pt-1.5 border-t border-line">
+                <span className="text-sm font-semibold text-paper">Total</span>
+                <span className="text-base font-black text-paper tabular-nums">
                   {centsToBRL(order.totalCents)}
                 </span>
               </div>
@@ -559,23 +559,23 @@ function OrderDrawer({
 
           {/* Metadados */}
           <section>
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Detalhes
             </div>
             <div className="card p-3 space-y-1.5 text-[11px]">
               <div className="flex justify-between">
-                <span className="text-white/50">Criado em</span>
-                <span className="text-white/80">{formatTime(order.createdAt)}</span>
+                <span className="text-paper-2">Criado em</span>
+                <span className="text-paper-2">{formatTime(order.createdAt)}</span>
               </div>
               {order.updatedAt !== order.createdAt && (
                 <div className="flex justify-between">
-                  <span className="text-white/50">Atualizado em</span>
-                  <span className="text-white/80">{formatTime(order.updatedAt)}</span>
+                  <span className="text-paper-2">Atualizado em</span>
+                  <span className="text-paper-2">{formatTime(order.updatedAt)}</span>
                 </div>
               )}
               <div className="flex justify-between">
-                <span className="text-white/50">Tenant</span>
-                <span className="text-white/80 font-mono text-[10px]">{order.tenantId.slice(0, 8)}</span>
+                <span className="text-paper-2">Tenant</span>
+                <span className="text-paper-2 font-mono text-[10px]">{order.tenantId.slice(0, 8)}</span>
               </div>
             </div>
           </section>
@@ -583,8 +583,8 @@ function OrderDrawer({
 
         {/* Footer com ações */}
         {next.length > 0 && (
-          <div className="p-5 border-t border-white/[0.05] space-y-2">
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+          <div className="p-5 border-t border-line space-y-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Avançar status
             </div>
             <div className="flex gap-2">
@@ -611,8 +611,8 @@ function OrderDrawer({
         )}
 
         {next.length === 0 && (
-          <div className="p-5 border-t border-white/[0.05]">
-            <div className="flex items-center gap-2 text-xs text-white/40">
+          <div className="p-5 border-t border-line">
+            <div className="flex items-center gap-2 text-xs text-paper-3">
               <ShoppingBag className="size-3.5" />
               {order.status === 'ENTREGUE'
                 ? 'Pedido finalizado'

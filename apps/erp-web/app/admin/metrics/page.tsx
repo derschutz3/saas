@@ -25,8 +25,8 @@ export default function MetricsPage() {
     <div className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-xl font-semibold text-white">Métricas globais</h1>
-          <p className="text-sm text-white/50 mt-1">Performance consolidada de toda a plataforma</p>
+          <h1 className="text-xl font-semibold text-paper">Métricas globais</h1>
+          <p className="text-sm text-paper-2 mt-1">Performance consolidada de toda a plataforma</p>
         </div>
         <div className="flex items-center gap-2">
           <select className="h-9 px-3 rounded-xl bg-slate-950/60 border border-slate-800/60 text-xs text-slate-200 focus:border-blue-500/50 focus:outline-none">

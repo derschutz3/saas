@@ -84,19 +84,19 @@ export default function ModulesSettingsPage() {
       <div className="mb-6">
         <div className="flex items-center gap-3 mb-1">
           <Settings className="size-5 text-accent" />
-          <h1 className="text-xl font-semibold text-white">Módulos do Sistema</h1>
+          <h1 className="text-xl font-semibold text-paper">Módulos do Sistema</h1>
         </div>
-        <p className="text-sm text-white/50">
+        <p className="text-sm text-paper-2">
           Configure o tipo de negócio e ative os módulos ideais para sua empresa
         </p>
       </div>
 
       <div className="card p-6 mb-6">
-        <h2 className="text-lg font-medium text-white mb-4 flex items-center gap-2">
+        <h2 className="text-lg font-medium text-paper mb-4 flex items-center gap-2">
           <Store className="size-5 text-accent" />
           Tipo de Negócio
         </h2>
-        <p className="text-sm text-white/50 mb-4">
+        <p className="text-sm text-paper-2 mb-4">
           Selecione o segmento da sua empresa. Isso definirá os módulos recomendados automaticamente.
         </p>
 
@@ -112,7 +112,7 @@ export default function ModulesSettingsPage() {
                 className={`p-4 rounded-xl border text-left transition-all duration-200 ${
                   isSelected
                     ? 'border-accent bg-accent/10'
-                    : 'border-white/5 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]'
+                    : 'border-white/5 bg-bg-2 hover:border-white/20 hover:bg-bg-2'
                 }`}
               >
                 <div className="flex items-start gap-3">
@@ -124,7 +124,7 @@ export default function ModulesSettingsPage() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-white">{type.name}</span>
+                      <span className="font-medium text-paper">{type.name}</span>
                       {isSelected && (
                         <span className="pill pill-green text-[10px]">
                           <Check className="size-2.5" />
@@ -132,7 +132,7 @@ export default function ModulesSettingsPage() {
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-white/40 mt-0.5">{type.description}</p>
+                    <p className="text-xs text-paper-3 mt-0.5">{type.description}</p>
                   </div>
                 </div>
               </button>
@@ -149,16 +149,16 @@ export default function ModulesSettingsPage() {
       </div>
 
       <div className="card p-6">
-        <h2 className="text-lg font-medium text-white mb-4 flex items-center gap-2">
+        <h2 className="text-lg font-medium text-paper mb-4 flex items-center gap-2">
           <Package className="size-5 text-accent" />
           Módulos Ativos
         </h2>
-        <p className="text-sm text-white/50 mb-6">
+        <p className="text-sm text-paper-2 mb-6">
           Ative ou desative módulos conforme a necessidade do seu negócio. Módulos núcleo (core) são essenciais e já vêm habilitados.
         </p>
 
-        <div className="flex items-center gap-4 mb-6 p-3 rounded-lg bg-white/[0.02] border border-white/5">
-          <span className="text-sm text-white/70">Filtar por categoria:</span>
+        <div className="flex items-center gap-4 mb-6 p-3 rounded-lg bg-bg-2 border border-white/5">
+          <span className="text-sm text-paper-2">Filtar por categoria:</span>
           <div className="flex gap-2">
             {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
               <button
@@ -182,7 +182,7 @@ export default function ModulesSettingsPage() {
                 className={`p-4 rounded-xl border transition-all duration-200 ${
                   isEnabled
                     ? 'border-accent/30 bg-accent/5'
-                    : 'border-white/5 bg-white/[0.02]'
+                    : 'border-white/5 bg-bg-2'
                 }`}
               >
                 <div className="flex items-start justify-between mb-3">
@@ -190,7 +190,7 @@ export default function ModulesSettingsPage() {
                     <span className="text-2xl">{mod.icon}</span>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="font-medium text-white">{mod.name}</span>
+                        <span className="font-medium text-paper">{mod.name}</span>
                         {isCore && (
                           <span className="pill pill-blue text-[10px]">Core</span>
                         )}
@@ -198,7 +198,7 @@ export default function ModulesSettingsPage() {
                           <span className="pill pill-cyan text-[10px]">Std</span>
                         )}
                       </div>
-                      <p className="text-xs text-white/40">{mod.description}</p>
+                      <p className="text-xs text-paper-3">{mod.description}</p>
                     </div>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export default function ModulesSettingsPage() {
 
         <div className="mt-6 pt-6 border-t border-white/5">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-white/70">
+            <span className="text-paper-2">
               {enabledModules.length} de {MODULES.length} módulos ativos
             </span>
             <div className="flex gap-4">

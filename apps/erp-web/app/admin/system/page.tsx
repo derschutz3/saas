@@ -84,8 +84,8 @@ export default function SystemPage() {
     <div className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="text-xl font-semibold text-white">Sistema</h1>
-          <p className="text-sm text-white/50 mt-1">Saúde dos serviços, recursos e logs em tempo real</p>
+          <h1 className="text-xl font-semibold text-paper">Sistema</h1>
+          <p className="text-sm text-paper-2 mt-1">Saúde dos serviços, recursos e logs em tempo real</p>
         </div>
         <div className="flex items-center gap-3">
           <span className="text-xs text-slate-500 font-mono">Última verificação: {lastCheck}</span>

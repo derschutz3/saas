@@ -751,7 +751,7 @@ function CategorySection({ category, items, isOpen, onToggle, selected, onToggle
         {category ? (
           <>
             <span
-              className="flex size-7 items-center justify-center rounded-md text-white text-[10px] font-bold ring-1 ring-line"
+              className="flex size-7 items-center justify-center rounded-md text-paper text-[10px] font-bold ring-1 ring-line"
               style={{ background: category.color ?? '#64748b' }}
             >
               {category.name.charAt(0).toUpperCase()}

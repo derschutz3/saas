@@ -724,7 +724,7 @@ export default function SuppliersPage() {
               </button>
               <button
                 type="button"
-                className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-white rounded-md disabled:opacity-50 flex items-center gap-2"
+                className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-paper rounded-md disabled:opacity-50 flex items-center gap-2"
                 onClick={submitDelete}
                 disabled={busy}
               >
@@ -774,7 +774,7 @@ type SupplierRowProps = {
 function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }: SupplierRowProps) {
   return (
     <div className={`px-5 py-3 flex items-center gap-3 hover:bg-slate-900/40 ${!supplier.active ? 'opacity-60' : ''}`}>
-      <span className="h-10 w-10 rounded-lg flex items-center justify-center text-white font-bold text-sm shrink-0 bg-gradient-to-br from-sky-500 to-indigo-600">
+      <span className="h-10 w-10 rounded-lg flex items-center justify-center text-paper font-bold text-sm shrink-0 bg-gradient-to-br from-sky-500 to-indigo-600">
         {supplier.name.charAt(0).toUpperCase()}
       </span>
       <div className="flex-1 min-w-0">

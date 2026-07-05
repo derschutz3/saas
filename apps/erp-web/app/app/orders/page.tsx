@@ -296,11 +296,11 @@ export default function OrdersHistoryPage() {
       {/* HEADER */}
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-semibold text-white">Pedidos</h1>
-          <p className="text-sm text-white/50 mt-1">
+          <h1 className="text-xl font-semibold text-paper">Pedidos</h1>
+          <p className="text-sm text-paper-2 mt-1">
             Histórico completo · {filtered.length} pedido{filtered.length === 1 ? '' : 's'}
             {filtered.length !== allOrders.length && (
-              <span className="text-white/30"> de {allOrders.length}</span>
+              <span className="text-paper-3/80"> de {allOrders.length}</span>
             )}
           </p>
         </div>
@@ -308,7 +308,7 @@ export default function OrdersHistoryPage() {
           <button
             type="button"
             onClick={() => mutate()}
-            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.06] text-xs text-white/70 hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 h-9 rounded-lg bg-bg-2 hover:bg-bg-3 border border-line text-xs text-paper-2 hover:text-paper transition-colors"
           >
             Atualizar
           </button>
@@ -357,19 +357,19 @@ export default function OrdersHistoryPage() {
         {/* Linha 1: busca + status + canal */}
         <div className="grid gap-2 md:grid-cols-[1fr_auto_auto]">
           <div className="relative">
-            <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-white/40" />
+            <Search className="size-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-paper-3" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por ID, cliente, telefone, endereço…"
-              className="w-full h-9 pl-9 pr-3 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white placeholder-white/30 focus:outline-none focus:border-accent/50"
+              className="w-full h-9 pl-9 pr-3 rounded-lg bg-bg-2 border border-line text-sm text-paper placeholder:text-paper-3 focus:outline-none focus:border-accent/50"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                className="absolute right-2 top-1/2 -translate-y-1/2 size-5 rounded flex items-center justify-center text-white/40 hover:text-white hover:bg-white/[0.05]"
+                className="absolute right-2 top-1/2 -translate-y-1/2 size-5 rounded flex items-center justify-center text-paper-3 hover:text-paper hover:bg-bg-2"
               >
                 <X className="size-3" />
               </button>
@@ -392,7 +392,7 @@ export default function OrdersHistoryPage() {
 
         {/* Linha 2: período */}
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] uppercase tracking-wider text-white/40 mr-2 font-semibold inline-flex items-center gap-1.5">
+          <span className="text-[10px] uppercase tracking-wider text-paper-3 mr-2 font-semibold inline-flex items-center gap-1.5">
             <Calendar className="size-3" />
             Período
           </span>
@@ -414,7 +414,7 @@ export default function OrdersHistoryPage() {
                 className={`px-3 h-7 rounded-lg text-[11px] font-medium transition-colors ${
                   active
                     ? 'bg-accent/15 text-accent border border-accent/30'
-                    : 'bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white border border-transparent'
+                    : 'bg-bg-2 text-paper-2 hover:bg-bg-2 hover:text-paper border border-transparent'
                 }`}
               >
                 {p.label}
@@ -426,23 +426,23 @@ export default function OrdersHistoryPage() {
         {preset === 'custom' && (
           <div className="flex flex-wrap items-end gap-2 pt-1">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-white/50">De:</span>
+              <span className="text-[11px] text-paper-2">De:</span>
               <input
                 type="date"
                 value={customRange.from}
                 max={customRange.to || undefined}
                 onChange={(e) => setCustomRange((r) => ({ ...r, from: e.target.value }))}
-                className="h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-white focus:outline-none focus:border-accent/50 [color-scheme:dark]"
+                className="h-8 px-2 rounded-lg bg-bg-2 border border-line text-xs text-paper focus:outline-none focus:border-accent/50 [color-scheme:dark]"
               />
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] text-white/50">Até:</span>
+              <span className="text-[11px] text-paper-2">Até:</span>
               <input
                 type="date"
                 value={customRange.to}
                 min={customRange.from || undefined}
                 onChange={(e) => setCustomRange((r) => ({ ...r, to: e.target.value }))}
-                className="h-8 px-2 rounded-lg bg-white/[0.04] border border-white/[0.08] text-xs text-white focus:outline-none focus:border-accent/50 [color-scheme:dark]"
+                className="h-8 px-2 rounded-lg bg-bg-2 border border-line text-xs text-paper focus:outline-none focus:border-accent/50 [color-scheme:dark]"
               />
             </div>
           </div>
@@ -451,7 +451,7 @@ export default function OrdersHistoryPage() {
         {/* Filtros ativos (chips removíveis) */}
         {hasActiveFilters(search, channel, statusFilter, preset) && (
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className="text-[10px] text-white/30">Filtros ativos:</span>
+            <span className="text-[10px] text-paper-3/80">Filtros ativos:</span>
             {search && <Chip onClear={() => setSearch('')}>{`"${search}"`}</Chip>}
             {channel !== 'ALL' && (
               <Chip onClear={() => setChannel('ALL')}>{CHANNEL_LABELS[channel as OrderChannel]}</Chip>
@@ -486,12 +486,12 @@ export default function OrdersHistoryPage() {
       {/* TABELA */}
       <div className="card overflow-hidden">
         {isLoading && !data ? (
-          <div className="p-12 text-center text-xs text-white/40">Carregando pedidos…</div>
+          <div className="p-12 text-center text-xs text-paper-3">Carregando pedidos…</div>
         ) : sorted.length === 0 ? (
           <div className="p-12 text-center">
-            <Filter className="size-8 text-white/20 mx-auto mb-3" />
-            <div className="text-sm text-white/60">Nenhum pedido encontrado</div>
-            <div className="text-[11px] text-white/30 mt-1">
+            <Filter className="size-8 text-paper/20 mx-auto mb-3" />
+            <div className="text-sm text-paper-2">Nenhum pedido encontrado</div>
+            <div className="text-[11px] text-paper-3/80 mt-1">
               Ajuste os filtros ou amplie o período
             </div>
           </div>
@@ -500,7 +500,7 @@ export default function OrdersHistoryPage() {
             <div className="overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="text-[10px] text-white/40 uppercase tracking-wider border-b border-white/[0.05]">
+                  <tr className="text-[10px] text-paper-3 uppercase tracking-wider border-b border-line">
                     <SortHeader
                       label="Pedido"
                       sortKey="createdAt"
@@ -547,23 +547,23 @@ export default function OrdersHistoryPage() {
                     return (
                       <tr
                         key={o.id}
-                        className="border-b border-white/[0.03] hover:bg-white/[0.02] cursor-pointer transition-colors"
+                        className="border-b border-line hover:bg-bg-2 cursor-pointer transition-colors"
                         onClick={() => setSelected(o)}
                       >
                         <td className="px-4 py-3">
-                          <div className="text-xs font-bold text-white tabular-nums">
+                          <div className="text-xs font-bold text-paper tabular-nums">
                             #{orderShortId(o.id)}
                           </div>
-                          <div className="text-[10px] text-white/40 mt-0.5">
+                          <div className="text-[10px] text-paper-3 mt-0.5">
                             {formatDateTime(o.createdAt)}
                           </div>
                         </td>
                         <td className="px-4 py-3">
-                          <div className="text-sm text-white font-medium truncate max-w-[200px]">
+                          <div className="text-sm text-paper font-medium truncate max-w-[200px]">
                             {o.customerName ?? '(sem nome)'}
                           </div>
                           {o.customerPhone && (
-                            <div className="text-[10px] text-white/40 mt-0.5 tabular-nums">
+                            <div className="text-[10px] text-paper-3 mt-0.5 tabular-nums">
                               {formatPhone(o.customerPhone)}
                             </div>
                           )}
@@ -582,14 +582,14 @@ export default function OrdersHistoryPage() {
                             {STATUS_LABELS[o.status]}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-right text-sm text-white/60 tabular-nums">
+                        <td className="px-4 py-3 text-right text-sm text-paper-2 tabular-nums">
                           {o.items.length}
                         </td>
-                        <td className="px-4 py-3 text-right text-sm font-bold text-white tabular-nums">
+                        <td className="px-4 py-3 text-right text-sm font-bold text-paper tabular-nums">
                           {centsToBRL(o.totalCents)}
                         </td>
                         <td className="px-4 py-3">
-                          <ChevronRightIcon className="size-3.5 text-white/30" />
+                          <ChevronRightIcon className="size-3.5 text-paper-3/80" />
                         </td>
                       </tr>
                     )
@@ -600,26 +600,26 @@ export default function OrdersHistoryPage() {
 
             {/* PAGINAÇÃO */}
             {totalPages > 1 && (
-              <div className="flex items-center justify-between px-4 py-3 border-t border-white/[0.05]">
-                <div className="text-[11px] text-white/40">
-                  Mostrando <span className="text-white/60 font-semibold">{pageStart + 1}</span>–
-                  <span className="text-white/60 font-semibold">
+              <div className="flex items-center justify-between px-4 py-3 border-t border-line">
+                <div className="text-[11px] text-paper-3">
+                  Mostrando <span className="text-paper-2 font-semibold">{pageStart + 1}</span>–
+                  <span className="text-paper-2 font-semibold">
                     {Math.min(pageStart + PAGE_SIZE, sorted.length)}
                   </span>{' '}
-                  de <span className="text-white/60 font-semibold">{sorted.length}</span>
+                  de <span className="text-paper-2 font-semibold">{sorted.length}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <button
                     type="button"
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={safePage === 1}
-                    className="size-7 rounded-md flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="size-7 rounded-md flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     <ChevronLeft className="size-3.5" />
                   </button>
                   {pageNumbers(safePage, totalPages).map((n, i) =>
                     n === '…' ? (
-                      <span key={`gap-${i}`} className="px-1 text-white/30 text-xs">
+                      <span key={`gap-${i}`} className="px-1 text-paper-3/80 text-xs">
                         …
                       </span>
                     ) : (
@@ -630,7 +630,7 @@ export default function OrdersHistoryPage() {
                         className={`size-7 rounded-md text-xs font-semibold transition-colors ${
                           safePage === n
                             ? 'bg-accent/15 text-accent'
-                            : 'text-white/50 hover:text-white hover:bg-white/[0.05]'
+                            : 'text-paper-2 hover:text-paper hover:bg-bg-2'
                         }`}
                       >
                         {n}
@@ -641,7 +641,7 @@ export default function OrdersHistoryPage() {
                     type="button"
                     onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safePage === totalPages}
-                    className="size-7 rounded-md flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] disabled:opacity-30 disabled:cursor-not-allowed"
+                    className="size-7 rounded-md flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 disabled:opacity-30 disabled:cursor-not-allowed"
                   >
                     <ChevronRight className="size-3.5" />
                   </button>
@@ -696,10 +696,10 @@ function Kpi({
         <Icon className="size-4" style={{ color: t.color }} />
       </div>
       <div className="min-w-0">
-        <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold">
+        <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">
           {label}
         </div>
-        <div className="text-lg font-black text-white tabular-nums">{value}</div>
+        <div className="text-lg font-black text-paper tabular-nums">{value}</div>
       </div>
     </div>
   )
@@ -723,7 +723,7 @@ function FilterSelect<T extends string>({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value as T)}
-        className="appearance-none h-9 pl-3 pr-8 rounded-lg bg-white/[0.04] border border-white/[0.08] text-sm text-white focus:outline-none focus:border-accent/50 cursor-pointer"
+        className="appearance-none h-9 pl-3 pr-8 rounded-lg bg-bg-2 border border-line text-sm text-paper focus:outline-none focus:border-accent/50 cursor-pointer"
       >
         {options.map((o) => (
           <option key={o.key} value={o.key} className="bg-slate-900">
@@ -731,7 +731,7 @@ function FilterSelect<T extends string>({
           </option>
         ))}
       </select>
-      <ChevronDown className="size-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-white/40 pointer-events-none" />
+      <ChevronDown className="size-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-paper-3 pointer-events-none" />
     </div>
   )
 }
@@ -759,7 +759,7 @@ function SortHeader({
       <button
         type="button"
         onClick={() => onSort(sortKey)}
-        className={`inline-flex items-center gap-1 hover:text-white transition-colors ${
+        className={`inline-flex items-center gap-1 hover:text-paper transition-colors ${
           active ? 'text-accent' : ''
         } ${align === 'right' ? 'flex-row-reverse' : ''}`}
       >
@@ -839,18 +839,18 @@ function OrderDrawer({
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-white/[0.08] shadow-2xl flex flex-col">
-        <div className="flex items-start justify-between p-5 border-b border-white/[0.05]">
+      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-line shadow-2xl flex flex-col">
+        <div className="flex items-start justify-between p-5 border-b border-line">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">
-              <span className="text-base font-bold text-white">#{orderShortId(order.id)}</span>
+              <span className="text-base font-bold text-paper">#{orderShortId(order.id)}</span>
               <span
                 className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${TONE_BG[tone]}`}
               >
                 {STATUS_LABELS[order.status]}
               </span>
             </div>
-            <div className="text-xs text-white/50 flex items-center gap-1.5 flex-wrap">
+            <div className="text-xs text-paper-2 flex items-center gap-1.5 flex-wrap">
               <span>{CHANNEL_LABELS[order.channel as OrderChannel]}</span>
               <span>·</span>
               <span>{formatDateTime(order.createdAt)}</span>
@@ -861,7 +861,7 @@ function OrderDrawer({
           <button
             type="button"
             onClick={onClose}
-            className="size-8 rounded-lg flex items-center justify-center text-white/50 hover:text-white hover:bg-white/[0.05] transition-colors shrink-0"
+            className="size-8 rounded-lg flex items-center justify-center text-paper-2 hover:text-paper hover:bg-bg-2 transition-colors shrink-0"
           >
             <X className="size-4" />
           </button>
@@ -869,34 +869,34 @@ function OrderDrawer({
 
         <div className="flex-1 overflow-y-auto p-5 space-y-5">
           <section>
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Cliente
             </div>
             <div className="card p-3 space-y-1.5">
-              <div className="text-sm font-semibold text-white">
+              <div className="text-sm font-semibold text-paper">
                 {order.customerName ?? '(sem nome)'}
               </div>
               {order.customerPhone && (
-                <div className="flex items-center gap-2 text-xs text-white/60">
+                <div className="flex items-center gap-2 text-xs text-paper-2">
                   <Phone className="size-3" />
                   {formatPhone(order.customerPhone)}
                 </div>
               )}
               {order.deliveryAddress && (
-                <div className="flex items-start gap-2 text-xs text-white/60">
+                <div className="flex items-start gap-2 text-xs text-paper-2">
                   <MapPin className="size-3 mt-0.5 shrink-0" />
                   <span>{order.deliveryAddress}</span>
                 </div>
               )}
               {!order.customerPhone && !order.deliveryAddress && (
-                <div className="text-xs text-white/30">Sem dados de contato</div>
+                <div className="text-xs text-paper-3/80">Sem dados de contato</div>
               )}
             </div>
           </section>
 
           <section>
             <div className="flex items-center justify-between mb-2">
-              <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold">
+              <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">
                 Itens ({order.items.length})
               </div>
             </div>
@@ -904,18 +904,18 @@ function OrderDrawer({
               {order.items.map((it) => (
                 <div key={it.id} className="card p-3">
                   <div className="flex items-start justify-between gap-3 mb-1">
-                    <div className="text-sm text-white font-medium min-w-0 flex-1">
+                    <div className="text-sm text-paper font-medium min-w-0 flex-1">
                       {it.productName}
                     </div>
-                    <div className="text-sm font-bold text-white tabular-nums shrink-0">
+                    <div className="text-sm font-bold text-paper tabular-nums shrink-0">
                       {centsToBRL(it.totalCents)}
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-white/50">
+                  <div className="flex items-center justify-between text-[11px] text-paper-2">
                     <span>
                       {it.quantity} {it.unitLabel} × {centsToBRL(it.unitPriceCents)}
                     </span>
-                    <span className="font-mono text-[10px] text-white/30">
+                    <span className="font-mono text-[10px] text-paper-3/80">
                       {it.unitCode}
                     </span>
                   </div>
@@ -927,14 +927,14 @@ function OrderDrawer({
           <section>
             <div className="card p-3 space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-white/50">Subtotal</span>
-                <span className="text-white tabular-nums">
+                <span className="text-paper-2">Subtotal</span>
+                <span className="text-paper tabular-nums">
                   {centsToBRL(order.subtotalCents)}
                 </span>
               </div>
-              <div className="flex items-center justify-between pt-1.5 border-t border-white/[0.05]">
-                <span className="text-sm font-semibold text-white">Total</span>
-                <span className="text-base font-black text-white tabular-nums">
+              <div className="flex items-center justify-between pt-1.5 border-t border-line">
+                <span className="text-sm font-semibold text-paper">Total</span>
+                <span className="text-base font-black text-paper tabular-nums">
                   {centsToBRL(order.totalCents)}
                 </span>
               </div>
@@ -942,25 +942,25 @@ function OrderDrawer({
           </section>
 
           <section>
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Datas
             </div>
             <div className="card p-3 space-y-1.5 text-[11px]">
               <div className="flex justify-between">
-                <span className="text-white/50">Criado</span>
-                <span className="text-white/80">{formatDateTime(order.createdAt)}</span>
+                <span className="text-paper-2">Criado</span>
+                <span className="text-paper-2">{formatDateTime(order.createdAt)}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-white/50">Atualizado</span>
-                <span className="text-white/80">{formatDateTime(order.updatedAt)}</span>
+                <span className="text-paper-2">Atualizado</span>
+                <span className="text-paper-2">{formatDateTime(order.updatedAt)}</span>
               </div>
             </div>
           </section>
         </div>
 
         {next.length > 0 && (
-          <div className="p-5 border-t border-white/[0.05] space-y-2">
-            <div className="text-[10px] uppercase tracking-wider text-white/40 font-semibold mb-2">
+          <div className="p-5 border-t border-line space-y-2">
+            <div className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold mb-2">
               Avançar status
             </div>
             <div className="flex gap-2">
