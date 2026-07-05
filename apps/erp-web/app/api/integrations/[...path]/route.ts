@@ -6,7 +6,7 @@
  */
 import { NextRequest, NextResponse } from 'next/server'
 
-const apiBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3103'
+const apiBase = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001'
 
 async function proxy(req: NextRequest, ctx: { params: Promise<{ path: string[] }> }) {
   const { path } = await ctx.params
