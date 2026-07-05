@@ -22,11 +22,11 @@ export default function AdminUsersPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold text-slate-900">
-          <UsersIcon className="h-6 w-6 text-indigo-600" />
+        <h1 className="flex items-center gap-2 text-2xl font-semibold text-paper">
+          <UsersIcon className="h-6 w-6 text-accent" />
           Usuários
         </h1>
-        <p className="text-sm text-slate-500">
+        <p className="text-sm text-paper-3">
           Gerencie usuários da empresa e defina quais módulos cada um terá acesso
         </p>
       </div>
@@ -35,8 +35,10 @@ export default function AdminUsersPage() {
 
       {toast && (
         <div
-          className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg px-4 py-3 text-sm shadow-lg ${
-            toast.kind === 'ok' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+          className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm ${
+            toast.kind === 'ok'
+              ? 'border-emerald/40 bg-emerald/10 text-emerald'
+              : 'border-crimson/40 bg-crimson/10 text-crimson'
           }`}
         >
           {toast.kind === 'ok' ? <Check className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}

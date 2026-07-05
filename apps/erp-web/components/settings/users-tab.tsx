@@ -90,41 +90,41 @@ export default function UsersTab({ onToast }: { onToast: ToastFn }) {
   }
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
-      <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="rounded-lg border border-line bg-bg-2">
+      <div className="flex flex-col gap-3 border-b border-line p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative flex-1 max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-paper-3" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar usuários..."
-            className="w-full rounded-lg border border-slate-300 py-2 pl-10 pr-3 text-sm"
+            className="input-base"
             data-testid="settings-users-search"
           />
         </div>
         <button
           onClick={handleCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="btn-primary"
           data-testid="settings-users-new"
         >
           <Plus className="h-4 w-4" /> Novo usuário
         </button>
       </div>
 
-      {error && <div className="border-b border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error.message}</div>}
+      {error && <div className="border-b border-crimson/30 bg-crimson/10 p-4 text-sm text-crimson">{error.message}</div>}
 
       {isLoading && users.length === 0 ? (
-        <div className="p-8 text-center text-sm text-slate-500">Carregando usuários...</div>
+        <div className="p-8 text-center text-sm text-paper-3">Carregando usuários...</div>
       ) : filtered.length === 0 ? (
         <div className="p-12 text-center">
-          <Users className="mx-auto mb-3 h-12 w-12 text-slate-300" />
-          <h3 className="text-sm font-semibold text-slate-900">Nenhum usuário</h3>
-          <p className="mt-1 text-sm text-slate-500">Adicione o primeiro usuário para começar.</p>
+          <Users className="mx-auto mb-3 h-12 w-12 text-paper-4" />
+          <h3 className="text-sm font-semibold text-paper">Nenhum usuário</h3>
+          <p className="mt-1 text-sm text-paper-3">Adicione o primeiro usuário para começar.</p>
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-bg-3 text-xs uppercase text-paper-3">
               <tr>
                 <th className="px-4 py-3">Nome</th>
                 <th className="px-4 py-3">Email</th>
@@ -135,33 +135,33 @@ export default function UsersTab({ onToast }: { onToast: ToastFn }) {
                 <th className="px-4 py-3 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {filtered.map((u) => {
                 const branch = branches.find((b) => b.id === u.branchId)
                 const isInherit = u.enabledModules == null
                 const modulesCount = isInherit ? 'Herdado' : `${u.enabledModules?.length ?? 0}`
                 return (
-                  <tr key={u.id} className="hover:bg-slate-50" data-testid={`settings-user-row-${u.id}`}>
-                    <td className="px-4 py-3 font-medium text-slate-900">{u.name}</td>
-                    <td className="px-4 py-3 text-slate-600">{u.email}</td>
+                  <tr key={u.id} className="hover:bg-bg-3" data-testid={`settings-user-row-${u.id}`}>
+                    <td className="px-4 py-3 font-medium text-paper">{u.name}</td>
+                    <td className="px-4 py-3 text-paper-2">{u.email}</td>
                     <td className="px-4 py-3">
-                      <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-xs font-medium text-slate-700">
+                      <span className="rounded border border-line bg-bg-3 px-1.5 py-0.5 text-xs font-medium text-paper-2">
                         {USER_ROLE_LABELS[u.role]}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-slate-600">{branch?.name ?? '—'}</td>
+                    <td className="px-4 py-3 text-paper-2">{branch?.name ?? '—'}</td>
                     <td className="px-4 py-3" data-testid={`settings-user-modules-badge-${u.id}`}>
                       {isInherit ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-bg-3 px-2 py-0.5 text-xs font-medium text-paper-2">
                           <Sparkles className="h-3 w-3" /> Herdado
                         </span>
                       ) : (u.enabledModules?.length ?? 0) === 0 ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-medium text-rose-700">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-crimson/30 bg-crimson/10 px-2 py-0.5 text-xs font-medium text-crimson">
                           <Lock className="h-3 w-3" /> Bloqueado
                         </span>
                       ) : (
                         <span
-                          className="inline-flex items-center gap-1 rounded-full border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700"
+                          className="inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-xs font-medium text-accent"
                           title={(u.enabledModules ?? []).map((m) => MODULE_LABELS[m as keyof typeof MODULE_LABELS] ?? m).join(', ')}
                         >
                           <ShieldCheck className="h-3 w-3" /> {modulesCount} personalizado
@@ -170,11 +170,11 @@ export default function UsersTab({ onToast }: { onToast: ToastFn }) {
                     </td>
                     <td className="px-4 py-3">
                       {u.active ? (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald/40 bg-emerald/10 px-2 py-0.5 text-xs font-medium text-emerald">
                           <UserCheck className="h-3 w-3" /> Ativo
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-line bg-bg-3 px-2 py-0.5 text-xs font-medium text-paper-2">
                           <UserX className="h-3 w-3" /> Inativo
                         </span>
                       )}
@@ -182,14 +182,14 @@ export default function UsersTab({ onToast }: { onToast: ToastFn }) {
                     <td className="px-4 py-3 text-right">
                       <button
                         onClick={() => handleEdit(u)}
-                        className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700"
+                        className="rounded p-1 text-paper-3 hover:bg-bg-3 hover:text-paper"
                         title="Editar"
                       >
                         <Edit2 className="h-3.5 w-3.5" />
                       </button>
                       <button
                         onClick={() => setConfirmDelete(u)}
-                        className="ml-1 rounded p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-700"
+                        className="ml-1 rounded p-1 text-paper-3 hover:bg-crimson/10 hover:text-crimson"
                         title="Excluir"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
@@ -215,24 +215,24 @@ export default function UsersTab({ onToast }: { onToast: ToastFn }) {
       )}
 
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 p-4">
+          <div className="w-full max-w-md rounded-xl border border-line bg-bg-2 p-6">
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-crimson/30 bg-crimson/10 text-crimson">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-slate-900">Excluir usuário?</h3>
-                <p className="text-sm text-slate-500">Esta ação não pode ser desfeita.</p>
+                <h3 className="text-base font-semibold text-paper">Excluir usuário?</h3>
+                <p className="text-sm text-paper-3">Esta ação não pode ser desfeita.</p>
               </div>
             </div>
-            <div className="mb-6 rounded-lg bg-slate-50 p-3 text-sm">
-              <div className="font-medium text-slate-900">{confirmDelete.name}</div>
-              <div className="text-slate-500">{confirmDelete.email}</div>
+            <div className="mb-6 rounded-lg border border-line bg-bg-3 p-3 text-sm">
+              <div className="font-medium text-paper">{confirmDelete.name}</div>
+              <div className="text-paper-3">{confirmDelete.email}</div>
             </div>
             <div className="flex justify-end gap-2">
-              <button onClick={() => setConfirmDelete(null)} disabled={busy} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancelar</button>
-              <button onClick={handleDelete} disabled={busy} className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50" data-testid="settings-users-delete-confirm">
+              <button onClick={() => setConfirmDelete(null)} disabled={busy} className="btn-ghost">Cancelar</button>
+              <button onClick={handleDelete} disabled={busy} className="btn-danger" data-testid="settings-users-delete-confirm">
                 {busy ? 'Excluindo...' : 'Excluir usuário'}
               </button>
             </div>
@@ -349,52 +349,52 @@ function UserFormModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" data-testid="settings-user-form-modal">
-      <div className="w-full max-w-2xl rounded-xl bg-white p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 p-4" data-testid="settings-user-form-modal">
+      <div className="w-full max-w-2xl rounded-xl border border-line bg-bg-2 p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-slate-900">{editing ? 'Editar usuário' : 'Novo usuário'}</h2>
-          <button onClick={onClose} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <h2 className="text-lg font-semibold text-paper">{editing ? 'Editar usuário' : 'Novo usuário'}</h2>
+          <button onClick={onClose} className="rounded-md p-1 text-paper-3 hover:bg-bg-3 hover:text-paper">
             <X className="h-5 w-5" />
           </button>
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-xs font-medium text-slate-700">Nome completo *</label>
+            <label className="mb-1 block text-xs font-medium text-paper-2">Nome completo *</label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="input-base"
               data-testid="settings-user-name"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">Email *</label>
+            <label className="mb-1 block text-xs font-medium text-paper-2">Email *</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="input-base"
               data-testid="settings-user-email"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">
-              Senha {editing && <span className="text-slate-400">(em branco para manter)</span>}
+            <label className="mb-1 block text-xs font-medium text-paper-2">
+              Senha {editing && <span className="text-paper-4">(em branco para manter)</span>}
             </label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className="input-base"
               data-testid="settings-user-password"
             />
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">Role *</label>
+            <label className="mb-1 block text-xs font-medium text-paper-2">Role *</label>
             <select
               value={role}
               onChange={(e) => setRole(e.target.value as UserRole)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="input-base"
               data-testid="settings-user-role"
             >
               {Object.entries(USER_ROLE_LABELS).map(([k, v]) => (
@@ -403,11 +403,11 @@ function UserFormModal({
             </select>
           </div>
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">Filial</label>
+            <label className="mb-1 block text-xs font-medium text-paper-2">Filial</label>
             <select
               value={branchId}
               onChange={(e) => setBranchId(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="input-base"
               data-testid="settings-user-branch"
             >
               <option value="">Sem filial</option>
@@ -417,12 +417,12 @@ function UserFormModal({
             </select>
           </div>
           <div className="sm:col-span-2">
-            <label className="flex items-center gap-2 text-sm text-slate-700">
+            <label className="flex items-center gap-2 text-sm text-paper-2">
               <input
                 type="checkbox"
                 checked={active}
                 onChange={(e) => setActive(e.target.checked)}
-                className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                className="h-4 w-4 rounded border-line bg-bg-3 text-accent"
                 data-testid="settings-user-active"
               />
               Usuário ativo
@@ -431,12 +431,12 @@ function UserFormModal({
         </div>
 
         {/* ===== MÓDULOS PERMITIDOS ===== */}
-        <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <div className="mt-5 rounded-lg border border-line bg-bg-3 p-4">
           <div className="mb-3 flex items-center gap-2">
-            <Shield className="h-4 w-4 text-slate-700" />
-            <h3 className="text-sm font-semibold text-slate-900">Módulos permitidos</h3>
+            <Shield className="h-4 w-4 text-paper-2" />
+            <h3 className="text-sm font-semibold text-paper">Módulos permitidos</h3>
           </div>
-          <p className="mb-3 text-xs text-slate-500">
+          <p className="mb-3 text-xs text-paper-3">
             Define quais módulos este usuário pode acessar no menu lateral.
             {modulesMode === 'inherit'
               ? ' Atualmente herdando da configuração da empresa.'
@@ -448,15 +448,15 @@ function UserFormModal({
               onClick={() => setModulesMode('inherit')}
               className={`flex items-start gap-3 rounded-lg border p-3 text-left transition-colors ${
                 modulesMode === 'inherit'
-                  ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'border-accent bg-accent/10'
+                  : 'border-line bg-bg-2 hover:border-paper-4'
               }`}
               data-testid="settings-user-modules-inherit"
             >
-              <Sparkles className={`mt-0.5 h-4 w-4 ${modulesMode === 'inherit' ? 'text-indigo-600' : 'text-slate-400'}`} />
+              <Sparkles className={`mt-0.5 h-4 w-4 ${modulesMode === 'inherit' ? 'text-accent' : 'text-paper-4'}`} />
               <div className="flex-1">
-                <div className="text-sm font-medium text-slate-900">Herdar da empresa</div>
-                <div className="mt-0.5 text-xs text-slate-500">
+                <div className="text-sm font-medium text-paper">Herdar da empresa</div>
+                <div className="mt-0.5 text-xs text-paper-3">
                   Usa os módulos habilitados no tipo de negócio do tenant.
                 </div>
               </div>
@@ -466,15 +466,15 @@ function UserFormModal({
               onClick={() => setModulesMode('custom')}
               className={`flex items-start gap-3 rounded-lg border p-3 text-left transition-colors ${
                 modulesMode === 'custom'
-                  ? 'border-indigo-500 bg-indigo-50 ring-1 ring-indigo-500'
-                  : 'border-slate-200 bg-white hover:border-slate-300'
+                  ? 'border-accent bg-accent/10'
+                  : 'border-line bg-bg-2 hover:border-paper-4'
               }`}
               data-testid="settings-user-modules-custom"
             >
-              <ShieldCheck className={`mt-0.5 h-4 w-4 ${modulesMode === 'custom' ? 'text-indigo-600' : 'text-slate-400'}`} />
+              <ShieldCheck className={`mt-0.5 h-4 w-4 ${modulesMode === 'custom' ? 'text-accent' : 'text-paper-4'}`} />
               <div className="flex-1">
-                <div className="text-sm font-medium text-slate-900">Personalizado</div>
-                <div className="mt-0.5 text-xs text-slate-500">
+                <div className="text-sm font-medium text-paper">Personalizado</div>
+                <div className="mt-0.5 text-xs text-paper-3">
                   Marque exatamente quais módulos este usuário pode acessar.
                 </div>
               </div>
@@ -484,30 +484,30 @@ function UserFormModal({
           {modulesMode === 'custom' && (
             <div className="mt-4 space-y-3" data-testid="settings-user-modules-grid">
               <div className="flex items-center justify-between">
-                <div className="text-xs text-slate-500">
-                  <strong className="font-medium text-slate-700">{customModules.length}</strong> de{' '}
-                  <strong className="font-medium text-slate-700">{ALL_MODULE_IDS.length}</strong> módulos habilitados
+                <div className="text-xs text-paper-3">
+                  <strong className="font-medium text-paper-2">{customModules.length}</strong> de{' '}
+                  <strong className="font-medium text-paper-2">{ALL_MODULE_IDS.length}</strong> módulos habilitados
                 </div>
                 <div className="flex gap-1">
                   <button
                     type="button"
                     onClick={() => setCustomModules([...ALL_MODULE_IDS])}
-                    className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
+                    className="rounded-md border border-line bg-bg-2 px-2 py-1 text-[11px] font-medium text-paper-2 hover:bg-bg-3"
                   >
                     Marcar todos
                   </button>
                   <button
                     type="button"
                     onClick={() => setCustomModules([])}
-                    className="rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
+                    className="rounded-md border border-line bg-bg-2 px-2 py-1 text-[11px] font-medium text-paper-2 hover:bg-bg-3"
                   >
                     Limpar
                   </button>
                 </div>
               </div>
               {MODULE_GROUPS.map((group) => (
-                <div key={group.title} className="rounded-md border border-slate-100 bg-white p-2">
-                  <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <div key={group.title} className="rounded-md border border-line bg-bg-2 p-2">
+                  <div className="px-2 py-1 text-[11px] font-semibold uppercase tracking-wide text-paper-3">
                     {group.title}
                   </div>
                   <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
@@ -516,8 +516,8 @@ function UserFormModal({
                       return (
                         <label
                           key={m}
-                          className={`flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-slate-50 ${
-                            checked ? 'bg-indigo-50/50' : ''
+                          className={`flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-bg-3 ${
+                            checked ? 'bg-accent/10' : ''
                           }`}
                           data-testid={`settings-user-module-${m}`}
                         >
@@ -525,18 +525,18 @@ function UserFormModal({
                             type="checkbox"
                             checked={checked}
                             onChange={() => toggleModule(m)}
-                            className="mt-0.5 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                            className="mt-0.5 h-4 w-4 rounded border-line bg-bg-3 text-accent"
                           />
                           <div className="flex-1">
-                            <div className="flex items-center gap-1.5 text-slate-900">
+                            <div className="flex items-center gap-1.5 text-paper">
                               {checked ? (
-                                <Check className="h-3 w-3 text-indigo-600" />
+                                <Check className="h-3 w-3 text-accent" />
                               ) : (
-                                <Lock className="h-3 w-3 text-slate-400" />
+                                <Lock className="h-3 w-3 text-paper-4" />
                               )}
                               <span className="font-medium">{MODULE_LABELS[m]}</span>
                             </div>
-                            <div className="text-[11px] text-slate-500">{MODULE_DESCRIPTIONS[m]}</div>
+                            <div className="text-[11px] text-paper-3">{MODULE_DESCRIPTIONS[m]}</div>
                           </div>
                         </label>
                       )
@@ -549,11 +549,11 @@ function UserFormModal({
         </div>
 
         <div className="mt-6 flex justify-end gap-2">
-          <button onClick={onClose} disabled={submitting || busy} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancelar</button>
+          <button onClick={onClose} disabled={submitting || busy} className="btn-ghost">Cancelar</button>
           <button
             onClick={submit}
             disabled={submitting || busy}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="btn-primary"
             data-testid="settings-user-submit"
           >
             <Save className="h-4 w-4" />

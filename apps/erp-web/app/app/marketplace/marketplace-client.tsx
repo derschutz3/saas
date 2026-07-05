@@ -121,16 +121,16 @@ export default function MarketplacePage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold text-slate-900">
-            <Store className="h-6 w-6 text-indigo-600" />
+          <h1 className="flex items-center gap-2 text-2xl font-semibold text-paper">
+            <Store className="h-6 w-6 text-accent" />
             Marketplace Hub
           </h1>
-          <p className="text-sm text-slate-500">Gerencie as integrações com marketplaces e plataformas</p>
+          <p className="text-sm text-paper-3">Gerencie as integrações com marketplaces e plataformas</p>
         </div>
         <button
           onClick={refresh}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50"
+          className="btn-ghost"
           data-testid="marketplace-refresh"
         >
           <RefreshCw className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} />
@@ -166,10 +166,10 @@ export default function MarketplacePage() {
       </div>
 
       {filtered.length === 0 && (
-        <div className="rounded-lg border border-slate-200 bg-white p-12 text-center">
-          <Store className="mx-auto mb-3 h-10 w-10 text-slate-300" />
-          <div className="text-sm font-semibold text-slate-700">Nenhum marketplace neste filtro</div>
-          <div className="mt-1 text-xs text-slate-500">Tente outro filtro para ver os canais disponíveis</div>
+        <div className="card p-12 text-center">
+          <Store className="mx-auto mb-3 h-10 w-10 text-paper-3" />
+          <div className="text-sm font-semibold text-paper">Nenhum marketplace neste filtro</div>
+          <div className="mt-1 text-xs text-paper-3">Tente outro filtro para ver os canais disponíveis</div>
         </div>
       )}
 
@@ -209,8 +209,8 @@ export default function MarketplacePage() {
 
       {toast && (
         <div
-          className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg px-4 py-3 text-sm shadow-lg ${
-            toast.kind === 'ok' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+          className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm ${
+            toast.kind === 'ok' ? 'border-emerald/40 bg-emerald/10 text-emerald' : 'border-crimson/40 bg-crimson/10 text-crimson'
           }`}
         >
           {toast.kind === 'ok' ? <Check className="h-4 w-4" /> : <AlertTriangle className="h-4 w-4" />}
@@ -227,20 +227,20 @@ export default function MarketplacePage() {
 
 function KpiCard({ label, value, icon: Icon, tone }: { label: string; value: string; icon: typeof Store; tone: 'slate' | 'emerald' | 'indigo' | 'rose' }) {
   const tones = {
-    slate: 'bg-slate-50 text-slate-600',
-    emerald: 'bg-emerald-50 text-emerald-600',
-    indigo: 'bg-indigo-50 text-indigo-600',
-    rose: 'bg-rose-50 text-rose-600',
+    slate: 'bg-bg-3 text-paper-3',
+    emerald: 'bg-emerald/10 text-emerald',
+    indigo: 'bg-accent/15 text-accent-2',
+    rose: 'bg-crimson/10 text-crimson',
   } as const
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="card p-4">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-medium uppercase tracking-wide text-slate-500">{label}</span>
+        <span className="text-xs font-medium uppercase tracking-wide text-paper-3">{label}</span>
         <div className={`flex h-8 w-8 items-center justify-center rounded-lg ${tones[tone]}`}>
           <Icon className="h-4 w-4" />
         </div>
       </div>
-      <div className="mt-2 text-2xl font-semibold text-slate-900">{value}</div>
+      <div className="mt-2 text-2xl font-semibold text-paper">{value}</div>
     </div>
   )
 }
@@ -251,8 +251,8 @@ function FilterTab({ active, onClick, children }: { active: boolean; onClick: ()
       onClick={onClick}
       className={`rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors ${
         active
-          ? 'border-indigo-200 bg-indigo-50 text-indigo-700'
-          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+          ? 'border-accent/40 bg-accent/10 text-accent-2'
+          : 'border-line bg-bg-2 text-paper-2 hover:bg-bg-3'
       }`}
     >
       {children}
@@ -280,7 +280,7 @@ function ProviderCard({
     webhooks: 'Webhooks',
   }
   return (
-    <div className="flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm" data-testid={`marketplace-card-${provider.id}`}>
+    <div className="card flex flex-col p-5" data-testid={`marketplace-card-${provider.id}`}>
       <div className="flex items-start justify-between">
         <div className="flex items-center gap-3">
           <div
@@ -290,17 +290,17 @@ function ProviderCard({
             {provider.icon}
           </div>
           <div>
-            <div className="font-semibold text-slate-900">{provider.name}</div>
-            <div className="text-xs text-slate-500">{provider.description}</div>
+            <div className="font-semibold text-paper">{provider.name}</div>
+            <div className="text-xs text-paper-3">{provider.description}</div>
           </div>
         </div>
         {provider.connected ? (
-          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">
+          <span className="pill pill-emerald">
             <Power className="h-3 w-3" />
             {provider.status ?? 'conectado'}
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-medium text-slate-600">
+          <span className="pill pill-muted">
             <Power className="h-3 w-3" />
             offline
           </span>
@@ -308,7 +308,7 @@ function ProviderCard({
       </div>
       <div className="mt-4 flex flex-wrap gap-1.5">
         {provider.capabilities.map((cap) => (
-          <span key={cap} className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-slate-600">
+          <span key={cap} className="rounded border border-line bg-bg-3 px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-paper-2">
             {capLabels[cap] ?? cap}
           </span>
         ))}
@@ -319,14 +319,14 @@ function ProviderCard({
             <button
               onClick={onSync}
               disabled={busy}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-md border border-line bg-bg-2 px-2.5 py-1.5 text-xs font-medium text-paper hover:bg-bg-3 disabled:opacity-50"
               data-testid={`marketplace-sync-${provider.id}`}
             >
               <RefreshCw className="h-3 w-3" /> Sincronizar
             </button>
             <button
               onClick={onWebhook}
-              className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1 rounded-md border border-line bg-bg-2 px-2.5 py-1.5 text-xs font-medium text-paper hover:bg-bg-3"
               data-testid={`marketplace-webhook-${provider.id}`}
             >
               <Webhook className="h-3 w-3" /> Webhook
@@ -334,7 +334,7 @@ function ProviderCard({
             <button
               onClick={onDisconnect}
               disabled={busy}
-              className="ml-auto inline-flex items-center gap-1 rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-medium text-rose-700 hover:bg-rose-100 disabled:opacity-50"
+              className="ml-auto inline-flex items-center gap-1 rounded-md border border-crimson/30 bg-crimson/10 px-2.5 py-1.5 text-xs font-medium text-crimson hover:bg-crimson/20 disabled:opacity-50"
               data-testid={`marketplace-disconnect-${provider.id}`}
             >
               <X className="h-3 w-3" /> Desconectar
@@ -344,7 +344,7 @@ function ProviderCard({
           <button
             onClick={onConnect}
             disabled={busy}
-            className="inline-flex items-center gap-1 rounded-md bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-md bg-accent px-2.5 py-1.5 text-xs font-semibold text-bg hover:bg-accent-2 disabled:opacity-50"
             data-testid={`marketplace-connect-${provider.id}`}
           >
             <Power className="h-3 w-3" /> Conectar
@@ -369,8 +369,8 @@ function ConnectModal({
   const [showSecret, setShowSecret] = useState(false)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4" data-testid="marketplace-connect-modal">
-      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 p-4" data-testid="marketplace-connect-modal">
+      <div className="card-elevated w-full max-w-md p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
@@ -380,11 +380,11 @@ function ConnectModal({
               {provider.icon}
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">Conectar {provider.name}</h2>
-              <p className="text-xs text-slate-500">Autenticação: {provider.authType === 'oauth2' ? 'OAuth2' : 'API Key'}</p>
+              <h2 className="text-lg font-semibold text-paper">Conectar {provider.name}</h2>
+              <p className="text-xs text-paper-3">Autenticação: {provider.authType === 'oauth2' ? 'OAuth2' : 'API Key'}</p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <button onClick={onClose} className="btn-icon p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -392,27 +392,27 @@ function ConnectModal({
           {provider.authType === 'apikey' ? (
             <>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">API Key *</label>
+                <label className="mb-1 block text-xs font-medium text-paper-2">API Key *</label>
                 <input
                   type="text"
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
                   placeholder="pk_live_..."
-                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                  className="input-base"
                   data-testid="marketplace-apikey"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium text-slate-700">API Secret</label>
+                <label className="mb-1 block text-xs font-medium text-paper-2">API Secret</label>
                 <div className="relative">
                   <input
                     type={showSecret ? 'text' : 'password'}
                     value={apiSecret}
                     onChange={(e) => setApiSecret(e.target.value)}
                     placeholder="sk_live_..."
-                    className="w-full rounded-lg border border-slate-300 px-3 py-2 pr-9 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                    className="input-base pr-9"
                   />
-                  <button type="button" onClick={() => setShowSecret((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700">
+                  <button type="button" onClick={() => setShowSecret((s) => !s)} className="absolute right-2 top-1/2 -translate-y-1/2 text-paper-3 hover:text-paper">
                     {showSecret ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
@@ -420,23 +420,23 @@ function ConnectModal({
             </>
           ) : (
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">Access Token</label>
+              <label className="mb-1 block text-xs font-medium text-paper-2">Access Token</label>
               <input
                 type="text"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
                 placeholder="ya29...."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="input-base"
               />
-              <p className="mt-1 text-xs text-slate-500">Em produção, redirecionar para OAuth flow do provider.</p>
+              <p className="mt-1 text-xs text-paper-3">Em produção, redirecionar para OAuth flow do provider.</p>
             </div>
           )}
           <div>
-            <label className="mb-1 block text-xs font-medium text-slate-700">Ambiente</label>
+            <label className="mb-1 block text-xs font-medium text-paper-2">Ambiente</label>
             <select
               value={environment}
               onChange={(e) => setEnvironment(e.target.value as 'sandbox' | 'production')}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+              className="input-base"
             >
               <option value="sandbox">Sandbox (testes)</option>
               <option value="production">Produção (real)</option>
@@ -444,11 +444,11 @@ function ConnectModal({
           </div>
         </div>
         <div className="mt-6 flex justify-end gap-2">
-          <button onClick={onClose} disabled={busy} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancelar</button>
+          <button onClick={onClose} disabled={busy} className="btn-ghost">Cancelar</button>
           <button
             onClick={() => onSubmit(provider, { apiKey: apiKey.trim() || undefined, apiSecret: apiSecret.trim() || undefined, environment })}
             disabled={busy || !apiKey.trim()}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-4 py-2 text-sm font-semibold text-bg hover:bg-accent-2 disabled:opacity-50"
             data-testid="marketplace-connect-submit"
           >
             <Power className="h-4 w-4" />
@@ -479,8 +479,8 @@ function WebhookModal({ provider, onClose }: { provider: IntegrationProviderInfo
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-      <div className="w-full max-w-lg rounded-xl bg-white p-6 shadow-2xl">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 p-4">
+      <div className="card-elevated w-full max-w-lg p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
@@ -490,48 +490,46 @@ function WebhookModal({ provider, onClose }: { provider: IntegrationProviderInfo
               {provider.icon}
             </div>
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">Webhook {provider.name}</h2>
-              <p className="text-xs text-slate-500">URL para receber eventos em tempo real</p>
+              <h2 className="text-lg font-semibold text-paper">Webhook {provider.name}</h2>
+              <p className="text-xs text-paper-3">URL para receber eventos em tempo real</p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">
+          <button onClick={onClose} className="btn-icon p-1">
             <X className="h-5 w-5" />
           </button>
         </div>
         {info ? (
           <div className="space-y-3">
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">URL pública</label>
-              <div className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 p-2">
-                <code className="flex-1 truncate font-mono text-xs text-slate-800">{info.webhookUrl}</code>
+              <label className="mb-1 block text-xs font-medium text-paper-2">URL pública</label>
+              <div className="flex items-center gap-2 rounded-lg border border-line bg-bg-3 p-2">
+                <code className="flex-1 truncate font-mono text-xs text-paper">{info.webhookUrl}</code>
                 <button
                   onClick={() => copy(info.webhookUrl)}
-                  className="rounded p-1 text-slate-500 hover:bg-slate-200 hover:text-slate-700"
+                  className="rounded p-1 text-paper-3 hover:bg-bg-2 hover:text-paper"
                   title="Copiar"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-600" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? <Check className="h-3.5 w-3.5 text-emerald" /> : <Copy className="h-3.5 w-3.5" />}
                 </button>
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">Headers esperados</label>
-              <pre className="overflow-auto rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-700">
+              <label className="mb-1 block text-xs font-medium text-paper-2">Headers esperados</label>
+              <pre className="overflow-auto rounded-lg border border-line bg-bg-3 p-3 text-xs text-paper-2">
 {`Content-Type: application/json
 X-Tenant-Id: <seu-tenant-id>`}
               </pre>
             </div>
-            <div className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-              <strong>Importante:</strong> configure esta URL no painel do {provider.name} e utilize o
-              <code className="mx-1 rounded bg-amber-100 px-1">webhookSecret</code> gerado para validar a assinatura.
+            <div className="rounded-lg border border-gold/30 bg-gold/10 p-3 text-xs text-gold">
+              <strong className="text-paper">Importante:</strong> configure esta URL no painel do {provider.name} e utilize o
+              <code className="mx-1 rounded bg-gold/20 px-1 text-paper">webhookSecret</code> gerado para validar a assinatura.
             </div>
           </div>
         ) : (
-          <div className="py-8 text-center text-sm text-slate-500">Carregando...</div>
+          <div className="py-8 text-center text-sm text-paper-3">Carregando...</div>
         )}
         <div className="mt-6 flex justify-end">
-          <button onClick={onClose} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-            Fechar
-          </button>
+          <button onClick={onClose} className="btn-ghost">Fechar</button>
         </div>
       </div>
     </div>
@@ -547,22 +545,22 @@ function EventsPanel({
   busy: boolean
 }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
-      <div className="flex items-center justify-between border-b border-slate-200 p-4">
-        <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
-          <Activity className="h-4 w-4 text-slate-500" />
+    <div className="card">
+      <div className="flex items-center justify-between border-b border-line p-4">
+        <h2 className="flex items-center gap-2 text-base font-semibold text-paper">
+          <Activity className="h-4 w-4 text-paper-3" />
           Eventos recentes
         </h2>
-        <span className="text-xs text-slate-500">{events.length} evento(s)</span>
+        <span className="text-xs text-paper-3">{events.length} evento(s)</span>
       </div>
       {loading && events.length === 0 ? (
-        <div className="p-8 text-center text-sm text-slate-500">Carregando eventos...</div>
+        <div className="p-8 text-center text-sm text-paper-3">Carregando eventos...</div>
       ) : events.length === 0 ? (
-        <div className="p-8 text-center text-sm text-slate-500">Nenhum evento registrado ainda.</div>
+        <div className="p-8 text-center text-sm text-paper-3">Nenhum evento registrado ainda.</div>
       ) : (
         <div className="max-h-96 overflow-y-auto">
           <table className="w-full text-left text-sm">
-            <thead className="sticky top-0 bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="sticky top-0 bg-bg-3 text-xs uppercase text-paper-3">
               <tr>
                 <th className="px-4 py-2">Provider</th>
                 <th className="px-4 py-2">Evento</th>
@@ -571,18 +569,18 @@ function EventsPanel({
                 <th className="px-4 py-2 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {events.map((e) => (
-                <tr key={e.id} className="hover:bg-slate-50">
+                <tr key={e.id} className="hover:bg-bg-3">
                   <td className="px-4 py-2 text-xs">{e.provider}</td>
-                  <td className="px-4 py-2 text-xs font-medium text-slate-700">{e.eventType}</td>
-                  <td className="px-4 py-2 text-xs text-slate-500">{formatDateTime(e.receivedAt)}</td>
+                  <td className="px-4 py-2 text-xs font-medium text-paper-2">{e.eventType}</td>
+                  <td className="px-4 py-2 text-xs text-paper-3">{formatDateTime(e.receivedAt)}</td>
                   <td className="px-4 py-2 text-xs">
                     <span className={`inline-flex items-center rounded-full border px-1.5 py-0.5 ${
-                      e.status === 'processed' ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
-                      : e.status === 'failed' ? 'border-rose-200 bg-rose-50 text-rose-700'
-                      : e.status === 'dead_letter' ? 'border-rose-200 bg-rose-50 text-rose-700'
-                      : 'border-amber-200 bg-amber-50 text-amber-700'
+                      e.status === 'processed' ? 'border-emerald/40 bg-emerald/10 text-emerald'
+                      : e.status === 'failed' ? 'border-crimson/30 bg-crimson/10 text-crimson'
+                      : e.status === 'dead_letter' ? 'border-crimson/30 bg-crimson/10 text-crimson'
+                      : 'border-gold/30 bg-gold/10 text-gold'
                     }`}>
                       {e.status}
                     </span>
@@ -592,7 +590,7 @@ function EventsPanel({
                       <button
                         onClick={() => onRetry(e.id)}
                         disabled={busy}
-                        className="rounded p-1 text-rose-700 hover:bg-rose-50"
+                        className="rounded p-1 text-crimson hover:bg-crimson/10"
                         title="Reprocessar"
                       >
                         <RefreshCw className="h-3 w-3" />

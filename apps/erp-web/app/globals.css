@@ -149,8 +149,8 @@
   to   { stroke-dashoffset: 0; }
 }
 @keyframes glowPulse {
-  0%, 100% { filter: drop-shadow(0 0 0px hsl(var(--accent) / 0)); }
-  50%      { filter: drop-shadow(0 0 12px hsl(var(--accent) / 0.45)); }
+  0%, 100% { filter: none; }
+  50%      { filter: none; }
 }
 @keyframes countUp {
   from { opacity: 0; transform: translateY(8px); }
@@ -227,16 +227,14 @@
   .btn-primary::before {
     content: '';
     position: absolute; inset: 0;
-    background: linear-gradient(120deg, transparent, hsl(var(--accent-2) / 0.4), transparent);
-    transform: translateX(-100%);
-    transition: transform 600ms var(--ease);
+    background: transparent;
+    transform: none;
+    transition: none;
   }
-  .btn-primary:hover::before { transform: translateX(100%); }
+  .btn-primary:hover::before { transform: none; }
   .btn-primary:hover {
     background: hsl(var(--accent-2));
     border-color: hsl(var(--accent-2));
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px -10px hsl(var(--accent) / 0.7);
   }
   .btn-primary:active { transform: translateY(0); }
 
@@ -252,6 +250,23 @@
   .btn-ghost:hover {
     background: hsl(var(--bg-3));
     border-color: hsl(var(--paper-3));
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 font-sans text-[12px] font-semibold tracking-[0.12em] uppercase whitespace-nowrap cursor-pointer;
+    background: hsl(var(--crimson));
+    color: hsl(var(--paper));
+    border: 1px solid hsl(var(--crimson));
+    border-radius: 999px;
+    padding: 0.7rem 1.4rem;
+    transition: all 280ms var(--ease);
+  }
+  .btn-danger:hover {
+    background: hsl(var(--crimson) / 0.85);
+    border-color: hsl(var(--crimson) / 0.85);
+  }
+  .btn-danger:disabled {
+    @apply opacity-40 cursor-not-allowed;
   }
 
   .btn-link {
@@ -277,8 +292,6 @@
   .card-hover:hover {
     border-color: hsl(var(--accent) / 0.55);
     background: hsl(var(--bg-3));
-    transform: translateY(-2px);
-    box-shadow: 0 20px 40px -20px hsl(var(--accent) / 0.4);
   }
   .card-elevated {
     background: linear-gradient(180deg, hsl(var(--bg-2)) 0%, hsl(var(--bg-3)) 100%);
@@ -289,7 +302,6 @@
     background: linear-gradient(160deg, var(--ink-card-from) 0%, var(--ink-card-to) 100%);
     border: 1px solid hsl(var(--line));
     border-radius: var(--radius);
-    box-shadow: inset 0 1px 0 hsl(var(--paper) / 0.05);
   }
   .card-top-line {
     position: absolute;
@@ -300,7 +312,7 @@
     z-index: 1;
   }
   :root[data-theme="light"] .card-ink {
-    box-shadow: inset 0 1px 0 hsl(var(--paper) / 0.15), 0 1px 0 hsl(var(--paper) / 0.04);
+    box-shadow: inset 0 1px 0 hsl(var(--paper) / 0.15);
   }
 
   .input-base {
@@ -316,7 +328,6 @@
   }
   .input-base:focus {
     border-color: hsl(var(--accent));
-    box-shadow: 0 0 0 3px hsl(var(--accent) / 0.18);
   }
   .input-base::placeholder { color: hsl(var(--paper-3)); }
   .input-base:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -442,10 +453,10 @@
 
   /* Status dots */
   .status-dot { display: inline-block; border-radius: 999px; }
-  .status-dot-red     { background: hsl(var(--crimson)); box-shadow: 0 0 8px hsl(var(--crimson) / 0.6); }
-  .status-dot-yellow  { background: hsl(var(--gold));    box-shadow: 0 0 8px hsl(var(--gold) / 0.6); }
-  .status-dot-blue    { background: hsl(var(--accent));  box-shadow: 0 0 8px hsl(var(--accent) / 0.7); }
-  .status-dot-green   { background: hsl(var(--emerald)); box-shadow: 0 0 8px hsl(var(--emerald) / 0.6); }
+  .status-dot-red     { background: hsl(var(--crimson)); }
+  .status-dot-yellow  { background: hsl(var(--gold)); }
+  .status-dot-blue    { background: hsl(var(--accent)); }
+  .status-dot-green   { background: hsl(var(--emerald)); }
   .status-dot-muted   { background: hsl(var(--paper-3)); }
 
   /* App shell + dashboard surfaces */

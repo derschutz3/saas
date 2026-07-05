@@ -57,8 +57,10 @@ export default function SettingsPage() {
 
       {toast && (
         <div
-          className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg px-4 py-3 text-sm shadow-lg ${
-            toast.kind === 'ok' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+          className={`fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-lg border px-4 py-3 text-sm ${
+            toast.kind === 'ok'
+              ? 'border-emerald/40 bg-emerald/10 text-emerald'
+              : 'border-crimson/40 bg-crimson/10 text-crimson'
           }`}
         >
           {toast.kind === 'ok' ? '✓' : '⚠'} {toast.msg}
@@ -74,8 +76,8 @@ function TabBtn({ active, onClick, icon: Icon, children }: { active: boolean; on
       onClick={onClick}
       className={`inline-flex items-center gap-2 border-b-2 px-4 py-2 text-sm font-medium transition-colors ${
         active
-          ? 'border-indigo-600 text-indigo-700'
-          : 'border-transparent text-slate-600 hover:text-slate-900'
+          ? 'border-accent text-accent'
+          : 'border-transparent text-paper-2 hover:text-paper'
       }`}
     >
       <Icon className="h-4 w-4" />
@@ -124,51 +126,51 @@ function TenantTab({ onToast }: { onToast: (kind: 'ok' | 'err', msg: string) => 
     }
   }
 
-  if (isLoading) return <div className="text-sm text-slate-500">Carregando...</div>
-  if (error) return <div className="text-sm text-rose-600">Erro: {error.message}</div>
+  if (isLoading) return <div className="text-sm text-paper-3">Carregando...</div>
+  if (error) return <div className="text-sm text-crimson">Erro: {error.message}</div>
   if (!data) return null
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 className="mb-1 text-base font-semibold text-slate-900">Dados da Empresa</h2>
-      <p className="mb-6 text-sm text-slate-500">O tipo de negócio ajusta módulos e layouts disponíveis no sistema.</p>
+    <div className="rounded-lg border border-line bg-bg-2 p-6">
+      <h2 className="mb-1 text-base font-semibold text-paper">Dados da Empresa</h2>
+      <p className="mb-6 text-sm text-paper-3">O tipo de negócio ajusta módulos e layouts disponíveis no sistema.</p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-700">Razão Social</label>
+          <label className="mb-1 block text-xs font-medium text-paper-2">Razão Social</label>
           <input
             value={legalName}
             onChange={(e) => setLegalName(e.target.value)}
             placeholder="Ex: Empresa LTDA"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="input-base"
             data-testid="settings-legalName"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-700">Nome Fantasia</label>
+          <label className="mb-1 block text-xs font-medium text-paper-2">Nome Fantasia</label>
           <input
             value={tradeName}
             onChange={(e) => setTradeName(e.target.value)}
             placeholder="Ex: Padaria do Zé"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="input-base"
             data-testid="settings-tradeName"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-700">CNPJ / CPF</label>
+          <label className="mb-1 block text-xs font-medium text-paper-2">CNPJ / CPF</label>
           <input
             value={taxId}
             onChange={(e) => setTaxId(e.target.value)}
             placeholder="00.000.000/0000-00"
-            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="input-base"
             data-testid="settings-taxId"
           />
         </div>
         <div>
-          <label className="mb-1 block text-xs font-medium text-slate-700">Tipo de Negócio *</label>
+          <label className="mb-1 block text-xs font-medium text-paper-2">Tipo de Negócio *</label>
           <select
             value={businessType}
             onChange={(e) => setBusinessType(e.target.value as BusinessType)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+            className="input-base"
             data-testid="settings-businessType"
           >
             {Object.entries(BUSINESS_TYPE_LABELS).map(([k, v]) => (
@@ -181,7 +183,7 @@ function TenantTab({ onToast }: { onToast: (kind: 'ok' | 'err', msg: string) => 
         <button
           onClick={save}
           disabled={busy}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+          className="btn-primary"
           data-testid="settings-save"
         >
           <Save className="h-4 w-4" />
@@ -271,48 +273,48 @@ function BranchesTab({ onToast }: { onToast: (kind: 'ok' | 'err', msg: string) =
   }
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
-      <div className="flex items-center justify-between border-b border-slate-200 p-4">
-        <p className="text-sm text-slate-600">Gerencie as filiais/lojas do seu negócio.</p>
+    <div className="rounded-lg border border-line bg-bg-2">
+      <div className="flex items-center justify-between border-b border-line p-4">
+        <p className="text-sm text-paper-2">Gerencie as filiais/lojas do seu negócio.</p>
         <button
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+          className="btn-primary"
           data-testid="settings-branches-new"
         >
           <Plus className="h-4 w-4" /> Nova filial
         </button>
       </div>
 
-      {error && <div className="border-b border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{error.message}</div>}
+      {error && <div className="border-b border-crimson/30 bg-crimson/10 p-4 text-sm text-crimson">{error.message}</div>}
 
       {isLoading && branches.length === 0 ? (
-        <div className="p-8 text-center text-sm text-slate-500">Carregando filiais...</div>
+        <div className="p-8 text-center text-sm text-paper-3">Carregando filiais...</div>
       ) : branches.length === 0 ? (
         <div className="p-12 text-center">
-          <Store className="mx-auto mb-3 h-12 w-12 text-slate-300" />
-          <h3 className="text-sm font-semibold text-slate-900">Nenhuma filial</h3>
-          <p className="mt-1 text-sm text-slate-500">Crie a primeira filial para começar.</p>
+          <Store className="mx-auto mb-3 h-12 w-12 text-paper-4" />
+          <h3 className="text-sm font-semibold text-paper">Nenhuma filial</h3>
+          <p className="mt-1 text-sm text-paper-3">Crie a primeira filial para começar.</p>
         </div>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="bg-bg-3 text-xs uppercase text-paper-3">
               <tr>
                 <th className="px-4 py-3">Nome</th>
                 <th className="px-4 py-3">ID</th>
                 <th className="px-4 py-3 text-right">Ações</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-line">
               {branches.map((b) => (
-                <tr key={b.id} className="hover:bg-slate-50" data-testid={`settings-branch-row-${b.id}`}>
-                  <td className="px-4 py-3 font-medium text-slate-900">{b.name}</td>
-                  <td className="px-4 py-3 font-mono text-xs text-slate-500">{b.id.slice(0, 8)}…</td>
+                <tr key={b.id} className="hover:bg-bg-3" data-testid={`settings-branch-row-${b.id}`}>
+                  <td className="px-4 py-3 font-medium text-paper">{b.name}</td>
+                  <td className="px-4 py-3 font-mono text-xs text-paper-3">{b.id.slice(0, 8)}…</td>
                   <td className="px-4 py-3 text-right">
-                    <button onClick={() => openEdit(b)} className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-700" title="Editar">
+                    <button onClick={() => openEdit(b)} className="rounded p-1 text-paper-3 hover:bg-bg-3 hover:text-paper" title="Editar">
                       <Edit2 className="h-3.5 w-3.5" />
                     </button>
-                    <button onClick={() => setConfirmDelete(b)} className="ml-1 rounded p-1 text-slate-500 hover:bg-rose-50 hover:text-rose-700" title="Excluir">
+                    <button onClick={() => setConfirmDelete(b)} className="ml-1 rounded p-1 text-paper-3 hover:bg-crimson/10 hover:text-crimson" title="Excluir">
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
                   </td>
@@ -324,30 +326,30 @@ function BranchesTab({ onToast }: { onToast: (kind: 'ok' | 'err', msg: string) =
       )}
 
       {formOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 p-4">
+          <div className="w-full max-w-md rounded-xl border border-line bg-bg-2 p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-slate-900">{editing ? 'Editar filial' : 'Nova filial'}</h2>
-              <button onClick={() => setFormOpen(false)} className="rounded-md p-1 text-slate-400 hover:bg-slate-100">
+              <h2 className="text-lg font-semibold text-paper">{editing ? 'Editar filial' : 'Nova filial'}</h2>
+              <button onClick={() => setFormOpen(false)} className="rounded-md p-1 text-paper-3 hover:bg-bg-3">
                 <X className="h-5 w-5" />
               </button>
             </div>
             <div>
-              <label className="mb-1 block text-xs font-medium text-slate-700">Nome da filial *</label>
+              <label className="mb-1 block text-xs font-medium text-paper-2">Nome da filial *</label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ex: Matriz, Filial Centro, Filial Zona Sul..."
-                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                className="input-base"
                 data-testid="settings-branch-name"
               />
             </div>
             <div className="mt-6 flex justify-end gap-2">
-              <button onClick={() => setFormOpen(false)} disabled={busy} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancelar</button>
+              <button onClick={() => setFormOpen(false)} disabled={busy} className="btn-ghost">Cancelar</button>
               <button
                 onClick={handleSave}
                 disabled={busy}
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                className="btn-primary"
                 data-testid="settings-branch-submit"
               >
                 <Save className="h-4 w-4" /> {busy ? 'Salvando...' : editing ? 'Atualizar' : 'Criar filial'}
@@ -358,23 +360,23 @@ function BranchesTab({ onToast }: { onToast: (kind: 'ok' | 'err', msg: string) =
       )}
 
       {confirmDelete && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
-          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-bg/80 p-4">
+          <div className="w-full max-w-md rounded-xl border border-line bg-bg-2 p-6">
             <div className="mb-4 flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-rose-100 text-rose-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-crimson/30 bg-crimson/10 text-crimson">
                 <AlertTriangle className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-slate-900">Excluir filial?</h3>
-                <p className="text-sm text-slate-500">Esta ação não pode ser desfeita.</p>
+                <h3 className="text-base font-semibold text-paper">Excluir filial?</h3>
+                <p className="text-sm text-paper-3">Esta ação não pode ser desfeita.</p>
               </div>
             </div>
-            <div className="mb-6 rounded-lg bg-slate-50 p-3 text-sm">
-              <div className="font-medium text-slate-900">{confirmDelete.name}</div>
+            <div className="mb-6 rounded-lg border border-line bg-bg-3 p-3 text-sm">
+              <div className="font-medium text-paper">{confirmDelete.name}</div>
             </div>
             <div className="flex justify-end gap-2">
-              <button onClick={() => setConfirmDelete(null)} disabled={busy} className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Cancelar</button>
-              <button onClick={handleDelete} disabled={busy} className="rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white hover:bg-rose-700 disabled:opacity-50" data-testid="settings-branches-delete-confirm">
+              <button onClick={() => setConfirmDelete(null)} disabled={busy} className="btn-ghost">Cancelar</button>
+              <button onClick={handleDelete} disabled={busy} className="btn-danger" data-testid="settings-branches-delete-confirm">
                 {busy ? 'Excluindo...' : 'Excluir filial'}
               </button>
             </div>

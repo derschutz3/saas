@@ -111,11 +111,11 @@ export const FISCAL_STATUS_LABELS: Record<FiscalStatus, string> = {
 }
 
 export const FISCAL_STATUS_TONE: Record<FiscalStatus, string> = {
-  PENDING: 'bg-amber-100 text-amber-700 border-amber-200',
-  AUTHORIZED: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  REJECTED: 'bg-rose-100 text-rose-700 border-rose-200',
-  CANCELED: 'bg-slate-100 text-slate-700 border-slate-200',
-  DENIED: 'bg-rose-100 text-rose-700 border-rose-200',
+  PENDING: 'border-gold/30 bg-gold/10 text-gold',
+  AUTHORIZED: 'border-emerald/40 bg-emerald/10 text-emerald',
+  REJECTED: 'border-crimson/30 bg-crimson/10 text-crimson',
+  CANCELED: 'border-line bg-bg-3 text-paper-2',
+  DENIED: 'border-crimson/30 bg-crimson/10 text-crimson',
 }
 
 export const FISCAL_DOC_TYPE_LABELS: Record<FiscalDocType, string> = {
