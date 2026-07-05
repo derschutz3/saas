@@ -63,7 +63,7 @@ export default function UsersPage() {
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="panel-solid p-3">
           <div className="flex items-center gap-2">
-            <UserIcon className="size-3.5 text-blue-400" />
+            <UserIcon className="size-3.5 text-accent" />
             <span className="text-[10px] uppercase tracking-wider text-paper-3">Total</span>
           </div>
           <div className="mt-1 text-xl font-bold text-paper tabular-nums">{USERS.length}</div>
@@ -77,7 +77,7 @@ export default function UsersPage() {
         </div>
         <div className="panel-solid p-3">
           <div className="flex items-center gap-2">
-            <Mail className="size-3.5 text-emerald-400" />
+            <Mail className="size-3.5 text-emerald" />
             <span className="text-[10px] uppercase tracking-wider text-paper-3">Convites pendentes</span>
           </div>
           <div className="mt-1 text-xl font-bold text-paper tabular-nums">{USERS.filter((u) => u.status === 'Convite pendente').length}</div>
@@ -93,14 +93,14 @@ export default function UsersPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar por nome ou e-mail…"
-              className="w-full h-9 pl-9 pr-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 placeholder:text-paper-3 focus:border-blue-500/50 focus:outline-none"
+              className="w-full h-9 pl-9 pr-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 placeholder:text-paper-3 focus:border-accent/50 focus:outline-none"
             />
           </div>
 
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value as typeof roleFilter)}
-            className="h-9 px-2.5 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-blue-500/50 focus:outline-none"
+            className="h-9 px-2.5 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-accent/50 focus:outline-none"
           >
             <option value="all">Role: Todos</option>
             <option value="admin">Role: Admin</option>

@@ -170,7 +170,7 @@ export default function OrderQueuePage() {
             onClick={() => setAutoRefresh((v) => !v)}
             className={`inline-flex items-center gap-1.5 px-3 h-9 rounded-lg border text-xs font-medium transition-colors ${
               autoRefresh
-                ? 'bg-green-500/10 text-green-400 border-green-500/20'
+                ? 'bg-emerald/10 text-emerald border-emerald/20'
                 : 'bg-bg-2 text-paper-2 border-line hover:text-paper'
             }`}
             title="Auto-refresh a cada 30s"
@@ -214,7 +214,7 @@ export default function OrderQueuePage() {
 
       {/* ERRO */}
       {error && (
-        <div className="card p-4 border-red-500/30 bg-red-500/[0.05] text-sm text-red-200">
+        <div className="card p-4 border-crimson/30 bg-crimson/[0.05] text-sm text-crimson">
           Erro ao carregar pedidos: {error.message}
         </div>
       )}
@@ -263,8 +263,8 @@ export default function OrderQueuePage() {
         <div
           className={`fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium ${
             toast.kind === 'ok'
-              ? 'bg-green-500/15 text-green-300 border border-green-500/30'
-              : 'bg-red-500/15 text-red-300 border border-red-500/30'
+              ? 'bg-emerald/15 text-emerald border border-emerald/30'
+              : 'bg-crimson/15 text-crimson border border-crimson/30'
           }`}
         >
           {toast.msg}
@@ -425,7 +425,7 @@ function OrderCard({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="h-7 px-2 rounded-md text-[10px] font-semibold bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 transition-colors disabled:opacity-50"
+            className="h-7 px-2 rounded-md text-[10px] font-semibold bg-crimson/10 hover:bg-crimson/20 text-crimson border border-crimson/20 transition-colors disabled:opacity-50"
             title="Cancelar pedido"
           >
             <Ban className="size-3" />
@@ -598,7 +598,7 @@ function OrderDrawer({
                     disabled={busy}
                     className={`flex-1 h-10 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${
                       isCancel
-                        ? 'bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30'
+                        ? 'bg-crimson/15 hover:bg-crimson/25 text-crimson border border-crimson/30'
                         : 'bg-accent/15 hover:bg-accent/25 text-accent border border-accent/30'
                     }`}
                   >

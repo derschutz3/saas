@@ -134,8 +134,8 @@ export const LIFECYCLE_LABELS: Record<CustomerLifecycle, string> = {
 }
 
 export const LIFECYCLE_TONE: Record<CustomerLifecycle, string> = {
-  lead: 'bg-sky-950/40 text-sky-300 border-sky-900',
-  active: 'bg-emerald-950/40 text-emerald-300 border-emerald-900',
+  lead: 'bg-bg-3/40 text-accent border-accent/40',
+  active: 'bg-bg-3/40 text-emerald border-emerald/40',
   inactive: 'bg-bg-2/60 text-paper-2 border-line',
-  churned: 'bg-rose-950/40 text-rose-300 border-rose-900',
+  churned: 'bg-bg-3/40 text-crimson border-crimson/40',
 }

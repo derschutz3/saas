@@ -974,7 +974,7 @@ function OrderDrawer({
                     disabled={busy}
                     className={`flex-1 h-10 rounded-lg text-xs font-semibold transition-colors disabled:opacity-50 ${
                       isCancel
-                        ? 'bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/30'
+                        ? 'bg-crimson/15 hover:bg-crimson/25 text-crimson border border-crimson/30'
                         : 'bg-accent/15 hover:bg-accent/25 text-accent border border-accent/30'
                     }`}
                   >

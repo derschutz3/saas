@@ -197,7 +197,7 @@ export default function InventoryExitPage() {
     }, 0)
   }, [validLines])
   const totalMarginPct = totalRevenueCents > 0 ? ((totalRevenueCents - totalCostCents) / totalRevenueCents) * 100 : 0
-  const marginColor = totalMarginPct > 0 ? 'text-emerald-400' : totalMarginPct < 0 ? 'text-rose-400' : 'text-paper-3'
+  const marginColor = totalMarginPct > 0 ? 'text-emerald' : totalMarginPct < 0 ? 'text-crimson' : 'text-paper-3'
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10 lg:py-12">
@@ -217,23 +217,23 @@ export default function InventoryExitPage() {
       </header>
 
       {error && (
-        <div className="mb-6 flex items-start gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-crimson/30 bg-crimson/10 p-4 text-sm text-crimson">
           <AlertTriangle className="h-4 w-4 flex-shrink-0" />
           <span>{error}</span>
-          <button onClick={() => setError(null)} className="ml-auto text-rose-400 hover:text-rose-200">×</button>
+          <button onClick={() => setError(null)} className="ml-auto text-crimson hover:text-crimson">×</button>
         </div>
       )}
 
       {result && (
-        <div className="relative surface-ink rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-5">
+        <div className="relative surface-ink rounded-lg border border-emerald/30 bg-emerald/5 p-5">
           <div className="card-top-line" />
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-emerald-400" />
+            <CheckCircle2 className="h-5 w-5 flex-shrink-0 text-emerald" />
             <div className="flex-1">
-              <p className="text-sm font-semibold text-emerald-300">
+              <p className="text-sm font-semibold text-emerald">
                 {result.count} movimento(s) registrado(s)
                 {reasonDef?.affectsSales && result.totalRevenueCents > 0 && (
-                  <span className="ml-2 rounded bg-emerald-500/20 px-2 py-0.5 text-xs font-mono text-emerald-200">
+                  <span className="ml-2 rounded bg-emerald/20 px-2 py-0.5 text-xs font-mono text-emerald">
                     R$ {(result.totalRevenueCents / 100).toFixed(2)}
                   </span>
                 )}
@@ -274,7 +274,7 @@ export default function InventoryExitPage() {
                   <div className="flex items-center justify-between">
                     <p className="text-xs font-semibold">{r.label}</p>
                     {r.affectsSales && (
-                      <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-emerald-300">venda</span>
+                      <span className="rounded bg-emerald/20 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-emerald">venda</span>
                     )}
                   </div>
                   <p className="mt-1 text-[10px] leading-relaxed text-paper-3">{r.description}</p>
@@ -344,7 +344,7 @@ export default function InventoryExitPage() {
             )}
             <div className="rounded border border-line bg-bg-2 p-3">
               <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">CMV total</div>
-              <div className="mt-1 font-mono text-xl tabular-nums text-amber-300">
+              <div className="mt-1 font-mono text-xl tabular-nums text-gold">
                 R$ {(totalCostCents / 100).toFixed(2)}
               </div>
             </div>
@@ -427,7 +427,7 @@ function LineRow({
     : 0
   const lineRevenue = unitPriceCents * line.quantity
   const lineMargin = unitPriceCents > 0 ? ((unitPriceCents - unitCostCents) / unitPriceCents) * 100 : 0
-  const marginColor = lineMargin > 0 ? 'text-emerald-400' : lineMargin < 0 ? 'text-rose-400' : 'text-paper-3'
+  const marginColor = lineMargin > 0 ? 'text-emerald' : lineMargin < 0 ? 'text-crimson' : 'text-paper-3'
 
   return (
     <div className="rounded border border-line bg-bg-2 p-3">
@@ -440,7 +440,7 @@ function LineRow({
           <button
             type="button"
             onClick={onRemove}
-            className="ml-auto rounded p-1 text-paper-3 transition hover:bg-rose-500/10 hover:text-rose-400"
+            className="ml-auto rounded p-1 text-paper-3 transition hover:bg-crimson/10 hover:text-crimson"
             title="Remover linha"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -516,7 +516,7 @@ function LineRow({
 
         {/* Preço venda (2/12) */}
         <div className="col-span-4 md:col-span-2">
-          <label className={`mb-0.5 block font-mono text-[10px] uppercase tracking-wider ${requiresPrice ? 'text-rose-400' : 'text-paper-3'}`}>
+          <label className={`mb-0.5 block font-mono text-[10px] uppercase tracking-wider ${requiresPrice ? 'text-crimson' : 'text-paper-3'}`}>
             Venda {requiresPrice ? '*' : <span className="text-paper-3">· ?</span>}
           </label>
           <input

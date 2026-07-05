@@ -278,7 +278,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                 <div className="flex size-9 items-center justify-center bg-accent-soft text-accent font-display text-[13px] font-semibold ring-1 ring-line">
                   {mockUser.name.split(' ').slice(0, 2).map((p) => p[0]).join('')}
                 </div>
-                <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full border-2 border-bg bg-emerald-500" />
+                <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full border-2 border-bg bg-emerald" />
               </div>
               <div className="flex flex-col items-center gap-1">
                 <Link
@@ -317,7 +317,7 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
                   <div className="flex size-9 items-center justify-center bg-accent-soft text-accent font-display text-[13px] font-semibold ring-1 ring-line">
                     {mockUser.name.split(' ').slice(0, 2).map((p) => p[0]).join('')}
                   </div>
-                  <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full border-2 border-bg bg-emerald-500" />
+                  <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full border-2 border-bg bg-emerald" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-sans text-[13px] font-semibold text-paper">

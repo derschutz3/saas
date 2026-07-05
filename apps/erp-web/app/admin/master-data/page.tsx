@@ -43,8 +43,8 @@ export default function MasterDataPage() {
         {TABLES.map((t) => {
           const Icon = t.icon
           return (
-            <div key={t.id} className="panel-solid p-4 flex items-center gap-4 group hover:border-blue-500/30 transition-colors">
-              <div className="flex size-11 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400 shrink-0">
+            <div key={t.id} className="panel-solid p-4 flex items-center gap-4 group hover:border-accent/30 transition-colors">
+              <div className="flex size-11 items-center justify-center rounded-xl bg-accent/10 text-accent shrink-0">
                 <Icon className="size-5" />
               </div>
               <div className="min-w-0 flex-1">

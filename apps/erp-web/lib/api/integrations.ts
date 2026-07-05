@@ -127,15 +127,15 @@ export { ApiErr }
 // ===== Helpers =====
 
 export const PROVIDER_TONE: Record<IntegrationProvider, string> = {
-  ifood: 'border-red-200 bg-red-50 text-red-700',
-  rappi: 'border-orange-200 bg-orange-50 text-orange-700',
-  '99eats': 'border-yellow-200 bg-yellow-50 text-yellow-700',
-  mercadolivre: 'border-yellow-200 bg-yellow-50 text-yellow-700',
-  shopify: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  ifood: 'border-crimson/20 bg-crimson/10 text-crimson',
+  rappi: 'border-gold/20 bg-gold/10 text-gold',
+  '99eats': 'border-gold/20 bg-gold/10 text-gold',
+  mercadolivre: 'border-gold/20 bg-gold/10 text-gold',
+  shopify: 'border-emerald/20 bg-emerald/10 text-emerald',
   woocommerce: 'border-purple-200 bg-purple-50 text-purple-700',
-  pagseguro: 'border-cyan-200 bg-cyan-50 text-cyan-700',
+  pagseguro: 'border-accent-2/20 bg-accent-2/10 text-accent-2',
   stripe: 'border-indigo-200 bg-indigo-50 text-indigo-700',
-  whatsapp: 'border-emerald-200 bg-emerald-50 text-emerald-700',
+  whatsapp: 'border-emerald/20 bg-emerald/10 text-emerald',
 }
 
 export function formatDateTime(iso: string | null | undefined): string {

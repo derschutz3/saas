@@ -74,7 +74,7 @@ export default function AgentCustomerPage({ params }: { params: { phone: string 
         <div className="card-top-line" />
         <div className="p-4 text-sm font-bold text-paper-2">Recorrências</div>
         {isLoading && <div className="px-4 pb-4 text-xs text-paper-3">carregando…</div>}
-        {error && <div className="px-4 pb-4 text-xs text-rose-400">erro: {error.message}</div>}
+        {error && <div className="px-4 pb-4 text-xs text-crimson">erro: {error.message}</div>}
         <table className="w-full">
           <thead>
             <tr className="border-b border-line/40">

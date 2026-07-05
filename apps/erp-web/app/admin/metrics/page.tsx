@@ -29,7 +29,7 @@ export default function MetricsPage() {
           <p className="text-sm text-paper-2 mt-1">Performance consolidada de toda a plataforma</p>
         </div>
         <div className="flex items-center gap-2">
-          <select className="h-9 px-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-blue-500/50 focus:outline-none">
+          <select className="h-9 px-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-accent/50 focus:outline-none">
             <option>Últimos 12 meses</option>
             <option>Últimos 30 dias</option>
             <option>Últimos 7 dias</option>
@@ -67,7 +67,7 @@ export default function MetricsPage() {
                         style={{ width: `${(t.mrr / 4990) * 100}%` }}
                       />
                     </div>
-                    <span className="text-[10px] text-emerald-400 font-mono tabular-nums shrink-0">+{t.growth}%</span>
+                    <span className="text-[10px] text-emerald font-mono tabular-nums shrink-0">+{t.growth}%</span>
                   </div>
                 </div>
               </div>
@@ -131,7 +131,7 @@ const ChartCard = memo(function ChartCard({ series }: { series: Series }) {
         </div>
         <div
           className={`flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-bold ${
-            isUp ? 'bg-emerald-500/10 text-emerald-400' : 'bg-red-500/10 text-red-400'
+            isUp ? 'bg-emerald/10 text-emerald' : 'bg-crimson/10 text-crimson'
           }`}
         >
           {isUp ? <TrendingUp className="size-3" /> : <TrendingDown className="size-3" />}

@@ -281,10 +281,10 @@ export default function SalesImportPage() {
           const done = (s === 'upload' && step !== 'upload') || (s === 'preview' && step === 'done')
           return (
             <li key={s} className="flex items-center gap-2">
-              <span className={`flex h-6 w-6 items-center justify-center rounded-full border ${active ? 'border-accent bg-accent/10 text-accent' : done ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-400' : 'border-line text-paper-3'}`}>
+              <span className={`flex h-6 w-6 items-center justify-center rounded-full border ${active ? 'border-accent bg-accent/10 text-accent' : done ? 'border-emerald/50 bg-emerald/10 text-emerald' : 'border-line text-paper-3'}`}>
                 {done ? <CheckCircle2 className="h-3 w-3" /> : i + 1}
               </span>
-              <span className={active ? 'text-accent' : done ? 'text-emerald-400' : 'text-paper-3'}>{labels[s]}</span>
+              <span className={active ? 'text-accent' : done ? 'text-emerald' : 'text-paper-3'}>{labels[s]}</span>
               {i < 2 && <span className="text-paper-3">→</span>}
             </li>
           )
@@ -292,10 +292,10 @@ export default function SalesImportPage() {
       </ol>
 
       {error && (
-        <div className="mb-6 flex items-start gap-3 rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-rose-300">
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-crimson/30 bg-crimson/10 p-4 text-sm text-crimson">
           <AlertCircle className="h-4 w-4 flex-shrink-0" />
           <span>{error}</span>
-          <button onClick={() => setError(null)} className="ml-auto text-rose-400 hover:text-rose-200"><X className="h-3 w-3" /></button>
+          <button onClick={() => setError(null)} className="ml-auto text-crimson hover:text-crimson"><X className="h-3 w-3" /></button>
         </div>
       )}
 
@@ -383,11 +383,11 @@ export default function SalesImportPage() {
               </div>
               <div className="rounded border border-line bg-bg-2 p-3">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Válidas</div>
-                <div className="mt-1 font-mono text-xl tabular-nums text-emerald-400">{validRows.length}</div>
+                <div className="mt-1 font-mono text-xl tabular-nums text-emerald">{validRows.length}</div>
               </div>
               <div className="rounded border border-line bg-bg-2 p-3">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Com erro</div>
-                <div className="mt-1 font-mono text-xl tabular-nums text-rose-400">{errorRows.length}</div>
+                <div className="mt-1 font-mono text-xl tabular-nums text-crimson">{errorRows.length}</div>
               </div>
               <div className="rounded border border-line bg-bg-2 p-3">
                 <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Receita total</div>
@@ -413,7 +413,7 @@ export default function SalesImportPage() {
                     const p = preview[i]
                     const status = r.errors.length > 0 ? 'erro' : p?.status === 'ok' ? 'ok' : p?.status === 'missing_sku' ? 'sku?' : 'estoque?'
                     return (
-                      <tr key={r.rowIndex} className={`border-t border-line/60 ${status === 'ok' ? 'bg-emerald-500/[0.03]' : status === 'erro' ? 'bg-rose-500/[0.03]' : 'bg-amber-500/[0.03]'}`}>
+                      <tr key={r.rowIndex} className={`border-t border-line/60 ${status === 'ok' ? 'bg-emerald/[0.03]' : status === 'erro' ? 'bg-crimson/[0.03]' : 'bg-gold/[0.03]'}`}>
                         <td className="px-3 py-2 font-mono font-semibold text-paper-2">{r.sku}</td>
                         <td className="px-3 py-2 text-paper-3">{r.channel}</td>
                         <td className="px-3 py-2 text-right font-mono tabular-nums text-paper-2">{r.quantityBase}</td>
@@ -421,10 +421,10 @@ export default function SalesImportPage() {
                         <td className="px-3 py-2 text-paper-3">{new Date(r.soldAt).toLocaleDateString('pt-BR')}</td>
                         <td className="px-3 py-2 text-paper-3">{r.nfNumber ?? '—'}</td>
                         <td className="px-3 py-2">
-                          {status === 'ok' && <span className="inline-flex items-center gap-1 text-emerald-400"><CheckCircle2 className="h-3 w-3" /> ok</span>}
-                          {status === 'sku?' && <span className="inline-flex items-center gap-1 text-amber-400"><AlertCircle className="h-3 w-3" /> SKU não existe</span>}
-                          {status === 'estoque?' && <span className="inline-flex items-center gap-1 text-amber-400"><AlertCircle className="h-3 w-3" /> Sem estoque (disponível: {p?.available ?? 0})</span>}
-                          {status === 'erro' && <span className="inline-flex items-center gap-1 text-rose-400"><AlertCircle className="h-3 w-3" /> {r.errors[0]}</span>}
+                          {status === 'ok' && <span className="inline-flex items-center gap-1 text-emerald"><CheckCircle2 className="h-3 w-3" /> ok</span>}
+                          {status === 'sku?' && <span className="inline-flex items-center gap-1 text-gold"><AlertCircle className="h-3 w-3" /> SKU não existe</span>}
+                          {status === 'estoque?' && <span className="inline-flex items-center gap-1 text-gold"><AlertCircle className="h-3 w-3" /> Sem estoque (disponível: {p?.available ?? 0})</span>}
+                          {status === 'erro' && <span className="inline-flex items-center gap-1 text-crimson"><AlertCircle className="h-3 w-3" /> {r.errors[0]}</span>}
                         </td>
                       </tr>
                     )
@@ -438,12 +438,12 @@ export default function SalesImportPage() {
 
       {/* STEP 3 — Done */}
       {step === 'done' && commitResult && (
-        <section className="relative surface-ink rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-8 text-center">
+        <section className="relative surface-ink rounded-lg border border-emerald/30 bg-emerald/5 p-8 text-center">
           <div className="card-top-line" />
-          <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-emerald-400" />
+          <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-emerald" />
           <h2 className="serif-h1 text-2xl text-paper">Importação concluída</h2>
           <p className="mt-2 text-sm text-paper-3">
-            <strong className="text-emerald-300">{commitResult.created}</strong> movimento(s) SALE criados · batch <code className="font-mono text-xs">{commitResult.batchId}</code>
+            <strong className="text-emerald">{commitResult.created}</strong> movimento(s) SALE criados · batch <code className="font-mono text-xs">{commitResult.batchId}</code>
           </p>
           <div className="mt-6 flex justify-center gap-3">
             <button onClick={() => router.push('/app/inventory')} className="btn-ghost px-4 py-2 text-xs">

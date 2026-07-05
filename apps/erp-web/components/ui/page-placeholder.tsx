@@ -44,7 +44,7 @@ export function PagePlaceholder({ title, description, icon: Icon, features, badg
         )}
 
         <div className="mt-8 flex items-center gap-2 text-xs text-white/30">
-          <div className="size-2 rounded-full bg-yellow-500 animate-pulse" />
+          <div className="size-2 rounded-full bg-gold animate-pulse" />
           <span>Disponível em breve</span>
         </div>
       </div>

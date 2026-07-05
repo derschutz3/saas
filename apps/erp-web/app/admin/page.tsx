@@ -153,7 +153,7 @@ export default function AdminOverviewPage() {
           </p>
         </div>
         <span className="hidden md:inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-ink-3 border border-line px-3 py-2">
-          <span className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="size-1.5 rounded-full bg-emerald animate-pulse" />
           Todos os sistemas operacionais
         </span>
       </header>

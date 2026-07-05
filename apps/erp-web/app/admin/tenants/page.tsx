@@ -107,7 +107,7 @@ export default function TenantsPage() {
               value={query}
               onChange={(e) => { setQuery(e.target.value); setPage(0) }}
               placeholder="Buscar por nome ou slug…"
-              className="w-full h-9 pl-9 pr-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 placeholder:text-paper-3 focus:border-blue-500/50 focus:outline-none"
+              className="w-full h-9 pl-9 pr-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 placeholder:text-paper-3 focus:border-accent/50 focus:outline-none"
             />
           </div>
 
@@ -255,7 +255,7 @@ function FilterSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-9 px-2.5 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-blue-500/50 focus:outline-none"
+        className="h-9 px-2.5 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-accent/50 focus:outline-none"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

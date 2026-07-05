@@ -172,7 +172,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
 
         <div className="space-y-4 p-5">
           {error && (
-            <div className="rounded border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">{error}</div>
+            <div className="rounded border border-crimson/30 bg-crimson/10 p-3 text-xs text-crimson">{error}</div>
           )}
 
           <div className="grid grid-cols-2 gap-3">
@@ -221,7 +221,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
                 disabled={busy}
                 className={`h-10 w-full mt-1 rounded border text-xs font-semibold transition ${
                   active
-                    ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
+                    ? 'border-emerald/30 bg-emerald/10 text-emerald'
                     : 'border-line bg-bg-2 text-paper-3'
                 }`}
               >
@@ -271,7 +271,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
                   <p className="mt-1 text-[10px] text-paper-3">
                     Antes: <span className="font-mono tabular-nums">{currentStock}</span>
                     {stockChanged && (
-                      <span className={`ml-1 font-mono tabular-nums ${Number(initialStock.replace(',', '.')) > currentStock ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      <span className={`ml-1 font-mono tabular-nums ${Number(initialStock.replace(',', '.')) > currentStock ? 'text-emerald' : 'text-crimson'}`}>
                         ({Number(initialStock.replace(',', '.')) > currentStock ? '+' : ''}{Math.round(Number(initialStock.replace(',', '.'))) - currentStock})
                       </span>
                     )}

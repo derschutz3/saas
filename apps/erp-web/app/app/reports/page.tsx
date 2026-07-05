@@ -277,11 +277,11 @@ export default function ReportsPage() {
 
       {/* ===== ESTADO DE ERRO ===== */}
       {overview.error && (
-        <div className="card p-4 border-red-500/30 bg-red-500/[0.05] flex items-start gap-3">
-          <AlertCircle className="size-4 text-red-400 mt-0.5 shrink-0" />
+        <div className="card p-4 border-crimson/30 bg-crimson/[0.05] flex items-start gap-3">
+          <AlertCircle className="size-4 text-crimson mt-0.5 shrink-0" />
           <div>
-            <div className="text-sm font-semibold text-red-200">Erro ao carregar relatórios</div>
-            <div className="text-xs text-red-300/70 mt-0.5">
+            <div className="text-sm font-semibold text-crimson">Erro ao carregar relatórios</div>
+            <div className="text-xs text-crimson/70 mt-0.5">
               {overview.error.message || 'Tente novamente em alguns instantes.'}
             </div>
           </div>
@@ -517,7 +517,7 @@ function TimeSeriesCard({
               className="size-8 rounded-lg flex items-center justify-center"
               style={{ background: 'rgba(59,130,246,0.10)', border: '1px solid rgba(59,130,246,0.20)' }}
             >
-              <TrendingUp className="size-4 text-blue-400" />
+              <TrendingUp className="size-4 text-accent" />
             </div>
             <div>
               <h3 className="text-sm font-semibold text-paper">Evolução de Receita</h3>
@@ -713,7 +713,7 @@ function TopProductsCard({
             className="size-8 rounded-lg flex items-center justify-center"
             style={{ background: 'rgba(245,158,11,0.10)', border: '1px solid rgba(245,158,11,0.20)' }}
           >
-            <Crown className="size-4 text-amber-400" />
+            <Crown className="size-4 text-gold" />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-paper">Produtos Mais Vendidos</h3>
@@ -860,7 +860,7 @@ function TopCustomersCard({
             className="size-8 rounded-lg flex items-center justify-center"
             style={{ background: 'rgba(34,197,94,0.10)', border: '1px solid rgba(34,197,94,0.20)' }}
           >
-            <Users className="size-4 text-green-400" />
+            <Users className="size-4 text-emerald" />
           </div>
           <div>
             <h3 className="text-sm font-semibold text-paper">Top Clientes</h3>
@@ -896,7 +896,7 @@ function TopCustomersCard({
                   <td className="px-5 py-3 text-xs text-paper-3 tabular-nums w-12">
                     <span
                       className={`inline-flex items-center justify-center size-5 rounded-md text-[10px] font-bold ${
-                        idx < 3 ? 'bg-amber-500/15 text-amber-300' : 'bg-bg-2 text-paper-2'
+                        idx < 3 ? 'bg-gold/15 text-gold' : 'bg-bg-2 text-paper-2'
                       }`}
                     >
                       {idx + 1}

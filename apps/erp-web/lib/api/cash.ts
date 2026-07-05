@@ -101,9 +101,9 @@ export const MOVEMENT_LABELS: Record<CashMovementType, string> = {
 }
 
 export const MOVEMENT_TONE: Record<CashMovementType, string> = {
-  sale: 'bg-emerald-950/40 text-emerald-300 border-emerald-900',
-  withdrawal: 'bg-rose-950/40 text-rose-300 border-rose-900',
-  supply: 'bg-sky-950/40 text-sky-300 border-sky-900',
-  tip: 'bg-amber-950/40 text-amber-300 border-amber-900',
+  sale: 'bg-bg-3/40 text-emerald border-emerald/40',
+  withdrawal: 'bg-bg-3/40 text-crimson border-crimson/40',
+  supply: 'bg-bg-3/40 text-accent border-accent/40',
+  tip: 'bg-bg-3/40 text-gold border-gold/40',
   adjustment: 'bg-bg-2/60 text-paper-2 border-line',
 }

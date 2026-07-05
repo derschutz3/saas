@@ -305,7 +305,7 @@ export default function SuppliersPage() {
         </div>
         <button
           type="button"
-          className="btn-primary h-10 px-4 text-sm font-semibold flex items-center gap-2 shadow-lg shadow-sky-900/30"
+          className="btn-primary h-10 px-4 text-sm font-semibold flex items-center gap-2 shadow-lg shadow-ink/20"
           onClick={openCreate}
           disabled={busy}
         >
@@ -315,7 +315,7 @@ export default function SuppliersPage() {
       </div>
 
       {error && (
-        <div className="card p-4 text-sm text-rose-400 flex items-center gap-2">
+        <div className="card p-4 text-sm text-crimson flex items-center gap-2">
           <AlertTriangle className="h-4 w-4" />
           Erro ao carregar fornecedores: {error.message}
         </div>
@@ -337,7 +337,7 @@ export default function SuppliersPage() {
           type="button"
           className={`h-10 px-3 text-xs font-semibold rounded-md border flex items-center gap-1.5 transition-colors ${
             showArchived
-              ? 'border-amber-600 bg-amber-950/40 text-amber-200'
+              ? 'border-gold bg-bg-3/40 text-gold'
               : 'border-line bg-bg-2 text-paper-2 hover:bg-bg-3'
           }`}
           onClick={() => setShowArchived((v) => !v)}
@@ -697,8 +697,8 @@ export default function SuppliersPage() {
             aria-modal="true"
           >
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-full bg-rose-900/30 flex items-center justify-center shrink-0">
-                <Trash2 className="h-6 w-6 text-rose-400" />
+              <div className="h-12 w-12 rounded-full bg-bg-2/30 flex items-center justify-center shrink-0">
+                <Trash2 className="h-6 w-6 text-crimson" />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-paper">Excluir fornecedor</h2>
@@ -708,7 +708,7 @@ export default function SuppliersPage() {
               </div>
             </div>
 
-            <div className="bg-amber-900/20 border border-amber-800/50 rounded-md p-3 text-xs text-amber-300">
+            <div className="bg-bg-2/20 border border-gold/40/50 rounded-md p-3 text-xs text-gold">
               <AlertTriangle className="h-3.5 w-3.5 inline mr-1.5 -mt-0.5" />
               Esta ação não pode ser desfeita. Use <strong>Arquivar</strong> se quiser apenas desativar temporariamente.
             </div>
@@ -724,7 +724,7 @@ export default function SuppliersPage() {
               </button>
               <button
                 type="button"
-                className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-paper rounded-md disabled:opacity-50 flex items-center gap-2"
+                className="h-10 text-sm px-5 font-semibold bg-crimson hover:bg-crimson text-paper rounded-md disabled:opacity-50 flex items-center gap-2"
                 onClick={submitDelete}
                 disabled={busy}
               >
@@ -749,8 +749,8 @@ export default function SuppliersPage() {
         <div
           className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md shadow-lg text-sm font-medium ${
             toast.kind === 'ok'
-              ? 'bg-emerald-900/90 border border-emerald-700 text-emerald-100'
-              : 'bg-rose-900/90 border border-rose-700 text-rose-100'
+              ? 'bg-bg-2/90 border border-emerald/30 text-emerald'
+              : 'bg-bg-2/90 border border-crimson/30 text-crimson'
           }`}
         >
           {toast.msg}
@@ -781,7 +781,7 @@ function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }:
         <div className="text-sm font-semibold text-paper truncate flex items-center gap-2">
           {supplier.name}
           {!supplier.active && (
-            <span className="text-[10px] uppercase tracking-wider text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded">
+            <span className="text-[10px] uppercase tracking-wider text-gold bg-bg-3/40 px-1.5 py-0.5 rounded">
               arquivado
             </span>
           )}
@@ -829,7 +829,7 @@ function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }:
       <div className="flex items-center gap-1.5 shrink-0">
         <button
           type="button"
-          className="h-8 px-2.5 rounded-md text-xs font-semibold text-sky-300 bg-sky-950/40 hover:bg-sky-900/60 hover:text-sky-100 flex items-center gap-1.5"
+          className="h-8 px-2.5 rounded-md text-xs font-semibold text-accent bg-bg-3/40 hover:bg-bg-2/60 hover:text-accent flex items-center gap-1.5"
           onClick={onEdit}
           disabled={busy}
           title="Editar dados de contato, endereço e condições"
@@ -840,7 +840,7 @@ function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }:
         {supplier.active ? (
           <button
             type="button"
-            className="h-8 px-2.5 rounded-md text-xs font-semibold text-amber-300 bg-amber-950/30 hover:bg-amber-900/50 hover:text-amber-100 flex items-center gap-1.5"
+            className="h-8 px-2.5 rounded-md text-xs font-semibold text-gold bg-bg-3/30 hover:bg-bg-2/50 hover:text-gold flex items-center gap-1.5"
             onClick={onArchive}
             disabled={busy}
             title="Arquivar (soft delete — pode ser restaurado depois)"
@@ -851,7 +851,7 @@ function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }:
         ) : (
           <button
             type="button"
-            className="h-8 px-2.5 rounded-md text-xs font-semibold text-emerald-300 bg-emerald-950/30 hover:bg-emerald-900/50 hover:text-emerald-100 flex items-center gap-1.5"
+            className="h-8 px-2.5 rounded-md text-xs font-semibold text-emerald bg-bg-3/30 hover:bg-bg-2/50 hover:text-emerald flex items-center gap-1.5"
             onClick={onRestore}
             disabled={busy}
             title="Restaurar fornecedor arquivado"
@@ -862,7 +862,7 @@ function SupplierRow({ supplier, busy, onEdit, onArchive, onRestore, onDelete }:
         )}
         <button
           type="button"
-          className="h-8 px-2.5 rounded-md text-xs font-semibold text-rose-300 bg-rose-950/40 hover:bg-rose-900/60 hover:text-rose-100 flex items-center gap-1.5"
+          className="h-8 px-2.5 rounded-md text-xs font-semibold text-crimson bg-bg-3/40 hover:bg-bg-2/60 hover:text-crimson flex items-center gap-1.5"
           onClick={onDelete}
           disabled={busy}
           title="Excluir permanentemente"

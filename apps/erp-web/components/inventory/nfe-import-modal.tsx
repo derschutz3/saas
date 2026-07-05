@@ -209,8 +209,8 @@ export function NfeImportModal({ open, onClose, onSuccess }: Props) {
       <div className="card max-w-4xl w-full p-6 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-lg bg-sky-900/40 flex items-center justify-center">
-              <FileUp className="h-5 w-5 text-sky-400" />
+            <div className="h-10 w-10 rounded-lg bg-bg-2/40 flex items-center justify-center">
+              <FileUp className="h-5 w-5 text-accent" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-paper">Importar NFe / DANFE</h2>
@@ -231,19 +231,19 @@ export function NfeImportModal({ open, onClose, onSuccess }: Props) {
 
         {/* Stepper */}
         <div className="flex items-center gap-2 mb-5 text-xs">
-          <div className={`flex items-center gap-1.5 ${step >= 1 ? 'text-sky-300' : 'text-paper-3'}`}>
-            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 1 ? 'bg-sky-600' : 'bg-bg-2'}`}>1</span>
+          <div className={`flex items-center gap-1.5 ${step >= 1 ? 'text-accent' : 'text-paper-3'}`}>
+            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 1 ? 'bg-accent' : 'bg-bg-2'}`}>1</span>
             <span>Analisar</span>
           </div>
           <div className="flex-1 h-px bg-bg-2" />
-          <div className={`flex items-center gap-1.5 ${step >= 2 ? 'text-sky-300' : 'text-paper-3'}`}>
-            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 2 ? 'bg-sky-600' : 'bg-bg-2'}`}>2</span>
+          <div className={`flex items-center gap-1.5 ${step >= 2 ? 'text-accent' : 'text-paper-3'}`}>
+            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 2 ? 'bg-accent' : 'bg-bg-2'}`}>2</span>
             <span>Revisar e categorizar</span>
           </div>
         </div>
 
         {error && (
-          <div className="bg-rose-900/30 border border-rose-800/60 rounded p-3 mb-3 text-sm text-rose-200 flex items-start gap-2">
+          <div className="bg-bg-2/30 border border-crimson/40/60 rounded p-3 mb-3 text-sm text-crimson flex items-start gap-2">
             <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
@@ -257,7 +257,7 @@ export function NfeImportModal({ open, onClose, onSuccess }: Props) {
               </label>
               <button
                 type="button"
-                className="text-xs text-sky-400 hover:text-sky-200"
+                className="text-xs text-accent hover:text-accent-2"
                 onClick={() => setXml(SAMPLE_XML)}
               >
                 Usar exemplo
@@ -306,7 +306,7 @@ export function NfeImportModal({ open, onClose, onSuccess }: Props) {
               )}
               <div className="ml-auto text-right">
                 <div className="text-[10px] uppercase text-paper-3">Total selecionado</div>
-                <div className="text-sky-300 font-bold text-base">R$ {(totalCents / 100).toFixed(2)}</div>
+                <div className="text-accent font-bold text-base">R$ {(totalCents / 100).toFixed(2)}</div>
               </div>
             </div>
 
@@ -368,7 +368,7 @@ export function NfeImportModal({ open, onClose, onSuccess }: Props) {
                       <td className="px-2 py-2 text-paper">
                         {it.name}
                         {it.existingProductId && (
-                          <span className="ml-2 text-[10px] text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded">
+                          <span className="ml-2 text-[10px] text-gold bg-bg-3/40 px-1.5 py-0.5 rounded">
                             já existe
                           </span>
                         )}
@@ -409,9 +409,9 @@ export function NfeImportModal({ open, onClose, onSuccess }: Props) {
             </div>
 
             <p className="text-[11px] text-paper-3">
-              <span className="text-amber-400">Produtos já existentes</span> serão atualizados (somando ao estoque) caso a opção &quot;somar&quot; esteja marcada.
+              <span className="text-gold">Produtos já existentes</span> serão atualizados (somando ao estoque) caso a opção &quot;somar&quot; esteja marcada.
               <br />
-              <span className="text-sky-400">Produtos novos</span> serão criados com a categoria selecionada e o estoque inicial definido pela quantidade da NFe.
+              <span className="text-accent">Produtos novos</span> serão criados com a categoria selecionada e o estoque inicial definido pela quantidade da NFe.
             </p>
           </div>
         )}

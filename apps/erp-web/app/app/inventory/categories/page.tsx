@@ -282,7 +282,7 @@ export default function CategoriesPage() {
         </div>
         <button
           type="button"
-          className="btn-primary h-10 px-4 text-sm font-semibold flex items-center gap-2 shadow-lg shadow-sky-900/30"
+          className="btn-primary h-10 px-4 text-sm font-semibold flex items-center gap-2 shadow-lg shadow-ink/20"
           onClick={openCreate}
           disabled={busy}
         >
@@ -292,7 +292,7 @@ export default function CategoriesPage() {
       </div>
 
       {error && (
-        <div className="card p-4 text-sm text-rose-400 flex items-center gap-2">
+        <div className="card p-4 text-sm text-crimson flex items-center gap-2">
           <AlertTriangle className="h-4 w-4" />
           Erro ao carregar categorias: {error.message}
         </div>
@@ -350,7 +350,7 @@ export default function CategoriesPage() {
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
-                  className="h-8 px-2.5 rounded-md text-xs font-semibold text-sky-300 bg-sky-950/40 hover:bg-sky-900/60 hover:text-sky-100 flex items-center gap-1.5"
+                  className="h-8 px-2.5 rounded-md text-xs font-semibold text-accent bg-bg-3/40 hover:bg-bg-2/60 hover:text-accent flex items-center gap-1.5"
                   onClick={() => openEdit(c)}
                   disabled={busy}
                   title="Editar nome, descrição e cor"
@@ -360,7 +360,7 @@ export default function CategoriesPage() {
                 </button>
                 <button
                   type="button"
-                  className="h-8 px-2.5 rounded-md text-xs font-semibold text-amber-300 bg-amber-950/30 hover:bg-amber-900/50 hover:text-amber-100 flex items-center gap-1.5"
+                  className="h-8 px-2.5 rounded-md text-xs font-semibold text-gold bg-bg-3/30 hover:bg-bg-2/50 hover:text-gold flex items-center gap-1.5"
                   onClick={() => archive(c)}
                   disabled={busy}
                   title="Arquivar (soft delete — pode ser restaurada depois)"
@@ -370,7 +370,7 @@ export default function CategoriesPage() {
                 </button>
                 <button
                   type="button"
-                  className="h-8 px-2.5 rounded-md text-xs font-semibold text-rose-300 bg-rose-950/40 hover:bg-rose-900/60 hover:text-rose-100 flex items-center gap-1.5"
+                  className="h-8 px-2.5 rounded-md text-xs font-semibold text-crimson bg-bg-3/40 hover:bg-bg-2/60 hover:text-crimson flex items-center gap-1.5"
                   onClick={() => setDel({ open: true, category: c, fallback: null })}
                   disabled={busy}
                   title="Excluir permanentemente (mover itens para fallback)"
@@ -521,7 +521,7 @@ export default function CategoriesPage() {
                 autoFocus
               />
               {form.category?.isSystem && (
-                <p className="text-[10px] text-amber-400 mt-1">
+                <p className="text-[10px] text-gold mt-1">
                   Categoria do sistema — apenas descrição e cor podem ser alterados.
                 </p>
               )}
@@ -608,7 +608,7 @@ export default function CategoriesPage() {
                 />
               </div>
               {form.colorCustom && !HEX_RE.test(form.colorCustom) && (
-                <p className="text-[10px] text-amber-400 mt-1">
+                <p className="text-[10px] text-gold mt-1">
                   Formato inválido. Use 6 dígitos hex (ex: #0ea5e9).
                 </p>
               )}
@@ -660,8 +660,8 @@ export default function CategoriesPage() {
             aria-modal="true"
           >
             <div className="flex items-center gap-3">
-              <div className="h-12 w-12 rounded-full bg-rose-900/30 flex items-center justify-center shrink-0">
-                <Trash2 className="h-6 w-6 text-rose-400" />
+              <div className="h-12 w-12 rounded-full bg-bg-2/30 flex items-center justify-center shrink-0">
+                <Trash2 className="h-6 w-6 text-crimson" />
               </div>
               <div>
                 <h2 className="text-lg font-bold text-paper">Excluir categoria</h2>
@@ -671,7 +671,7 @@ export default function CategoriesPage() {
               </div>
             </div>
 
-            <div className="bg-amber-900/20 border border-amber-800/50 rounded-md p-3 text-xs text-amber-300">
+            <div className="bg-bg-2/20 border border-gold/40/50 rounded-md p-3 text-xs text-gold">
               <AlertTriangle className="h-3.5 w-3.5 inline mr-1.5 -mt-0.5" />
               Esta ação não pode ser desfeita. Itens vinculados serão movidos para a categoria de fallback abaixo.
             </div>
@@ -714,7 +714,7 @@ export default function CategoriesPage() {
               </button>
               <button
                 type="button"
-                className="h-10 text-sm px-5 font-semibold bg-rose-600 hover:bg-rose-500 text-paper rounded-md disabled:opacity-50 flex items-center gap-2"
+                className="h-10 text-sm px-5 font-semibold bg-crimson hover:bg-crimson text-paper rounded-md disabled:opacity-50 flex items-center gap-2"
                 onClick={submitDelete}
                 disabled={busy}
               >
@@ -739,8 +739,8 @@ export default function CategoriesPage() {
         <div
           className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md shadow-lg text-sm font-medium ${
             toast.kind === 'ok'
-              ? 'bg-emerald-900/90 border border-emerald-700 text-emerald-100'
-              : 'bg-rose-900/90 border border-rose-700 text-rose-100'
+              ? 'bg-bg-2/90 border border-emerald/30 text-emerald'
+              : 'bg-bg-2/90 border border-crimson/30 text-crimson'
           }`}
         >
           {toast.msg}

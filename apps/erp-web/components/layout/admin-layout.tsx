@@ -143,13 +143,13 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
               <div className="flex size-8 items-center justify-center bg-accent-soft text-accent font-display text-[13px] font-semibold">
                 {initials}
               </div>
-              <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full border-2 border-paper bg-emerald-500" />
+              <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full border-2 border-paper bg-emerald" />
             </div>
             {!collapsed && (
               <div className="min-w-0 flex-1">
                 <div className="truncate font-sans text-[13px] font-semibold text-ink">{user?.name ?? 'Admin'}</div>
                 <div className="flex items-center gap-1.5 mt-0.5">
-                  <span className="size-1 bg-emerald-500 rounded-full" />
+                  <span className="size-1 bg-emerald rounded-full" />
                   <span className="truncate font-mono text-[10px] tracking-[0.2em] uppercase text-ink-3">
                     Administrador
                   </span>

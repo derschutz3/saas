@@ -76,13 +76,13 @@ const PLANS: Plan[] = [
 ]
 
 const TONE_BG: Record<Plan['tone'], string> = {
-  cyan: 'from-cyan-500/10 to-transparent border-cyan-500/30',
-  blue: 'from-blue-500/15 to-transparent border-blue-500/40',
+  cyan: 'from-cyan-500/10 to-transparent border-accent-2/30',
+  blue: 'from-blue-500/15 to-transparent border-accent/40',
   purple: 'from-purple-500/15 to-transparent border-purple-500/40',
 }
 const TONE_TEXT: Record<Plan['tone'], string> = {
-  cyan: 'text-cyan-400',
-  blue: 'text-blue-400',
+  cyan: 'text-accent-2',
+  blue: 'text-accent',
   purple: 'text-purple-400',
 }
 const TONE_PILL: Record<Plan['tone'], string> = {
@@ -108,14 +108,14 @@ export default function PlansPage() {
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="panel-solid p-4">
           <div className="flex items-center gap-2">
-            <Users className="size-3.5 text-blue-400" />
+            <Users className="size-3.5 text-accent" />
             <span className="text-[10px] uppercase tracking-wider text-paper-3">Total assinantes</span>
           </div>
           <div className="mt-1 text-xl font-bold text-paper tabular-nums">{totalSubs}</div>
         </div>
         <div className="panel-solid p-4">
           <div className="flex items-center gap-2">
-            <TrendingUp className="size-3.5 text-emerald-400" />
+            <TrendingUp className="size-3.5 text-emerald" />
             <span className="text-[10px] uppercase tracking-wider text-paper-3">MRR total</span>
           </div>
           <div className="mt-1 text-xl font-bold text-paper tabular-nums">
@@ -124,7 +124,7 @@ export default function PlansPage() {
         </div>
         <div className="panel-solid p-4">
           <div className="flex items-center gap-2">
-            <Star className="size-3.5 text-amber-400" />
+            <Star className="size-3.5 text-gold" />
             <span className="text-[10px] uppercase tracking-wider text-paper-3">Mais popular</span>
           </div>
           <div className="mt-1 text-xl font-bold text-paper">Pro</div>

@@ -39,10 +39,10 @@ const iconFor = (sev: AlertItem['severity']) => {
 
 const toneFor = (sev: AlertItem['severity']) => {
   if (sev === 'critical')
-    return 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+    return 'border-crimson/40 bg-crimson/10 text-crimson'
   if (sev === 'warn')
-    return 'border-amber-500/40 bg-amber-500/10 text-amber-200'
-  return 'border-sky-500/40 bg-sky-500/10 text-sky-200'
+    return 'border-gold/40 bg-gold/10 text-gold'
+  return 'border-accent/40 bg-accent/10 text-accent-2'
 }
 
 export default function StockAlertBanner({ branchId, customerPhone, customerName, items }: Props) {
@@ -102,7 +102,7 @@ export default function StockAlertBanner({ branchId, customerPhone, customerName
   }
   if (error) {
     return (
-      <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-[11px] text-rose-300">
+      <div className="rounded-lg border border-crimson/30 bg-crimson/10 px-3 py-2 text-[11px] text-crimson">
         agente: erro ao checar ({error})
       </div>
     )

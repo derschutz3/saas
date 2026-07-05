@@ -55,7 +55,7 @@ export function AuthGuard({
     return (
       <div className="flex h-dvh w-full items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="size-8 animate-spin text-blue-500" />
+          <Loader2 className="size-8 animate-spin text-accent" />
           <span className="text-xs text-paper-3">Verificando acesso…</span>
         </div>
       </div>

@@ -36,9 +36,9 @@ const RESOURCES = [
 
 const STATUS_ICON = { ok: CheckCircle2, degraded: AlertTriangle, down: XCircle } as const
 const STATUS_TONE = {
-  ok: { color: 'hsl(142 71% 45%)', bg: 'bg-emerald-500/10', text: 'text-emerald-400', label: 'Operacional' },
-  degraded: { color: 'hsl(38 92% 50%)', bg: 'bg-amber-500/10', text: 'text-amber-400', label: 'Degradado' },
-  down: { color: 'hsl(0 86% 65%)', bg: 'bg-red-500/10', text: 'text-red-400', label: 'Fora do ar' },
+  ok: { color: 'hsl(142 71% 45%)', bg: 'bg-emerald/10', text: 'text-emerald', label: 'Operacional' },
+  degraded: { color: 'hsl(38 92% 50%)', bg: 'bg-gold/10', text: 'text-gold', label: 'Degradado' },
+  down: { color: 'hsl(0 86% 65%)', bg: 'bg-crimson/10', text: 'text-crimson', label: 'Fora do ar' },
 }
 
 const LOG_LINES = [
@@ -52,9 +52,9 @@ const LOG_LINES = [
 ]
 
 const LEVEL_TONE = {
-  info: 'text-blue-400',
-  warn: 'text-amber-400',
-  error: 'text-red-400',
+  info: 'text-accent',
+  warn: 'text-gold',
+  error: 'text-crimson',
 }
 
 export default function SystemPage() {

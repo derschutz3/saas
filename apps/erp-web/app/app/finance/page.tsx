@@ -441,9 +441,9 @@ export default function FinancePage() {
                             <div
                               className={`text-[10px] mt-0.5 ${
                                 due.isOverdue
-                                  ? 'text-red-400 font-semibold'
+                                  ? 'text-crimson font-semibold'
                                   : due.isDueToday
-                                    ? 'text-yellow-400 font-semibold'
+                                    ? 'text-gold font-semibold'
                                     : 'text-paper-3'
                               }`}
                             >
@@ -475,7 +475,7 @@ export default function FinancePage() {
                               type="button"
                               onClick={() => handleSettle(ar)}
                               disabled={busy}
-                              className="inline-flex items-center gap-1 px-2.5 h-7 rounded-md bg-green-500/15 hover:bg-green-500/25 text-green-300 border border-green-500/30 text-[10px] font-semibold transition-colors disabled:opacity-50"
+                              className="inline-flex items-center gap-1 px-2.5 h-7 rounded-md bg-emerald/15 hover:bg-emerald/25 text-emerald border border-emerald/30 text-[10px] font-semibold transition-colors disabled:opacity-50"
                             >
                               <CheckCircle2 className="size-3" />
                               Receber
@@ -549,8 +549,8 @@ export default function FinancePage() {
         <div
           className={`fixed bottom-6 right-6 z-50 px-4 py-2.5 rounded-lg shadow-lg text-sm font-medium ${
             toast.kind === 'ok'
-              ? 'bg-green-500/15 text-green-300 border border-green-500/30'
-              : 'bg-red-500/15 text-red-300 border border-red-500/30'
+              ? 'bg-emerald/15 text-emerald border border-emerald/30'
+              : 'bg-crimson/15 text-crimson border border-crimson/30'
           }`}
         >
           {toast.msg}
@@ -742,7 +742,7 @@ function ARDrawer({
               type="button"
               onClick={onSettle}
               disabled={busy}
-              className="w-full h-11 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-300 border border-green-500/30 text-sm font-bold transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2"
+              className="w-full h-11 rounded-lg bg-emerald/20 hover:bg-emerald/30 text-emerald border border-emerald/30 text-sm font-bold transition-colors disabled:opacity-50 inline-flex items-center justify-center gap-2"
             >
               {busy ? (
                 <>

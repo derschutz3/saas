@@ -152,9 +152,9 @@ export function formatQty(qty: number, baseUnit: string): string {
 }
 
 export const TONE_BG: Record<string, string> = {
-  red: 'bg-red-500/10 text-red-400 border border-red-500/20',
-  green: 'bg-green-500/10 text-green-400 border border-green-500/20',
-  blue: 'bg-blue-500/10 text-blue-400 border border-blue-500/20',
-  yellow: 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20',
-  gray: 'bg-white/[0.05] text-white/60 border border-white/[0.08]',
+  red: 'bg-crimson/10 text-crimson border border-crimson/20',
+  green: 'bg-emerald/10 text-emerald border border-emerald/20',
+  blue: 'bg-accent/10 text-accent border border-accent/20',
+  yellow: 'bg-gold/10 text-gold border border-gold/20',
+  gray: 'bg-bg-2 text-paper-3 border border-line',
 }

@@ -48,7 +48,7 @@ export default function SettingsPage() {
                 onClick={() => setActive(s.id)}
                 className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                   active === s.id
-                    ? 'bg-blue-500/10 text-blue-300'
+                    ? 'bg-accent/10 text-accent'
                     : 'text-paper-3 hover:text-paper-2 hover:bg-bg-2/40'
                 }`}
               >
@@ -237,7 +237,7 @@ function ToggleField({ label, defaultChecked }: { label: string; defaultChecked?
         type="button"
         onClick={() => setChecked((v) => !v)}
         className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-          checked ? 'bg-blue-500' : 'bg-bg-2'
+          checked ? 'bg-accent' : 'bg-bg-2'
         }`}
         role="switch"
         aria-checked={checked}

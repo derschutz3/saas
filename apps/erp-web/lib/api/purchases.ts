@@ -131,10 +131,10 @@ export const PURCHASE_STATUS_LABELS: Record<PurchaseOrderStatus, string> = {
 
 export const PURCHASE_STATUS_TONE: Record<PurchaseOrderStatus, string> = {
   DRAFT: 'bg-bg-2 text-paper-3 border-line',
-  SENT: 'bg-blue-100 text-blue-700 border-blue-200',
-  CONFIRMED: 'bg-amber-100 text-amber-700 border-amber-200',
-  RECEIVED: 'bg-emerald-100 text-emerald-700 border-emerald-200',
-  CANCELED: 'bg-rose-100 text-rose-700 border-rose-200',
+  SENT: 'bg-accent/10 text-accent border-accent/20',
+  CONFIRMED: 'bg-gold/10 text-gold border-gold/20',
+  RECEIVED: 'bg-emerald/10 text-emerald border-emerald/20',
+  CANCELED: 'bg-crimson/10 text-crimson border-crimson/20',
 }
 
 export function formatMoneyCents(cents: number): string {

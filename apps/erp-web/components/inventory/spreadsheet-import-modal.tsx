@@ -419,8 +419,8 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
       <div className="card max-w-5xl w-full p-6 max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
-            <div className="h-10 w-10 rounded-lg bg-emerald-900/40 flex items-center justify-center">
-              <FileSpreadsheet className="h-5 w-5 text-emerald-400" />
+            <div className="h-10 w-10 rounded-lg bg-bg-2/40 flex items-center justify-center">
+              <FileSpreadsheet className="h-5 w-5 text-emerald" />
             </div>
             <div>
               <h2 className="text-lg font-bold text-paper">Importar planilha</h2>
@@ -441,19 +441,19 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
 
         {/* Stepper */}
         <div className="flex items-center gap-2 mb-5 text-xs">
-          <div className={`flex items-center gap-1.5 ${step >= 1 ? 'text-emerald-300' : 'text-paper-3'}`}>
-            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 1 ? 'bg-emerald-600' : 'bg-bg-2'}`}>1</span>
+          <div className={`flex items-center gap-1.5 ${step >= 1 ? 'text-emerald' : 'text-paper-3'}`}>
+            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 1 ? 'bg-emerald' : 'bg-bg-2'}`}>1</span>
             <span>Upload</span>
           </div>
           <div className="flex-1 h-px bg-bg-2" />
-          <div className={`flex items-center gap-1.5 ${step >= 2 ? 'text-emerald-300' : 'text-paper-3'}`}>
-            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 2 ? 'bg-emerald-600' : 'bg-bg-2'}`}>2</span>
+          <div className={`flex items-center gap-1.5 ${step >= 2 ? 'text-emerald' : 'text-paper-3'}`}>
+            <span className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold ${step >= 2 ? 'bg-emerald' : 'bg-bg-2'}`}>2</span>
             <span>Revisar e mover</span>
           </div>
         </div>
 
         {error && (
-          <div className="bg-rose-900/30 border border-rose-800/60 rounded p-3 mb-3 text-sm text-rose-200 flex items-start gap-2">
+          <div className="bg-bg-2/30 border border-crimson/40/60 rounded p-3 mb-3 text-sm text-crimson flex items-start gap-2">
             <AlertCircle className="h-4 w-4 mt-0.5 shrink-0" />
             <span>{error}</span>
           </div>
@@ -464,16 +464,16 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
             <div
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleDrop}
-              className="border-2 border-dashed border-line rounded-lg p-8 text-center hover:border-emerald-500/50 transition-colors cursor-pointer"
+              className="border-2 border-dashed border-line rounded-lg p-8 text-center hover:border-emerald/50 transition-colors cursor-pointer"
               onClick={() => document.getElementById('csv-file-input')?.click()}
               data-testid="csv-dropzone"
             >
               <Upload className="h-10 w-10 mx-auto mb-3 text-paper-3" />
               <p className="text-sm text-paper-2 mb-1">
                 {fileName ? (
-                  <span className="font-semibold text-emerald-300">{fileName}</span>
+                  <span className="font-semibold text-emerald">{fileName}</span>
                 ) : (
-                  <>Arraste um arquivo <span className="text-emerald-400">.csv</span> ou <span className="text-emerald-400">.tsv</span> aqui</>
+                  <>Arraste um arquivo <span className="text-emerald">.csv</span> ou <span className="text-emerald">.tsv</span> aqui</>
                 )}
               </p>
               <p className="text-xs text-paper-3">
@@ -511,12 +511,12 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
             <details className="text-[11px] text-paper-3">
               <summary className="cursor-pointer hover:text-paper-2">Colunas reconhecidas</summary>
               <div className="mt-2 grid grid-cols-2 gap-1 pl-3 text-[10px]">
-                <div><span className="text-emerald-400">nome</span> (obrigatório) — nome do produto</div>
-                <div><span className="text-emerald-400">sku</span> (opcional) — código</div>
-                <div><span className="text-emerald-400">unidade</span> — UN, KG, L, CX…</div>
-                <div><span className="text-emerald-400">preço</span> — em reais (1,99 ou R$ 1,99)</div>
-                <div><span className="text-emerald-400">quantidade</span> — estoque inicial</div>
-                <div><span className="text-emerald-400">categoria</span> — apenas informativo</div>
+                <div><span className="text-emerald">nome</span> (obrigatório) — nome do produto</div>
+                <div><span className="text-emerald">sku</span> (opcional) — código</div>
+                <div><span className="text-emerald">unidade</span> — UN, KG, L, CX…</div>
+                <div><span className="text-emerald">preço</span> — em reais (1,99 ou R$ 1,99)</div>
+                <div><span className="text-emerald">quantidade</span> — estoque inicial</div>
+                <div><span className="text-emerald">categoria</span> — apenas informativo</div>
               </div>
               <p className="mt-2 pl-3">O separador é detectado automaticamente (vírgula, ponto-e-vírgula ou tab).</p>
             </details>
@@ -524,7 +524,7 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
             <div className="flex items-center justify-between">
               <button
                 type="button"
-                className="text-xs text-emerald-400 hover:text-emerald-200 inline-flex items-center gap-1"
+                className="text-xs text-emerald hover:text-emerald inline-flex items-center gap-1"
                 onClick={handleUseSample}
               >
                 <FileUp className="h-3 w-3" /> Usar planilha de exemplo (10 produtos)
@@ -543,7 +543,7 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
             {/* Cabeçalho de seleção de categoria */}
             <div className="bg-bg-2/50 rounded-md p-3 space-y-2">
               <div className="flex items-center gap-2">
-                <Tag className="h-4 w-4 text-emerald-400 shrink-0" />
+                <Tag className="h-4 w-4 text-emerald shrink-0" />
                 <span className="text-xs uppercase tracking-wider font-semibold text-paper-2">
                   Mover produtos selecionados para:
                 </span>
@@ -604,7 +604,7 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
             {/* Stats */}
             <div className="flex flex-wrap items-center gap-3 text-xs text-paper-3">
               <span className="inline-flex items-center gap-1.5">
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-emerald" />
                 {selectedCount} selecionado(s)
               </span>
               <span>·</span>
@@ -614,7 +614,7 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
               {totalPriceCents > 0 && (
                 <>
                   <span>·</span>
-                  <span className="text-emerald-300 font-semibold">
+                  <span className="text-emerald font-semibold">
                     Valor total: R$ {(totalPriceCents / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
                   </span>
                 </>
@@ -684,11 +684,11 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
                       </td>
                       <td className="px-2 py-2 text-center">
                         {r.isNew ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-sky-400 bg-sky-950/40 px-1.5 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 text-[10px] text-accent bg-bg-3/40 px-1.5 py-0.5 rounded">
                             <Plus className="h-2.5 w-2.5" /> novo
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-amber-400 bg-amber-950/40 px-1.5 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 text-[10px] text-gold bg-bg-3/40 px-1.5 py-0.5 rounded">
                             já existe
                           </span>
                         )}
@@ -700,9 +700,9 @@ export function SpreadsheetImportModal({ open, onClose, onSuccess }: Props) {
             </div>
 
             <p className="text-[11px] text-paper-3">
-              <span className="text-amber-400">Produtos já existentes</span> (com mesmo SKU) terão a categoria atualizada.
+              <span className="text-gold">Produtos já existentes</span> (com mesmo SKU) terão a categoria atualizada.
               <br />
-              <span className="text-sky-400">Produtos novos</span> serão criados e já adicionados à categoria escolhida.
+              <span className="text-accent">Produtos novos</span> serão criados e já adicionados à categoria escolhida.
             </p>
           </div>
         )}

@@ -65,7 +65,7 @@ const columns: ColumnDef<InventoryRow, unknown>[] = [
     cell: () => (
       <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
         <button className="btn-ghost h-6 text-[10px] px-2">Edit</button>
-        <button className="btn-ghost h-6 text-[10px] px-2 text-red-400 hover:text-red-300">Del</button>
+        <button className="btn-ghost h-6 text-[10px] px-2 text-crimson hover:text-crimson">Del</button>
       </div>
     ),
     enableSorting: false,

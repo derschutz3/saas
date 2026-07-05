@@ -243,13 +243,13 @@ export function timeAgo(iso: string): string {
 
 // Tom de cor (verde/amarelo/azul/...) → classes Tailwind para pills
 export const TONE_BG: Record<string, string> = {
-  blue: 'bg-blue-500/10 text-blue-400 border border-blue-500/20',
-  green: 'bg-green-500/10 text-green-400 border border-green-500/20',
-  yellow: 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20',
-  orange: 'bg-orange-500/10 text-orange-400 border border-orange-500/20',
-  cyan: 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20',
-  red: 'bg-red-500/10 text-red-400 border border-red-500/20',
-  gray: 'bg-white/[0.05] text-white/60 border border-white/[0.08]',
+  blue: 'bg-accent/10 text-accent border border-accent/20',
+  green: 'bg-emerald/10 text-emerald border border-emerald/20',
+  yellow: 'bg-gold/10 text-gold border border-gold/20',
+  orange: 'bg-gold/15 text-gold border border-gold/30',
+  cyan: 'bg-accent/10 text-accent-2 border border-accent/20',
+  red: 'bg-crimson/10 text-crimson border border-crimson/20',
+  gray: 'bg-bg-2 text-paper-3 border border-line',
 }
 
 export const TONE_DOT: Record<string, string> = {

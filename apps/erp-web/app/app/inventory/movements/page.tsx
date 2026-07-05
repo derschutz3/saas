@@ -339,7 +339,7 @@ export default function InventoryMovementsPage() {
                         <td className="px-4 py-3 text-right">
                           <div
                             className={`text-sm font-bold tabular-nums ${
-                              isExit ? 'text-red-300' : 'text-green-300'
+                              isExit ? 'text-crimson' : 'text-emerald'
                             }`}
                           >
                             {isExit ? '−' : '+'}
@@ -646,7 +646,7 @@ function AdjustModal({
                   onClick={() => setDirection('in')}
                   className={`h-10 rounded-lg text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
                     direction === 'in'
-                      ? 'bg-green-500/15 text-green-300 border border-green-500/30'
+                      ? 'bg-emerald/15 text-emerald border border-emerald/30'
                       : 'bg-bg-2 text-paper-2 hover:text-paper border border-transparent'
                   }`}
                 >
@@ -658,7 +658,7 @@ function AdjustModal({
                   onClick={() => setDirection('out')}
                   className={`h-10 rounded-lg text-xs font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
                     direction === 'out'
-                      ? 'bg-red-500/15 text-red-300 border border-red-500/30'
+                      ? 'bg-crimson/15 text-crimson border border-crimson/30'
                       : 'bg-bg-2 text-paper-2 hover:text-paper border border-transparent'
                   }`}
                 >
@@ -698,7 +698,7 @@ function AdjustModal({
             </div>
 
             {error && (
-              <div className="p-2.5 rounded-lg bg-red-500/10 border border-red-500/20 text-[11px] text-red-300 flex items-start gap-2">
+              <div className="p-2.5 rounded-lg bg-crimson/10 border border-crimson/20 text-[11px] text-crimson flex items-start gap-2">
                 <AlertCircle className="size-3.5 shrink-0 mt-0.5" />
                 <div>{error}</div>
               </div>
