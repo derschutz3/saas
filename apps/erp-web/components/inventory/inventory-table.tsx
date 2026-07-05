@@ -17,7 +17,7 @@ const columns: ColumnDef<InventoryRow, unknown>[] = [
   {
     id: 'sku',
     accessorKey: 'sku',
-    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">SKU</span>,
+    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-paper-3">SKU</span>,
     cell: ({ getValue }) => (
       <span className="font-mono text-xs font-semibold text-accent">{getValue() as string}</span>
     ),
@@ -26,25 +26,25 @@ const columns: ColumnDef<InventoryRow, unknown>[] = [
   {
     id: 'name',
     accessorKey: 'name',
-    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">Produto</span>,
+    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-paper-3">Produto</span>,
     cell: ({ getValue }) => (
-      <span className="text-xs font-semibold text-slate-200">{getValue() as string}</span>
+      <span className="text-xs font-semibold text-paper-2">{getValue() as string}</span>
     ),
     size: 260,
   },
   {
     id: 'baseUnit',
     accessorKey: 'baseUnit',
-    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">Un</span>,
+    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-paper-3">Un</span>,
     cell: ({ getValue }) => (
-      <span className="text-xs text-slate-500">{getValue() as string}</span>
+      <span className="text-xs text-paper-3">{getValue() as string}</span>
     ),
     size: 80,
   },
   {
     id: 'quantityBase',
     accessorKey: 'quantityBase',
-    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600 text-right">Saldo</span>,
+    header: () => <span className="text-[10px] font-bold uppercase tracking-wider text-paper-3 text-right">Saldo</span>,
     cell: ({ getValue }) => {
       const v = getValue() as number
       return (

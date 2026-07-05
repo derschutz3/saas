@@ -105,5 +105,5 @@ export const MOVEMENT_TONE: Record<CashMovementType, string> = {
   withdrawal: 'bg-rose-950/40 text-rose-300 border-rose-900',
   supply: 'bg-sky-950/40 text-sky-300 border-sky-900',
   tip: 'bg-amber-950/40 text-amber-300 border-amber-900',
-  adjustment: 'bg-slate-800/60 text-slate-300 border-slate-700',
+  adjustment: 'bg-bg-2/60 text-paper-2 border-line',
 }

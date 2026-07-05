@@ -654,7 +654,7 @@ function ARDrawer({
   return (
     <>
       <div className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm" onClick={onClose} />
-      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-line shadow-2xl flex flex-col">
+      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-bg-2 border-l border-line shadow-2xl flex flex-col">
         <div className="flex items-start justify-between p-5 border-b border-line">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-1 flex-wrap">

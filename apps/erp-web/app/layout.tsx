@@ -28,7 +28,7 @@ const mono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'ERP Universal — Operação de Alta Performance',
+  title: 'Garciat — Operação de Alta Performance',
   description: 'O ERP que sua operação merece. Editorial em clareza, brutal em performance.',
 }
 

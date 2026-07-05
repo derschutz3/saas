@@ -101,13 +101,13 @@ export default function TenantsPage() {
       <div className="panel-solid p-4 flex flex-col gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative flex-1 min-w-[240px]">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-slate-500" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-3.5 text-paper-3" />
             <input
               type="text"
               value={query}
               onChange={(e) => { setQuery(e.target.value); setPage(0) }}
               placeholder="Buscar por nome ou slug…"
-              className="w-full h-9 pl-9 pr-3 rounded-xl bg-slate-950/60 border border-slate-800/60 text-xs text-slate-200 placeholder:text-slate-600 focus:border-blue-500/50 focus:outline-none"
+              className="w-full h-9 pl-9 pr-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 placeholder:text-paper-3 focus:border-blue-500/50 focus:outline-none"
             />
           </div>
 
@@ -136,48 +136,48 @@ export default function TenantsPage() {
           />
         </div>
 
-        <div className="overflow-hidden rounded-xl border border-slate-800/60">
+        <div className="overflow-hidden rounded-xl border border-line/60">
           <table className="w-full text-sm">
-            <thead className="bg-slate-950/60">
+            <thead className="bg-bg-3/60">
               <tr>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold text-slate-400">Tenant</th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold text-slate-400">Tipo</th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold text-slate-400">Plano</th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold text-slate-400">Usuários</th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold text-slate-400">Pedidos</th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold text-slate-400">MRR</th>
-                <th className="px-4 py-2.5 text-left text-xs font-semibold text-slate-400">Status</th>
-                <th className="px-4 py-2.5 text-right text-xs font-semibold text-slate-400">Ações</th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold text-paper-3">Tenant</th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold text-paper-3">Tipo</th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold text-paper-3">Plano</th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold text-paper-3">Usuários</th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold text-paper-3">Pedidos</th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold text-paper-3">MRR</th>
+                <th className="px-4 py-2.5 text-left text-xs font-semibold text-paper-3">Status</th>
+                <th className="px-4 py-2.5 text-right text-xs font-semibold text-paper-3">Ações</th>
               </tr>
             </thead>
             <tbody>
               {pageItems.length === 0 ? (
                 <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center text-xs text-slate-500">
+                  <td colSpan={8} className="px-4 py-12 text-center text-xs text-paper-3">
                     Nenhum tenant encontrado
                   </td>
                 </tr>
               ) : (
                 pageItems.map((t, idx) => (
-                  <tr key={t.id} className={idx % 2 === 0 ? 'bg-slate-950/40' : 'bg-slate-900/20'}>
+                  <tr key={t.id} className={idx % 2 === 0 ? 'bg-bg-3/40' : 'bg-bg-2/20'}>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex size-7 items-center justify-center rounded-lg bg-slate-800/60 text-[10px] font-bold text-slate-300">
+                        <div className="flex size-7 items-center justify-center rounded-lg bg-bg-2/60 text-[10px] font-bold text-paper-2">
                           {t.name.split(' ').slice(0, 2).map((p) => p[0]).join('')}
                         </div>
                         <div>
-                          <div className="text-xs font-medium text-slate-200">{t.name}</div>
-                          <div className="text-[10px] text-slate-600 font-mono">/{t.slug}</div>
+                          <div className="text-xs font-medium text-paper-2">{t.name}</div>
+                          <div className="text-[10px] text-paper-3 font-mono">/{t.slug}</div>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-300">{BTYPE_LABEL[t.businessType]}</td>
+                    <td className="px-4 py-3 text-xs text-paper-2">{BTYPE_LABEL[t.businessType]}</td>
                     <td className="px-4 py-3 text-xs">
                       <span className={`pill text-[10px] ${PLAN_TONES[t.plan]}`}>{t.plan}</span>
                     </td>
-                    <td className="px-4 py-3 text-xs tabular-nums text-slate-300">{t.users}</td>
-                    <td className="px-4 py-3 text-xs tabular-nums text-slate-300">{t.orders.toLocaleString('pt-BR')}</td>
-                    <td className="px-4 py-3 text-xs tabular-nums font-semibold text-slate-100">
+                    <td className="px-4 py-3 text-xs tabular-nums text-paper-2">{t.users}</td>
+                    <td className="px-4 py-3 text-xs tabular-nums text-paper-2">{t.orders.toLocaleString('pt-BR')}</td>
+                    <td className="px-4 py-3 text-xs tabular-nums font-semibold text-paper">
                       R$ {t.mrr.toLocaleString('pt-BR')}
                     </td>
                     <td className="px-4 py-3 text-xs">
@@ -209,7 +209,7 @@ export default function TenantsPage() {
           </table>
         </div>
 
-        <div className="flex items-center justify-between text-xs text-slate-500">
+        <div className="flex items-center justify-between text-xs text-paper-3">
           <div>
             Mostrando {page * PAGE_SIZE + 1}-{Math.min((page + 1) * PAGE_SIZE, filtered.length)} de {filtered.length}
           </div>
@@ -251,11 +251,11 @@ function FilterSelect({
 }) {
   return (
     <div className="flex items-center gap-1.5">
-      <Filter className="size-3 text-slate-500" />
+      <Filter className="size-3 text-paper-3" />
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-9 px-2.5 rounded-xl bg-slate-950/60 border border-slate-800/60 text-xs text-slate-200 focus:border-blue-500/50 focus:outline-none"
+        className="h-9 px-2.5 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-blue-500/50 focus:outline-none"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -278,9 +278,9 @@ function KpiTile({ label, value, tone }: { label: string; value: string; tone: '
     <div className="panel-solid p-3">
       <div className="flex items-center gap-2">
         <Building2 className="size-3.5" style={{ color }} />
-        <span className="text-[10px] uppercase tracking-wider text-slate-500">{label}</span>
+        <span className="text-[10px] uppercase tracking-wider text-paper-3">{label}</span>
       </div>
-      <div className="mt-1 text-xl font-bold text-slate-100 tabular-nums">{value}</div>
+      <div className="mt-1 text-xl font-bold text-paper tabular-nums">{value}</div>
     </div>
   )
 }

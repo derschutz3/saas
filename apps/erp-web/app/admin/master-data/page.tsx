@@ -48,9 +48,9 @@ export default function MasterDataPage() {
                 <Icon className="size-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="text-sm font-semibold text-slate-100 truncate">{t.name}</div>
-                <div className="text-xs text-slate-500 mt-0.5">{t.desc}</div>
-                <div className="text-[10px] text-slate-600 font-mono mt-1">{t.count} registros</div>
+                <div className="text-sm font-semibold text-paper truncate">{t.name}</div>
+                <div className="text-xs text-paper-3 mt-0.5">{t.desc}</div>
+                <div className="text-[10px] text-paper-3 font-mono mt-1">{t.count} registros</div>
               </div>
               <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button className="btn-icon size-7" title="Editar">
@@ -71,8 +71,8 @@ export default function MasterDataPage() {
 function KpiTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="panel-solid p-3">
-      <div className="text-[10px] uppercase tracking-wider text-slate-500">{label}</div>
-      <div className="mt-1 text-xl font-bold text-slate-100 tabular-nums">{value}</div>
+      <div className="text-[10px] uppercase tracking-wider text-paper-3">{label}</div>
+      <div className="mt-1 text-xl font-bold text-paper tabular-nums">{value}</div>
     </div>
   )
 }

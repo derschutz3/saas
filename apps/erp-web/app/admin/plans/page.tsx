@@ -109,25 +109,25 @@ export default function PlansPage() {
         <div className="panel-solid p-4">
           <div className="flex items-center gap-2">
             <Users className="size-3.5 text-blue-400" />
-            <span className="text-[10px] uppercase tracking-wider text-slate-500">Total assinantes</span>
+            <span className="text-[10px] uppercase tracking-wider text-paper-3">Total assinantes</span>
           </div>
-          <div className="mt-1 text-xl font-bold text-slate-100 tabular-nums">{totalSubs}</div>
+          <div className="mt-1 text-xl font-bold text-paper tabular-nums">{totalSubs}</div>
         </div>
         <div className="panel-solid p-4">
           <div className="flex items-center gap-2">
             <TrendingUp className="size-3.5 text-emerald-400" />
-            <span className="text-[10px] uppercase tracking-wider text-slate-500">MRR total</span>
+            <span className="text-[10px] uppercase tracking-wider text-paper-3">MRR total</span>
           </div>
-          <div className="mt-1 text-xl font-bold text-slate-100 tabular-nums">
+          <div className="mt-1 text-xl font-bold text-paper tabular-nums">
             R$ {(totalMRR / 1000).toFixed(1)}k
           </div>
         </div>
         <div className="panel-solid p-4">
           <div className="flex items-center gap-2">
             <Star className="size-3.5 text-amber-400" />
-            <span className="text-[10px] uppercase tracking-wider text-slate-500">Mais popular</span>
+            <span className="text-[10px] uppercase tracking-wider text-paper-3">Mais popular</span>
           </div>
-          <div className="mt-1 text-xl font-bold text-slate-100">Pro</div>
+          <div className="mt-1 text-xl font-bold text-paper">Pro</div>
         </div>
       </div>
 
@@ -147,39 +147,39 @@ export default function PlansPage() {
             <div className="mb-4">
               <span className={`pill text-[10px] ${TONE_PILL[p.tone]}`}>{p.name}</span>
               <h2 className={`text-2xl font-bold mt-2 ${TONE_TEXT[p.tone]}`}>{p.name}</h2>
-              <p className="text-xs text-slate-400 mt-1">{p.tagline}</p>
+              <p className="text-xs text-paper-3 mt-1">{p.tagline}</p>
             </div>
 
             <div className="mb-4">
               <div className="flex items-baseline gap-1">
-                <span className="text-3xl font-black text-slate-100 tabular-nums">
+                <span className="text-3xl font-black text-paper tabular-nums">
                   R$ {p.price.toLocaleString('pt-BR')}
                 </span>
-                <span className="text-xs text-slate-500">/mês</span>
+                <span className="text-xs text-paper-3">/mês</span>
               </div>
-              <div className="mt-1 text-[10px] text-slate-500 font-mono uppercase tracking-wider">
+              <div className="mt-1 text-[10px] text-paper-3 font-mono uppercase tracking-wider">
                 {p.subscribers} assinantes · R$ {(p.mrr / 1000).toFixed(1)}k MRR
               </div>
             </div>
 
-            <div className="rounded-2xl bg-slate-950/50 p-3 mb-4 grid grid-cols-3 gap-2 text-center">
+            <div className="rounded-2xl bg-bg-3/50 p-3 mb-4 grid grid-cols-3 gap-2 text-center">
               <div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider">Usuários</div>
-                <div className="text-xs font-bold text-slate-200 mt-0.5">{p.limits.users === 999 ? '∞' : p.limits.users}</div>
+                <div className="text-[10px] text-paper-3 uppercase tracking-wider">Usuários</div>
+                <div className="text-xs font-bold text-paper-2 mt-0.5">{p.limits.users === 999 ? '∞' : p.limits.users}</div>
               </div>
               <div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider">Pedidos</div>
-                <div className="text-xs font-bold text-slate-200 mt-0.5">{p.limits.orders >= 999999 ? '∞' : p.limits.orders.toLocaleString('pt-BR')}</div>
+                <div className="text-[10px] text-paper-3 uppercase tracking-wider">Pedidos</div>
+                <div className="text-xs font-bold text-paper-2 mt-0.5">{p.limits.orders >= 999999 ? '∞' : p.limits.orders.toLocaleString('pt-BR')}</div>
               </div>
               <div>
-                <div className="text-[10px] text-slate-500 uppercase tracking-wider">Storage</div>
-                <div className="text-xs font-bold text-slate-200 mt-0.5">{p.limits.storage}</div>
+                <div className="text-[10px] text-paper-3 uppercase tracking-wider">Storage</div>
+                <div className="text-xs font-bold text-paper-2 mt-0.5">{p.limits.storage}</div>
               </div>
             </div>
 
             <ul className="flex-1 space-y-2.5 mb-5">
               {p.features.map((f, i) => (
-                <li key={i} className="flex items-start gap-2 text-xs text-slate-300">
+                <li key={i} className="flex items-start gap-2 text-xs text-paper-2">
                   <Check className={`size-3.5 shrink-0 mt-0.5 ${TONE_TEXT[p.tone]}`} />
                   <span>{f}</span>
                 </li>

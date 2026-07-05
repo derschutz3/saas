@@ -20,14 +20,14 @@ const DropdownMenuSubTrigger = React.forwardRef<
   <DropdownMenuPrimitive.SubTrigger
     ref={ref}
     className={cn(
-      'focus-ring flex cursor-default select-none items-center rounded-lg px-2 py-1.5 text-sm outline-none data-[state=open]:bg-slate-900',
+      'focus-ring flex cursor-default select-none items-center rounded-lg px-2 py-1.5 text-sm outline-none data-[state=open]:bg-bg-2',
       inset && 'pl-8',
       className,
     )}
     {...props}
   >
     {children}
-    <ChevronRight className="ml-auto size-4 text-slate-400" />
+    <ChevronRight className="ml-auto size-4 text-paper-3" />
   </DropdownMenuPrimitive.SubTrigger>
 ))
 DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubTrigger.displayName
@@ -39,7 +39,7 @@ const DropdownMenuSubContent = React.forwardRef<
   <DropdownMenuPrimitive.SubContent
     ref={ref}
     className={cn(
-      'z-50 min-w-[8rem] overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-1 text-slate-100 shadow-raise',
+      'z-50 min-w-[8rem] overflow-hidden rounded-xl border border-line bg-bg-3 p-1 text-paper shadow-raise',
       className,
     )}
     {...props}
@@ -56,7 +56,7 @@ const DropdownMenuContent = React.forwardRef<
       ref={ref}
       sideOffset={sideOffset}
       className={cn(
-        'z-50 min-w-[12rem] overflow-hidden rounded-xl border border-slate-800 bg-slate-950 p-1 text-slate-100 shadow-raise',
+        'z-50 min-w-[12rem] overflow-hidden rounded-xl border border-line bg-bg-3 p-1 text-paper shadow-raise',
         className,
       )}
       {...props}
@@ -73,7 +73,7 @@ const DropdownMenuItem = React.forwardRef<
     ref={ref}
     className={cn(
       'focus-ring relative flex cursor-default select-none items-center rounded-lg px-2 py-1.5 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-      'data-[highlighted]:bg-slate-900 data-[highlighted]:text-slate-50',
+      'data-[highlighted]:bg-bg-2 data-[highlighted]:text-paper',
       inset && 'pl-8',
       className,
     )}
@@ -90,7 +90,7 @@ const DropdownMenuCheckboxItem = React.forwardRef<
     ref={ref}
     className={cn(
       'focus-ring relative flex cursor-default select-none items-center rounded-lg py-1.5 pl-8 pr-2 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-      'data-[highlighted]:bg-slate-900 data-[highlighted]:text-slate-50',
+      'data-[highlighted]:bg-bg-2 data-[highlighted]:text-paper',
       className,
     )}
     checked={checked}
@@ -114,7 +114,7 @@ const DropdownMenuRadioItem = React.forwardRef<
     ref={ref}
     className={cn(
       'focus-ring relative flex cursor-default select-none items-center rounded-lg py-1.5 pl-8 pr-2 text-sm outline-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50',
-      'data-[highlighted]:bg-slate-900 data-[highlighted]:text-slate-50',
+      'data-[highlighted]:bg-bg-2 data-[highlighted]:text-paper',
       className,
     )}
     {...props}
@@ -135,7 +135,7 @@ const DropdownMenuLabel = React.forwardRef<
 >(({ className, inset, ...props }, ref) => (
   <DropdownMenuPrimitive.Label
     ref={ref}
-    className={cn('px-2 py-1.5 text-xs font-semibold text-slate-300', inset && 'pl-8', className)}
+    className={cn('px-2 py-1.5 text-xs font-semibold text-paper-2', inset && 'pl-8', className)}
     {...props}
   />
 ))
@@ -145,12 +145,12 @@ const DropdownMenuSeparator = React.forwardRef<
   React.ElementRef<typeof DropdownMenuPrimitive.Separator>,
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
 >(({ className, ...props }, ref) => (
-  <DropdownMenuPrimitive.Separator ref={ref} className={cn('-mx-1 my-1 h-px bg-slate-800', className)} {...props} />
+  <DropdownMenuPrimitive.Separator ref={ref} className={cn('-mx-1 my-1 h-px bg-bg-2', className)} {...props} />
 ))
 DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName
 
 const DropdownMenuShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
-  return <span className={cn('ml-auto text-xs tracking-widest text-slate-500', className)} {...props} />
+  return <span className={cn('ml-auto text-xs tracking-widest text-paper-3', className)} {...props} />
 }
 
 export {

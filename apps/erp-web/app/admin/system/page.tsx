@@ -17,7 +17,7 @@ type Service = {
 }
 
 const INITIAL_SERVICES: Service[] = [
-  { id: 'api', name: 'API Principal', desc: 'api.erpuniversal.com', status: 'ok', latency: 84, uptime: '99.99%', region: 'us-east-1', icon: Server },
+  { id: 'api', name: 'API Principal', desc: 'api.garciat.com', status: 'ok', latency: 84, uptime: '99.99%', region: 'us-east-1', icon: Server },
   { id: 'db-primary', name: 'PostgreSQL (primary)', desc: 'RDS Multi-AZ', status: 'ok', latency: 12, uptime: '99.98%', region: 'us-east-1', icon: Database },
   { id: 'db-replica', name: 'PostgreSQL (replica)', desc: 'Read replica', status: 'ok', latency: 18, uptime: '99.97%', region: 'us-west-2', icon: Database },
   { id: 'redis', name: 'Redis cache', desc: 'Cluster de 3 nós', status: 'ok', latency: 3, uptime: '99.99%', region: 'us-east-1', icon: HardDrive },
@@ -88,7 +88,7 @@ export default function SystemPage() {
           <p className="text-sm text-paper-2 mt-1">Saúde dos serviços, recursos e logs em tempo real</p>
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs text-slate-500 font-mono">Última verificação: {lastCheck}</span>
+          <span className="text-xs text-paper-3 font-mono">Última verificação: {lastCheck}</span>
           <button onClick={check} className="btn-ghost h-9 gap-2 text-xs">
             <RefreshCw className="size-3.5" />
             Atualizar
@@ -103,13 +103,13 @@ export default function SystemPage() {
       </div>
 
       <div className="panel-solid p-5">
-        <h2 className="text-sm font-semibold text-slate-100 mb-4">Serviços</h2>
+        <h2 className="text-sm font-semibold text-paper mb-4">Serviços</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           {services.map((s) => {
             const Icon = STATUS_ICON[s.status]
             const tone = STATUS_TONE[s.status]
             return (
-              <div key={s.id} className="rounded-2xl border border-slate-800/60 bg-slate-950/40 p-4">
+              <div key={s.id} className="rounded-2xl border border-line/60 bg-bg-3/40 p-4">
                 <div className="flex items-start justify-between mb-2">
                   <div className="flex items-center gap-2.5">
                     <div
@@ -119,8 +119,8 @@ export default function SystemPage() {
                       <s.icon className="size-4" style={{ color: tone.color }} />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-slate-100">{s.name}</div>
-                      <div className="text-[10px] text-slate-500 font-mono">{s.desc}</div>
+                      <div className="text-xs font-semibold text-paper">{s.name}</div>
+                      <div className="text-[10px] text-paper-3 font-mono">{s.desc}</div>
                     </div>
                   </div>
                   <div className={`flex items-center gap-1 px-2 py-0.5 rounded-md ${tone.bg}`}>
@@ -130,16 +130,16 @@ export default function SystemPage() {
                 </div>
                 <div className="grid grid-cols-3 gap-2 mt-3 text-center">
                   <div>
-                    <div className="text-[9px] text-slate-500 uppercase tracking-wider">Latência</div>
-                    <div className="text-xs font-bold text-slate-200 tabular-nums">{s.latency}ms</div>
+                    <div className="text-[9px] text-paper-3 uppercase tracking-wider">Latência</div>
+                    <div className="text-xs font-bold text-paper-2 tabular-nums">{s.latency}ms</div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-slate-500 uppercase tracking-wider">Uptime</div>
-                    <div className="text-xs font-bold text-slate-200 tabular-nums">{s.uptime}</div>
+                    <div className="text-[9px] text-paper-3 uppercase tracking-wider">Uptime</div>
+                    <div className="text-xs font-bold text-paper-2 tabular-nums">{s.uptime}</div>
                   </div>
                   <div>
-                    <div className="text-[9px] text-slate-500 uppercase tracking-wider">Região</div>
-                    <div className="text-xs font-bold text-slate-200 font-mono">{s.region}</div>
+                    <div className="text-[9px] text-paper-3 uppercase tracking-wider">Região</div>
+                    <div className="text-xs font-bold text-paper-2 font-mono">{s.region}</div>
                   </div>
                 </div>
               </div>
@@ -150,7 +150,7 @@ export default function SystemPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="panel-solid p-5">
-          <h2 className="text-sm font-semibold text-slate-100 mb-4">Recursos do cluster</h2>
+          <h2 className="text-sm font-semibold text-paper mb-4">Recursos do cluster</h2>
           <div className="space-y-4">
             {RESOURCES.map((r) => {
               const color = {
@@ -161,10 +161,10 @@ export default function SystemPage() {
               return (
                 <div key={r.label}>
                   <div className="flex items-center justify-between mb-1.5 text-xs">
-                    <span className="text-slate-300">{r.label}</span>
-                    <span className="font-mono text-slate-400 tabular-nums">{r.used}%</span>
+                    <span className="text-paper-2">{r.label}</span>
+                    <span className="font-mono text-paper-3 tabular-nums">{r.used}%</span>
                   </div>
-                  <div className="h-2 rounded-full bg-slate-800/60 overflow-hidden">
+                  <div className="h-2 rounded-full bg-bg-2/60 overflow-hidden">
                     <div
                       className="h-full rounded-full transition-all"
                       style={{ width: `${r.used}%`, background: color }}
@@ -177,13 +177,13 @@ export default function SystemPage() {
         </div>
 
         <div className="panel-solid p-5">
-          <h2 className="text-sm font-semibold text-slate-100 mb-4">Logs recentes</h2>
+          <h2 className="text-sm font-semibold text-paper mb-4">Logs recentes</h2>
           <div className="space-y-1 font-mono text-[11px] max-h-[280px] overflow-y-auto">
             {LOG_LINES.map((l, i) => (
               <div key={i} className="flex items-start gap-2 py-1">
-                <span className="text-slate-600 shrink-0">{l.ts}</span>
+                <span className="text-paper-3 shrink-0">{l.ts}</span>
                 <span className={`uppercase shrink-0 font-bold ${LEVEL_TONE[l.level as 'info'|'warn'|'error']}`}>{l.level}</span>
-                <span className="text-slate-300">{l.text}</span>
+                <span className="text-paper-2">{l.text}</span>
               </div>
             ))}
           </div>
@@ -208,8 +208,8 @@ function SummaryCard({ label, value, tone }: { label: string; value: number; ton
         <span className="text-lg font-black tabular-nums" style={{ color }}>{value}</span>
       </div>
       <div>
-        <div className="text-[10px] text-slate-500 uppercase tracking-wider">{label}</div>
-        <div className="text-xs text-slate-400">serviços</div>
+        <div className="text-[10px] text-paper-3 uppercase tracking-wider">{label}</div>
+        <div className="text-xs text-paper-3">serviços</div>
       </div>
     </div>
   )

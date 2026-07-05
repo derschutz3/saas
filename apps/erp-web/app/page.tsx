@@ -40,7 +40,7 @@ const MASTHEAD = {
 const HERO = {
   kicker: 'A operação que sua empresa merece',
   title: ['Um console', 'para o seu', 'caixa, estoque', 'e fiscal.'],
-  body: 'ERP Universal substitui dashboards ruidosos por um único console que só te chama quando importa. PDV, fiscal, estoque, marketplace, clientes e relatórios — sem ruído, sem promessas vazias.',
+  body: 'Garciat substitui dashboards ruidosos por um único console que só te chama quando importa. PDV, fiscal, estoque, marketplace, clientes e relatórios — sem ruído, sem promessas vazias.',
 }
 
 const STATS_3UP = [
@@ -429,7 +429,7 @@ export default function LandingPage() {
               <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-paper-3">Filed from us-east-1 · 03:14 UTC</div>
             </motion.div>
             <motion.h2 variants={fadeUp} className="md:col-span-9 serif-h2 text-4xl md:text-6xl text-paper">
-              ERP Universal, <span className="italic-accent text-accent">num relance.</span>
+              Garciat, <span className="italic-accent text-accent">num relance.</span>
             </motion.h2>
           </motion.div>
 
@@ -521,7 +521,7 @@ export default function LandingPage() {
             </motion.div>
             <motion.div variants={fadeUp} className="md:col-span-7 md:pt-4">
               <p className="text-paper-2 text-lg leading-relaxed mb-10">
-                41 operações rodaram o ERP Universal por 90 dias. Saíram de 217 alertas por semana para 2. Nenhuma pediu pra voltar.
+                41 operações rodaram o Garciat por 90 dias. Saíram de 217 alertas por semana para 2. Nenhuma pediu pra voltar.
               </p>
               <div className="grid grid-cols-3 gap-px bg-line border border-line">
                 {[
@@ -611,7 +611,7 @@ export default function LandingPage() {
           <div className="hidden md:grid grid-cols-12 gap-4 px-2 py-3 border-b border-line">
             <div className="col-span-1 font-mono text-[10px] tracking-widest uppercase text-paper-3">Cat.</div>
             <div className="col-span-11 grid grid-cols-2 gap-4">
-              <div className="font-mono text-[10px] tracking-widest uppercase text-accent">ERP Universal</div>
+              <div className="font-mono text-[10px] tracking-widest uppercase text-accent">Garciat</div>
               <div className="font-mono text-[10px] tracking-widest uppercase text-paper-3">Legado</div>
             </div>
           </div>
@@ -921,7 +921,7 @@ export default function LandingPage() {
             <span className="italic-accent text-accent">O console</span> mais quieto<br />da sua operação.
           </h2>
           <p className="mt-8 text-paper-2 text-lg max-w-xl mx-auto">
-            41 operações rodaram o ERP Universal por 90 dias. Nenhuma pediu para voltar.
+            41 operações rodaram o Garciat por 90 dias. Nenhuma pediu para voltar.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link href="/login" className="btn-primary">
@@ -984,7 +984,7 @@ export default function LandingPage() {
           </div>
           <div className="border-t border-line pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
             <div className="font-mono text-[10px] tracking-widest uppercase text-paper-3">
-              © {new Date().getFullYear()} ERP Universal · Filed from us-east-1
+              © {new Date().getFullYear()} Garciat · Filed from us-east-1
             </div>
             <div className="flex items-center gap-6 text-[10px] font-mono tracking-widest uppercase text-paper-3">
               <span>Construído com rigor no Brasil</span>

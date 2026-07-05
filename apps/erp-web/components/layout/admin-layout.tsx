@@ -123,7 +123,7 @@ export function AdminLayout({ children }: { children: React.ReactNode }) {
                 Painel <span className="italic-accent">Master</span>
               </div>
               <div className="truncate font-mono text-[10px] tracking-[0.2em] uppercase text-ink-3 mt-0.5">
-                ERP Universal · Admin
+                Garciat · Admin
               </div>
             </div>
           )}

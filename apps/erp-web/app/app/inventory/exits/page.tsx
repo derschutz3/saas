@@ -197,21 +197,21 @@ export default function InventoryExitPage() {
     }, 0)
   }, [validLines])
   const totalMarginPct = totalRevenueCents > 0 ? ((totalRevenueCents - totalCostCents) / totalRevenueCents) * 100 : 0
-  const marginColor = totalMarginPct > 0 ? 'text-emerald-400' : totalMarginPct < 0 ? 'text-rose-400' : 'text-slate-500'
+  const marginColor = totalMarginPct > 0 ? 'text-emerald-400' : totalMarginPct < 0 ? 'text-rose-400' : 'text-paper-3'
 
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10 lg:py-12">
-      <button onClick={() => router.push('/app/inventory')} className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-500 transition hover:text-accent">
+      <button onClick={() => router.push('/app/inventory')} className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-paper-3 transition hover:text-accent">
         <ArrowLeft className="h-3 w-3" /> § Voltar para Estoque
       </button>
 
       <header className="mb-10">
-        <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+        <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper-3">
           <TrendingDown className="h-3 w-3" /> § Saída · Avulsa sem PDV
         </div>
-        <h1 className="serif-h1 text-4xl text-slate-100 md:text-5xl">Registrar saída avulsa</h1>
-        <p className="mt-3 max-w-2xl text-sm text-slate-400">
-          Para clientes que <strong className="text-slate-300">não usam PDV</strong>, registre manualmente uma ou mais saídas
+        <h1 className="serif-h1 text-4xl text-paper md:text-5xl">Registrar saída avulsa</h1>
+        <p className="mt-3 max-w-2xl text-sm text-paper-3">
+          Para clientes que <strong className="text-paper-2">não usam PDV</strong>, registre manualmente uma ou mais saídas
           de estoque numa única operação. Cada linha vira um movimento atômico (SALE ou ADJUSTMENT) com CMV e preço venda congelados.
         </p>
       </header>
@@ -238,7 +238,7 @@ export default function InventoryExitPage() {
                   </span>
                 )}
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-paper-3">
                 Tipo <code className="font-mono">{reasonDef?.affectsSales ? 'SALE' : 'ADJUSTMENT'}</code>
                 {' · '}{totalItems} unidades baixadas
               </p>
@@ -252,9 +252,9 @@ export default function InventoryExitPage() {
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* 1) Motivo */}
-        <section className="relative surface-ink rounded-lg border border-slate-800 p-6">
+        <section className="relative surface-ink rounded-lg border border-line p-6">
           <div className="card-top-line" />
-          <h2 className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+          <h2 className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-paper-3">
             <ShieldAlert className="h-3 w-3" /> § 01 · Motivo
           </h2>
           <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
@@ -267,8 +267,8 @@ export default function InventoryExitPage() {
                   onClick={() => setReason(r.value)}
                   className={`rounded border p-3 text-left transition ${
                     active
-                      ? 'border-accent bg-accent/10 text-slate-100'
-                      : 'border-slate-800 bg-slate-900/40 text-slate-300 hover:border-slate-600'
+                      ? 'border-accent bg-accent/10 text-paper'
+                      : 'border-line bg-bg-2 text-paper-2 hover:border-line'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -277,7 +277,7 @@ export default function InventoryExitPage() {
                       <span className="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[9px] font-mono uppercase tracking-wider text-emerald-300">venda</span>
                     )}
                   </div>
-                  <p className="mt-1 text-[10px] leading-relaxed text-slate-500">{r.description}</p>
+                  <p className="mt-1 text-[10px] leading-relaxed text-paper-3">{r.description}</p>
                 </button>
               )
             })}
@@ -285,10 +285,10 @@ export default function InventoryExitPage() {
         </section>
 
         {/* 2) Linhas de produtos */}
-        <section className="relative surface-ink rounded-lg border border-slate-800 p-6">
+        <section className="relative surface-ink rounded-lg border border-line p-6">
           <div className="card-top-line" />
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+            <h2 className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-paper-3">
               <ListChecks className="h-3 w-3" /> § 02 · Produtos ({validLines.length}/{lines.length})
             </h2>
             <button
@@ -326,39 +326,39 @@ export default function InventoryExitPage() {
 
           {/* Resumo agregado */}
           <div className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-4">
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Linhas válidas</div>
-              <div className="mt-1 font-mono text-xl tabular-nums text-slate-200">{validLines.length}</div>
+            <div className="rounded border border-line bg-bg-2 p-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Linhas válidas</div>
+              <div className="mt-1 font-mono text-xl tabular-nums text-paper-2">{validLines.length}</div>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Unidades totais</div>
-              <div className="mt-1 font-mono text-xl tabular-nums text-slate-200">{totalItems}</div>
+            <div className="rounded border border-line bg-bg-2 p-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Unidades totais</div>
+              <div className="mt-1 font-mono text-xl tabular-nums text-paper-2">{totalItems}</div>
             </div>
             {reasonDef?.requiresPrice && (
-              <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Receita total</div>
+              <div className="rounded border border-line bg-bg-2 p-3">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Receita total</div>
                 <div className="mt-1 font-mono text-xl tabular-nums text-accent">
                   R$ {(totalRevenueCents / 100).toFixed(2)}
                 </div>
               </div>
             )}
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">CMV total</div>
+            <div className="rounded border border-line bg-bg-2 p-3">
+              <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">CMV total</div>
               <div className="mt-1 font-mono text-xl tabular-nums text-amber-300">
                 R$ {(totalCostCents / 100).toFixed(2)}
               </div>
             </div>
             {reasonDef?.requiresPrice && (
-              <div className="rounded border border-slate-800 bg-slate-900/40 p-3 md:col-span-4">
+              <div className="rounded border border-line bg-bg-2 p-3 md:col-span-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Margem agregada</div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Margem agregada</div>
                     <div className={`mt-1 font-mono text-xl tabular-nums ${marginColor}`}>
                       {totalMarginPct.toFixed(1)}%
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Lucro bruto</div>
+                    <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Lucro bruto</div>
                     <div className={`mt-1 font-mono text-xl tabular-nums ${marginColor}`}>
                       R$ {((totalRevenueCents - totalCostCents) / 100).toFixed(2)}
                     </div>
@@ -370,9 +370,9 @@ export default function InventoryExitPage() {
         </section>
 
         {/* 3) Observações globais */}
-        <section className="relative surface-ink rounded-lg border border-slate-800 p-6">
+        <section className="relative surface-ink rounded-lg border border-line p-6">
           <div className="card-top-line" />
-          <h2 className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+          <h2 className="mb-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-paper-3">
             <FileText className="h-3 w-3" /> § 03 · Observações globais
           </h2>
           <textarea
@@ -380,7 +380,7 @@ export default function InventoryExitPage() {
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
             placeholder="Notas aplicadas a todas as linhas (ex: NF de referência, turno, operador)"
-            className="w-full rounded border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-200 outline-none transition focus:border-accent"
+            className="w-full rounded border border-line bg-bg-3 px-3 py-2 text-sm text-paper-2 outline-none transition focus:border-accent"
           />
         </section>
 
@@ -427,20 +427,20 @@ function LineRow({
     : 0
   const lineRevenue = unitPriceCents * line.quantity
   const lineMargin = unitPriceCents > 0 ? ((unitPriceCents - unitCostCents) / unitPriceCents) * 100 : 0
-  const marginColor = lineMargin > 0 ? 'text-emerald-400' : lineMargin < 0 ? 'text-rose-400' : 'text-slate-500'
+  const marginColor = lineMargin > 0 ? 'text-emerald-400' : lineMargin < 0 ? 'text-rose-400' : 'text-paper-3'
 
   return (
-    <div className="rounded border border-slate-800 bg-slate-900/30 p-3">
+    <div className="rounded border border-line bg-bg-2 p-3">
       <div className="mb-2 flex items-center gap-2">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-slate-700 bg-slate-950 font-mono text-[10px] tabular-nums text-slate-400">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full border border-line bg-bg-3 font-mono text-[10px] tabular-nums text-paper-3">
           {index + 1}
         </span>
-        <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Linha {index + 1}</span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Linha {index + 1}</span>
         {canRemove && (
           <button
             type="button"
             onClick={onRemove}
-            className="ml-auto rounded p-1 text-slate-500 transition hover:bg-rose-500/10 hover:text-rose-400"
+            className="ml-auto rounded p-1 text-paper-3 transition hover:bg-rose-500/10 hover:text-rose-400"
             title="Remover linha"
           >
             <Trash2 className="h-3.5 w-3.5" />
@@ -455,46 +455,46 @@ function LineRow({
             <div className="relative">
               <div className="flex gap-1">
                 <div className="relative flex-1">
-                  <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+                  <Search className="absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-paper-3" />
                   <input
                     type="text"
                     value={isSearching ? searchQuery : ''}
                     onChange={(e) => onSearchChange(e.target.value)}
                     placeholder="Buscar SKU ou nome…"
-                    className="w-full rounded border border-slate-700 bg-slate-950 pl-8 pr-2 py-1.5 text-xs text-slate-200 outline-none transition focus:border-accent"
+                    className="w-full rounded border border-line bg-bg-3 pl-8 pr-2 py-1.5 text-xs text-paper-2 outline-none transition focus:border-accent"
                   />
                 </div>
               </div>
               {isSearching && searchResults.length > 0 && (
-                <ul className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded border border-slate-700 bg-slate-900 shadow-xl">
+                <ul className="absolute z-10 mt-1 max-h-60 w-full overflow-y-auto rounded border border-line bg-bg-2 shadow-xl">
                   {searchResults.map((p) => (
                     <li key={p.id}>
                       <button
                         type="button"
                         onClick={() => onPickProduct(p)}
-                        className="flex w-full items-center justify-between border-b border-slate-800/60 px-3 py-2 text-left text-xs hover:bg-slate-800"
+                        className="flex w-full items-center justify-between border-b border-line/60 px-3 py-2 text-left text-xs hover:bg-bg-2"
                       >
                         <span className="font-mono text-accent">{p.sku}</span>
-                        <span className="flex-1 px-2 text-slate-300">{p.name}</span>
-                        <span className="text-slate-500">CMV R$ {((p.averageCostCents ?? 0) / 100).toFixed(2)}</span>
+                        <span className="flex-1 px-2 text-paper-2">{p.name}</span>
+                        <span className="text-paper-3">CMV R$ {((p.averageCostCents ?? 0) / 100).toFixed(2)}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
               )}
               {isSearching && searching && (
-                <p className="absolute z-10 mt-1 w-full rounded border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-400">
+                <p className="absolute z-10 mt-1 w-full rounded border border-line bg-bg-2 px-3 py-2 text-xs text-paper-3">
                   <Loader2 className="mr-1 inline h-3 w-3 animate-spin" /> Buscando…
                 </p>
               )}
             </div>
           ) : (
-            <div className="flex items-center justify-between rounded border border-slate-700 bg-slate-900/60 px-2.5 py-1.5">
+            <div className="flex items-center justify-between rounded border border-line bg-bg-2/60 px-2.5 py-1.5">
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-semibold text-slate-100">{line.product.name}</p>
-                <p className="font-mono text-[10px] text-slate-500">SKU {line.product.sku}</p>
+                <p className="truncate text-xs font-semibold text-paper">{line.product.name}</p>
+                <p className="font-mono text-[10px] text-paper-3">SKU {line.product.sku}</p>
               </div>
-              <button type="button" onClick={() => onChange({ product: null })} className="ml-2 text-[10px] text-slate-500 hover:text-slate-300">
+              <button type="button" onClick={() => onChange({ product: null })} className="ml-2 text-[10px] text-paper-3 hover:text-paper-2">
                 Trocar
               </button>
             </div>
@@ -503,21 +503,21 @@ function LineRow({
 
         {/* Quantidade (2/12) */}
         <div className="col-span-4 md:col-span-2">
-          <label className="mb-0.5 block font-mono text-[10px] uppercase tracking-wider text-slate-500">Qtd</label>
+          <label className="mb-0.5 block font-mono text-[10px] uppercase tracking-wider text-paper-3">Qtd</label>
           <input
             type="number"
             min={1}
             step={1}
             value={line.quantity}
             onChange={(e) => onChange({ quantity: Math.max(1, Math.round(Number(e.target.value))) })}
-            className="w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs font-mono tabular-nums text-slate-200 outline-none transition focus:border-accent"
+            className="w-full rounded border border-line bg-bg-3 px-2 py-1.5 text-xs font-mono tabular-nums text-paper-2 outline-none transition focus:border-accent"
           />
         </div>
 
         {/* Preço venda (2/12) */}
         <div className="col-span-4 md:col-span-2">
-          <label className={`mb-0.5 block font-mono text-[10px] uppercase tracking-wider ${requiresPrice ? 'text-rose-400' : 'text-slate-500'}`}>
-            Venda {requiresPrice ? '*' : <span className="text-slate-600">· ?</span>}
+          <label className={`mb-0.5 block font-mono text-[10px] uppercase tracking-wider ${requiresPrice ? 'text-rose-400' : 'text-paper-3'}`}>
+            Venda {requiresPrice ? '*' : <span className="text-paper-3">· ?</span>}
           </label>
           <input
             type="number"
@@ -526,14 +526,14 @@ function LineRow({
             value={line.unitPriceBRL}
             onChange={(e) => onChange({ unitPriceBRL: e.target.value })}
             placeholder="0,00"
-            className="w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs font-mono tabular-nums text-slate-200 outline-none transition focus:border-accent"
+            className="w-full rounded border border-line bg-bg-3 px-2 py-1.5 text-xs font-mono tabular-nums text-paper-2 outline-none transition focus:border-accent"
           />
         </div>
 
         {/* Custo unitário (3/12) */}
         <div className="col-span-4 md:col-span-3">
-          <label className="mb-0.5 block font-mono text-[10px] uppercase tracking-wider text-slate-500">
-            Custo <span className="text-slate-600">opcional</span>
+          <label className="mb-0.5 block font-mono text-[10px] uppercase tracking-wider text-paper-3">
+            Custo <span className="text-paper-3">opcional</span>
           </label>
           <input
             type="number"
@@ -542,14 +542,14 @@ function LineRow({
             value={line.unitCostBRL}
             onChange={(e) => onChange({ unitCostBRL: e.target.value })}
             placeholder={line.product ? `CMV ${((line.product.averageCostCents ?? 0) / 100).toFixed(2)}` : '0,00'}
-            className="w-full rounded border border-slate-700 bg-slate-950 px-2 py-1.5 text-xs font-mono tabular-nums text-slate-200 outline-none transition focus:border-accent"
+            className="w-full rounded border border-line bg-bg-3 px-2 py-1.5 text-xs font-mono tabular-nums text-paper-2 outline-none transition focus:border-accent"
           />
         </div>
       </div>
 
       {/* Linha de totais da linha */}
-      <div className="mt-2 flex items-center justify-between border-t border-slate-800/60 pt-2 font-mono text-[10px]">
-        <div className="flex gap-3 text-slate-500">
+      <div className="mt-2 flex items-center justify-between border-t border-line/60 pt-2 font-mono text-[10px]">
+        <div className="flex gap-3 text-paper-3">
           <span>CMV R$ {(unitCostCents / 100).toFixed(2)}</span>
           {requiresPrice && unitPriceCents > 0 && (
             <>

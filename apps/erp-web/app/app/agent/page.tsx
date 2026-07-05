@@ -31,23 +31,23 @@ async function fetchJson<T>(input: RequestInfo, init?: RequestInit): Promise<T> 
 const levelCopy: Record<StockLevel, { label: string; tone: string; chip: string }> = {
   OVERSTOCK: {
     label: 'Excesso de estoque',
-    tone: 'text-rose-300',
-    chip: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    tone: 'text-crimson',
+    chip: 'bg-crimson/15 text-crimson border-crimson/30',
   },
   HIGH: {
     label: 'Cobertura alta',
-    tone: 'text-amber-300',
-    chip: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+    tone: 'text-gold',
+    chip: 'bg-gold/15 text-gold border-gold/30',
   },
   OK: {
     label: 'Saudável',
-    tone: 'text-emerald-300',
-    chip: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+    tone: 'text-emerald',
+    chip: 'bg-emerald/15 text-emerald border-emerald/30',
   },
   LOW: {
     label: 'Estoque baixo',
-    tone: 'text-sky-300',
-    chip: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+    tone: 'text-accent',
+    chip: 'bg-accent/15 text-accent border-accent/30',
   },
 }
 
@@ -107,8 +107,8 @@ export default function AgentInsightsPage() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <div className="text-base font-bold text-slate-100">Agente de IA — Estoque Inteligente</div>
-          <div className="text-xs text-slate-500 mt-1">
+          <div className="text-base font-bold text-paper">Agente de IA — Estoque Inteligente</div>
+          <div className="text-xs text-paper-3 mt-1">
             Detecta produtos comprados, vendidos e parados no estoque. Alerta quando um cliente quer
             recomprar algo que ainda tem cobertura alta do mês anterior.
           </div>
@@ -123,7 +123,7 @@ export default function AgentInsightsPage() {
       </div>
 
       {seedResult && (
-        <div className="rounded-lg border border-slate-800 bg-slate-900/40 px-4 py-2.5 text-xs text-slate-300">
+        <div className="rounded-lg border border-line bg-bg-2 px-4 py-2.5 text-xs text-paper-2">
           {seedResult}
         </div>
       )}
@@ -133,7 +133,7 @@ export default function AgentInsightsPage() {
         <div className="card-top-line" />
         <div className="grid gap-3 sm:grid-cols-3">
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">Loja</span>
+            <span className="text-[10px] font-bold uppercase tracking-wider text-paper-3">Loja</span>
             <input
               className="input-base h-9 px-3 text-xs"
               value={branchId}
@@ -141,7 +141,7 @@ export default function AgentInsightsPage() {
             />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-paper-3">
               Janela (dias)
             </span>
             <input
@@ -154,7 +154,7 @@ export default function AgentInsightsPage() {
             />
           </label>
           <label className="flex flex-col gap-1.5">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-600">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-paper-3">
               Limite de cobertura ({Math.round(threshold * 100)}%)
             </span>
             <input
@@ -180,38 +180,38 @@ export default function AgentInsightsPage() {
       <div className="card overflow-hidden">
         <div className="card-top-line" />
         <div className="p-4 flex items-center justify-between">
-          <div className="text-sm font-bold text-slate-200">Produtos analisados</div>
+          <div className="text-sm font-bold text-paper-2">Produtos analisados</div>
           {data && (
-            <div className="text-[10px] text-slate-600">
+            <div className="text-[10px] text-paper-3">
               atualizado {new Date(data.meta.generatedAt).toLocaleTimeString('pt-BR')}
             </div>
           )}
         </div>
-        {isLoading && <div className="px-4 pb-4 text-xs text-slate-500">carregando…</div>}
+        {isLoading && <div className="px-4 pb-4 text-xs text-paper-3">carregando…</div>}
         {error && (
-          <div className="px-4 pb-4 text-xs text-rose-400">
+          <div className="px-4 pb-4 text-xs text-crimson">
             erro: {error.message}
           </div>
         )}
         <table className="w-full">
           <thead>
-            <tr className="border-b border-slate-800/40">
-              <th className="text-left text-[10px] font-bold uppercase tracking-wider text-slate-600 px-4 pb-2">
+            <tr className="border-b border-line/40">
+              <th className="text-left text-[10px] font-bold uppercase tracking-wider text-paper-3 px-4 pb-2">
                 Produto
               </th>
-              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-slate-600 px-2 pb-2">
+              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-paper-3 px-2 pb-2">
                 Comprado
               </th>
-              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-slate-600 px-2 pb-2">
+              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-paper-3 px-2 pb-2">
                 Vendido
               </th>
-              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-slate-600 px-2 pb-2">
+              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-paper-3 px-2 pb-2">
                 Em estoque
               </th>
-              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-slate-600 px-2 pb-2">
+              <th className="text-right text-[10px] font-bold uppercase tracking-wider text-paper-3 px-2 pb-2">
                 Cobertura
               </th>
-              <th className="text-left text-[10px] font-bold uppercase tracking-wider text-slate-600 px-4 pb-2">
+              <th className="text-left text-[10px] font-bold uppercase tracking-wider text-paper-3 px-4 pb-2">
                 Status
               </th>
             </tr>
@@ -219,7 +219,7 @@ export default function AgentInsightsPage() {
           <tbody>
             {items.length === 0 && !isLoading && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-xs text-slate-500">
+                <td colSpan={6} className="px-4 py-8 text-center text-xs text-paper-3">
                   Nenhum produto. Clique em <b>Popular dados demo</b> para criar o cenário do Bar do Zé.
                 </td>
               </tr>
@@ -227,21 +227,21 @@ export default function AgentInsightsPage() {
             {items.map((it) => {
               const c = levelCopy[it.level]
               return (
-                <tr key={it.productId} className="border-b border-slate-800/20 last:border-0 hover:bg-slate-800/20">
+                <tr key={it.productId} className="border-b border-line/20 last:border-0 hover:bg-bg-2">
                   <td className="px-4 py-3">
-                    <div className="text-xs font-semibold text-slate-200">{it.productName}</div>
-                    <div className="text-[10px] text-slate-600 mt-0.5">{it.insight}</div>
+                    <div className="text-xs font-semibold text-paper-2">{it.productName}</div>
+                    <div className="text-[10px] text-paper-3 mt-0.5">{it.insight}</div>
                   </td>
-                  <td className="text-right text-xs font-semibold text-slate-300 tabular-nums px-2">
+                  <td className="text-right text-xs font-semibold text-paper-2 tabular-nums px-2">
                     {fmt(it.purchasedBase)}
                   </td>
-                  <td className="text-right text-xs font-semibold text-slate-300 tabular-nums px-2">
+                  <td className="text-right text-xs font-semibold text-paper-2 tabular-nums px-2">
                     {fmt(it.soldBase)}
                   </td>
                   <td className="text-right text-xs font-bold tabular-nums px-2">
                     <span className={c.tone}>{fmt(it.onHandBase)}</span>
                   </td>
-                  <td className="text-right text-xs font-bold tabular-nums px-2 text-slate-300">
+                  <td className="text-right text-xs font-bold tabular-nums px-2 text-paper-2">
                     {pct(it.coveragePct)}
                   </td>
                   <td className="px-4 py-3">
@@ -261,9 +261,9 @@ export default function AgentInsightsPage() {
 
 function KpiCard({ label, value, tone }: { label: string; value: number; tone: 'rose' | 'amber' | 'emerald' }) {
   const toneClass = {
-    rose: 'text-rose-300 bg-rose-500/10 border-rose-500/20',
-    amber: 'text-amber-300 bg-amber-500/10 border-amber-500/20',
-    emerald: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20',
+    rose: 'text-crimson bg-crimson/10 border-crimson/20',
+    amber: 'text-gold bg-gold/10 border-gold/20',
+    emerald: 'text-emerald bg-emerald/10 border-emerald/20',
   }[tone]
   return (
     <div className={`rounded-xl border px-4 py-3 ${toneClass}`}>

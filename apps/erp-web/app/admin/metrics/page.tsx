@@ -29,7 +29,7 @@ export default function MetricsPage() {
           <p className="text-sm text-paper-2 mt-1">Performance consolidada de toda a plataforma</p>
         </div>
         <div className="flex items-center gap-2">
-          <select className="h-9 px-3 rounded-xl bg-slate-950/60 border border-slate-800/60 text-xs text-slate-200 focus:border-blue-500/50 focus:outline-none">
+          <select className="h-9 px-3 rounded-xl bg-bg-3/60 border border-line/60 text-xs text-paper-2 focus:border-blue-500/50 focus:outline-none">
             <option>Últimos 12 meses</option>
             <option>Últimos 30 dias</option>
             <option>Últimos 7 dias</option>
@@ -46,22 +46,22 @@ export default function MetricsPage() {
       <div className="grid gap-5 lg:grid-cols-2">
         <div className="panel-solid p-5">
           <div className="mb-4">
-            <h2 className="text-sm font-semibold text-slate-100">Top tenants por MRR</h2>
-            <p className="text-xs text-slate-500 mt-0.5">5 maiores clientes do mês</p>
+            <h2 className="text-sm font-semibold text-paper">Top tenants por MRR</h2>
+            <p className="text-xs text-paper-3 mt-0.5">5 maiores clientes do mês</p>
           </div>
           <div className="space-y-2.5">
             {TOP_TENANTS.map((t, i) => (
               <div key={t.name} className="flex items-center gap-3">
-                <div className="flex size-7 items-center justify-center rounded-lg bg-slate-800/60 text-[10px] font-bold text-slate-300">
+                <div className="flex size-7 items-center justify-center rounded-lg bg-bg-2/60 text-[10px] font-bold text-paper-2">
                   {i + 1}
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-medium text-slate-200">{t.name}</span>
-                    <span className="text-xs font-bold text-slate-100 tabular-nums">R$ {t.mrr.toLocaleString('pt-BR')}</span>
+                    <span className="text-xs font-medium text-paper-2">{t.name}</span>
+                    <span className="text-xs font-bold text-paper tabular-nums">R$ {t.mrr.toLocaleString('pt-BR')}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="flex-1 h-1.5 rounded-full bg-slate-800/60 overflow-hidden">
+                    <div className="flex-1 h-1.5 rounded-full bg-bg-2/60 overflow-hidden">
                       <div
                         className="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"
                         style={{ width: `${(t.mrr / 4990) * 100}%` }}
@@ -77,8 +77,8 @@ export default function MetricsPage() {
 
         <div className="panel-solid p-5">
           <div className="mb-4">
-            <h2 className="text-sm font-semibold text-slate-100">Funil de conversão</h2>
-            <p className="text-xs text-slate-500 mt-0.5">Visitante → Trial → Pago</p>
+            <h2 className="text-sm font-semibold text-paper">Funil de conversão</h2>
+            <p className="text-xs text-paper-3 mt-0.5">Visitante → Trial → Pago</p>
           </div>
           <div className="space-y-3">
             <FunnelStep label="Visitantes" value={24820} pct={100} color="hsl(217 91% 67%)" />
@@ -124,8 +124,8 @@ const ChartCard = memo(function ChartCard({ series }: { series: Series }) {
     <div className="panel-solid p-5">
       <div className="flex items-start justify-between mb-3">
         <div>
-          <h2 className="text-sm font-semibold text-slate-100">{series.label}</h2>
-          <p className="text-2xl font-black text-slate-100 tabular-nums mt-1">
+          <h2 className="text-sm font-semibold text-paper">{series.label}</h2>
+          <p className="text-2xl font-black text-paper tabular-nums mt-1">
             {typeof current === 'number' ? current.toLocaleString('pt-BR') : current}
           </p>
         </div>
@@ -162,13 +162,13 @@ function FunnelStep({ label, value, pct, color }: { label: string; value: number
   return (
     <div>
       <div className="flex items-center justify-between mb-1.5 text-xs">
-        <span className="text-slate-300">{label}</span>
+        <span className="text-paper-2">{label}</span>
         <div className="flex items-center gap-3">
-          <span className="font-mono text-slate-500 tabular-nums">{pct.toFixed(2)}%</span>
-          <span className="font-bold text-slate-100 tabular-nums">{value.toLocaleString('pt-BR')}</span>
+          <span className="font-mono text-paper-3 tabular-nums">{pct.toFixed(2)}%</span>
+          <span className="font-bold text-paper tabular-nums">{value.toLocaleString('pt-BR')}</span>
         </div>
       </div>
-      <div className="h-2 rounded-full bg-slate-800/60 overflow-hidden">
+      <div className="h-2 rounded-full bg-bg-2/60 overflow-hidden">
         <div
           className="h-full rounded-full transition-all"
           style={{ width: `${Math.max(pct * 4, 4)}%`, background: color }}

@@ -21,8 +21,8 @@ const SECTIONS: Section[] = [
 
 export default function SettingsPage() {
   const [active, setActive] = useState<Section['id']>('general')
-  const [platformName, setPlatformName] = useState('ERP Universal')
-  const [supportEmail, setSupportEmail] = useState('suporte@erpuniversal.com')
+  const [platformName, setPlatformName] = useState('Garciat')
+  const [supportEmail, setSupportEmail] = useState('suporte@garciat.com')
   const [primaryColor, setPrimaryColor] = useState('#3b82f6')
 
   return (
@@ -49,7 +49,7 @@ export default function SettingsPage() {
                 className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors ${
                   active === s.id
                     ? 'bg-blue-500/10 text-blue-300'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/40'
+                    : 'text-paper-3 hover:text-paper-2 hover:bg-bg-2/40'
                 }`}
               >
                 <Icon className="size-3.5" />
@@ -62,7 +62,7 @@ export default function SettingsPage() {
         <div className="panel-solid p-5">
           {active === 'general' && (
             <div className="space-y-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">Geral</h2>
+              <h2 className="text-sm font-semibold text-paper mb-3">Geral</h2>
               <Field label="Nome da plataforma">
                 <input
                   type="text"
@@ -85,7 +85,7 @@ export default function SettingsPage() {
                     type="color"
                     value={primaryColor}
                     onChange={(e) => setPrimaryColor(e.target.value)}
-                    className="size-10 rounded-lg border border-slate-800/60 bg-slate-950"
+                    className="size-10 rounded-lg border border-line/60 bg-bg-3"
                   />
                   <input
                     type="text"
@@ -114,7 +114,7 @@ export default function SettingsPage() {
 
           {active === 'auth' && (
             <div className="space-y-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">Autenticação</h2>
+              <h2 className="text-sm font-semibold text-paper mb-3">Autenticação</h2>
               <ToggleField label="Permitir login com e-mail e senha" defaultChecked />
               <ToggleField label="Permitir login com Google OAuth" defaultChecked />
               <ToggleField label="Permitir login com Microsoft" />
@@ -130,7 +130,7 @@ export default function SettingsPage() {
 
           {active === 'billing' && (
             <div className="space-y-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">Cobrança</h2>
+              <h2 className="text-sm font-semibold text-paper mb-3">Cobrança</h2>
               <Field label="Gateway de pagamento">
                 <select className="form-input">
                   <option>Stripe</option>
@@ -153,15 +153,15 @@ export default function SettingsPage() {
 
           {active === 'notifications' && (
             <div className="space-y-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">Notificações</h2>
+              <h2 className="text-sm font-semibold text-paper mb-3">Notificações</h2>
               <ToggleField label="Notificar admin sobre novo tenant" defaultChecked />
               <ToggleField label="Notificar sobre falhas de pagamento" defaultChecked />
               <ToggleField label="Notificar sobre uso elevado de recursos" />
               <ToggleField label="Relatório semanal por e-mail" defaultChecked />
               <Field label="E-mail remetente">
                 <div className="flex items-center gap-2">
-                  <Mail className="size-3.5 text-slate-500" />
-                  <input type="email" defaultValue="noreply@erpuniversal.com" className="form-input flex-1" />
+                  <Mail className="size-3.5 text-paper-3" />
+                  <input type="email" defaultValue="noreply@garciat.com" className="form-input flex-1" />
                 </div>
               </Field>
             </div>
@@ -169,7 +169,7 @@ export default function SettingsPage() {
 
           {active === 'security' && (
             <div className="space-y-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">Segurança</h2>
+              <h2 className="text-sm font-semibold text-paper mb-3">Segurança</h2>
               <ToggleField label="Exigir 2FA para admins" defaultChecked />
               <ToggleField label="Bloquear após 5 tentativas falhas" defaultChecked />
               <ToggleField label="Listar IPs permitidos" />
@@ -186,7 +186,7 @@ export default function SettingsPage() {
 
           {active === 'api' && (
             <div className="space-y-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">API & Webhooks</h2>
+              <h2 className="text-sm font-semibold text-paper mb-3">API & Webhooks</h2>
               <ToggleField label="API pública habilitada" defaultChecked />
               <ToggleField label="Versionamento via header" defaultChecked />
               <Field label="Rate limit (req/min)">
@@ -201,7 +201,7 @@ export default function SettingsPage() {
 
           {active === 'data' && (
             <div className="space-y-5">
-              <h2 className="text-sm font-semibold text-slate-100 mb-3">Dados & LGPD</h2>
+              <h2 className="text-sm font-semibold text-paper mb-3">Dados & LGPD</h2>
               <ToggleField label="Permitir exportação de dados (LGPD)" defaultChecked />
               <ToggleField label="Permitir exclusão de conta" defaultChecked />
               <Field label="Retenção de logs (dias)">
@@ -222,7 +222,7 @@ export default function SettingsPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <label className="text-xs font-medium text-slate-300 mb-1.5 block">{label}</label>
+      <label className="text-xs font-medium text-paper-2 mb-1.5 block">{label}</label>
       {children}
     </div>
   )
@@ -232,12 +232,12 @@ function ToggleField({ label, defaultChecked }: { label: string; defaultChecked?
   const [checked, setChecked] = useState(!!defaultChecked)
   return (
     <label className="flex items-center justify-between gap-3 cursor-pointer">
-      <span className="text-xs text-slate-300">{label}</span>
+      <span className="text-xs text-paper-2">{label}</span>
       <button
         type="button"
         onClick={() => setChecked((v) => !v)}
         className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
-          checked ? 'bg-blue-500' : 'bg-slate-700'
+          checked ? 'bg-blue-500' : 'bg-bg-2'
         }`}
         role="switch"
         aria-checked={checked}

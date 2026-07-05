@@ -149,7 +149,7 @@ export default function AdminOverviewPage() {
             Visão geral da <span className="italic-accent">plataforma.</span>
           </h1>
           <p className="mt-2 font-sans text-[14px] text-ink-3 max-w-xl">
-            Saúde geral do ERP Universal e dos tenants ativos — receita, operação, eventos críticos.
+            Saúde geral do Garciat e dos tenants ativos — receita, operação, eventos críticos.
           </p>
         </div>
         <span className="hidden md:inline-flex items-center gap-2 font-mono text-[10px] tracking-[0.2em] uppercase text-ink-3 border border-line px-3 py-2">

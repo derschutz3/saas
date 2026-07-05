@@ -130,7 +130,7 @@ export const PURCHASE_STATUS_LABELS: Record<PurchaseOrderStatus, string> = {
 }
 
 export const PURCHASE_STATUS_TONE: Record<PurchaseOrderStatus, string> = {
-  DRAFT: 'bg-slate-100 text-slate-700 border-slate-200',
+  DRAFT: 'bg-bg-2 text-paper-3 border-line',
   SENT: 'bg-blue-100 text-blue-700 border-blue-200',
   CONFIRMED: 'bg-amber-100 text-amber-700 border-amber-200',
   RECEIVED: 'bg-emerald-100 text-emerald-700 border-emerald-200',

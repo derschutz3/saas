@@ -296,7 +296,7 @@ export default function LoginPage() {
             </form>
 
             <p className="mt-10 font-mono text-[10px] tracking-[0.22em] uppercase text-paper-3 text-center">
-              ERP Universal · {new Date().getFullYear()} · todos os direitos reservados
+              Garciat · {new Date().getFullYear()} · todos os direitos reservados
             </p>
           </div>
         </main>

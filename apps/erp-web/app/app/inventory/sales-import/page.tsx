@@ -257,17 +257,17 @@ export default function SalesImportPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-10 lg:px-10 lg:py-12">
       {/* Masthead */}
-      <button onClick={() => router.push('/app/inventory')} className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-slate-500 transition hover:text-accent">
+      <button onClick={() => router.push('/app/inventory')} className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-paper-3 transition hover:text-accent">
         <ArrowLeft className="h-3 w-3" /> § Voltar para Estoque
       </button>
 
       <header className="mb-10">
-        <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500">
+        <div className="mb-2 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper-3">
           <FileSpreadsheet className="h-3 w-3" /> § Import · Vendas sem PDV
         </div>
-        <h1 className="serif-h1 text-4xl text-slate-100 md:text-5xl">Importar vendas via planilha</h1>
-        <p className="mt-3 max-w-2xl text-sm text-slate-400">
-          Para clientes que <strong className="text-slate-300">não usam PDV</strong>, registre as vendas por aqui.
+        <h1 className="serif-h1 text-4xl text-paper md:text-5xl">Importar vendas via planilha</h1>
+        <p className="mt-3 max-w-2xl text-sm text-paper-3">
+          Para clientes que <strong className="text-paper-2">não usam PDV</strong>, registre as vendas por aqui.
           O sistema converte cada linha em um movimento de saída (SALE) com custo médio (CMV) e preço de venda congelados,
           alimentando os relatórios de faturamento, CMV e prejuízo.
         </p>
@@ -281,11 +281,11 @@ export default function SalesImportPage() {
           const done = (s === 'upload' && step !== 'upload') || (s === 'preview' && step === 'done')
           return (
             <li key={s} className="flex items-center gap-2">
-              <span className={`flex h-6 w-6 items-center justify-center rounded-full border ${active ? 'border-accent bg-accent/10 text-accent' : done ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-400' : 'border-slate-700 text-slate-500'}`}>
+              <span className={`flex h-6 w-6 items-center justify-center rounded-full border ${active ? 'border-accent bg-accent/10 text-accent' : done ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-400' : 'border-line text-paper-3'}`}>
                 {done ? <CheckCircle2 className="h-3 w-3" /> : i + 1}
               </span>
-              <span className={active ? 'text-accent' : done ? 'text-emerald-400' : 'text-slate-500'}>{labels[s]}</span>
-              {i < 2 && <span className="text-slate-700">→</span>}
+              <span className={active ? 'text-accent' : done ? 'text-emerald-400' : 'text-paper-3'}>{labels[s]}</span>
+              {i < 2 && <span className="text-paper-3">→</span>}
             </li>
           )
         })}
@@ -301,10 +301,10 @@ export default function SalesImportPage() {
 
       {/* STEP 1 — Upload */}
       {step === 'upload' && (
-        <section className="relative surface-ink rounded-lg border border-slate-800 p-8">
+        <section className="relative surface-ink rounded-lg border border-line p-8">
           <div className="card-top-line" />
           <div
-            className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-slate-700 bg-slate-950/50 p-12 text-center transition hover:border-accent hover:bg-accent/5"
+            className="flex flex-col items-center justify-center gap-4 rounded-lg border-2 border-dashed border-line bg-bg-3/50 p-12 text-center transition hover:border-accent hover:bg-accent/5"
             onDragOver={(e) => { e.preventDefault() }}
             onDrop={(e) => {
               e.preventDefault()
@@ -312,15 +312,15 @@ export default function SalesImportPage() {
               if (f) handleFile(f)
             }}
           >
-            <FileUp className="h-10 w-10 text-slate-500" />
+            <FileUp className="h-10 w-10 text-paper-3" />
             <div>
-              <p className="text-sm font-semibold text-slate-200">Arraste um arquivo CSV aqui</p>
-              <p className="mt-1 text-xs text-slate-500">ou clique para selecionar · aceita .csv, .tsv, .txt</p>
+              <p className="text-sm font-semibold text-paper-2">Arraste um arquivo CSV aqui</p>
+              <p className="mt-1 text-xs text-paper-3">ou clique para selecionar · aceita .csv, .tsv, .txt</p>
             </div>
             <input
               type="file"
               accept=".csv,.tsv,.txt,text/csv"
-              className="block w-full max-w-xs cursor-pointer rounded border border-slate-700 bg-slate-900 text-xs text-slate-300 file:mr-3 file:cursor-pointer file:border-0 file:bg-accent file:px-4 file:py-2 file:text-xs file:font-bold file:uppercase file:tracking-wider file:text-slate-950 hover:file:bg-cobalt"
+              className="block w-full max-w-xs cursor-pointer rounded border border-line bg-bg-2 text-xs text-paper-2 file:mr-3 file:cursor-pointer file:border-0 file:bg-accent file:px-4 file:py-2 file:text-xs file:font-bold file:uppercase file:tracking-wider file:text-bg hover:file:bg-cobalt"
               onChange={(e) => {
                 const f = e.target.files?.[0]
                 if (f) handleFile(f)
@@ -328,9 +328,9 @@ export default function SalesImportPage() {
             />
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 text-xs text-slate-400 md:grid-cols-2">
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-4">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-500">§ Colunas reconhecidas</p>
+          <div className="mt-8 grid grid-cols-1 gap-4 text-xs text-paper-3 md:grid-cols-2">
+            <div className="rounded border border-line bg-bg-2 p-4">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-paper-3">§ Colunas reconhecidas</p>
               <ul className="space-y-1 font-mono">
                 <li><span className="text-accent">sku</span> · codigo, code, ref</li>
                 <li><span className="text-accent">quantidade</span> · qtd, qty, quant</li>
@@ -340,10 +340,10 @@ export default function SalesImportPage() {
                 <li><span className="text-accent">nf</span> · nfe, numero, invoice</li>
               </ul>
             </div>
-            <div className="rounded border border-slate-800 bg-slate-900/40 p-4">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-slate-500">§ Não tem PDV?</p>
+            <div className="rounded border border-line bg-bg-2 p-4">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-paper-3">§ Não tem PDV?</p>
               <p className="leading-relaxed">
-                Sem problemas. Esse caminho <strong className="text-slate-200">substitui o PDV</strong> para registrar vendas.
+                Sem problemas. Esse caminho <strong className="text-paper-2">substitui o PDV</strong> para registrar vendas.
                 Cada linha vira um movimento SALE com CMV congelado — o que alimenta os relatórios de prejuízo,
                 mais vendidos e giro de estoque.
               </p>
@@ -358,9 +358,9 @@ export default function SalesImportPage() {
       {/* STEP 2 — Preview */}
       {step === 'preview' && (
         <section className="space-y-6">
-          <div className="card-top-line surface-ink rounded-lg border border-slate-800 p-6">
+          <div className="card-top-line surface-ink rounded-lg border border-line p-6">
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-mono text-[11px] uppercase tracking-wider text-slate-400">§ Prévia · {parsedRows.length} linha(s)</h2>
+              <h2 className="font-mono text-[11px] uppercase tracking-wider text-paper-3">§ Prévia · {parsedRows.length} linha(s)</h2>
               <div className="flex gap-2">
                 <button onClick={() => setStep('upload')} className="btn-ghost px-3 py-1.5 text-[10px]">
                   ← Trocar arquivo
@@ -377,27 +377,27 @@ export default function SalesImportPage() {
             </div>
 
             <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-              <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Linhas</div>
-                <div className="mt-1 font-mono text-xl tabular-nums text-slate-200">{parsedRows.length}</div>
+              <div className="rounded border border-line bg-bg-2 p-3">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Linhas</div>
+                <div className="mt-1 font-mono text-xl tabular-nums text-paper-2">{parsedRows.length}</div>
               </div>
-              <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Válidas</div>
+              <div className="rounded border border-line bg-bg-2 p-3">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Válidas</div>
                 <div className="mt-1 font-mono text-xl tabular-nums text-emerald-400">{validRows.length}</div>
               </div>
-              <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Com erro</div>
+              <div className="rounded border border-line bg-bg-2 p-3">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Com erro</div>
                 <div className="mt-1 font-mono text-xl tabular-nums text-rose-400">{errorRows.length}</div>
               </div>
-              <div className="rounded border border-slate-800 bg-slate-900/40 p-3">
-                <div className="font-mono text-[10px] uppercase tracking-wider text-slate-500">Receita total</div>
+              <div className="rounded border border-line bg-bg-2 p-3">
+                <div className="font-mono text-[10px] uppercase tracking-wider text-paper-3">Receita total</div>
                 <div className="mt-1 font-mono text-xl tabular-nums text-accent">R$ {(totalRevenue / 100).toFixed(2)}</div>
               </div>
             </div>
 
-            <div className="overflow-x-auto rounded border border-slate-800">
+            <div className="overflow-x-auto rounded border border-line">
               <table className="w-full text-xs">
-                <thead className="bg-slate-900/60 text-[10px] uppercase tracking-wider text-slate-500">
+                <thead className="bg-bg-2/60 text-[10px] uppercase tracking-wider text-paper-3">
                   <tr>
                     <th className="px-3 py-2 text-left">SKU</th>
                     <th className="px-3 py-2 text-left">Canal</th>
@@ -413,13 +413,13 @@ export default function SalesImportPage() {
                     const p = preview[i]
                     const status = r.errors.length > 0 ? 'erro' : p?.status === 'ok' ? 'ok' : p?.status === 'missing_sku' ? 'sku?' : 'estoque?'
                     return (
-                      <tr key={r.rowIndex} className={`border-t border-slate-800/60 ${status === 'ok' ? 'bg-emerald-500/[0.03]' : status === 'erro' ? 'bg-rose-500/[0.03]' : 'bg-amber-500/[0.03]'}`}>
-                        <td className="px-3 py-2 font-mono font-semibold text-slate-200">{r.sku}</td>
-                        <td className="px-3 py-2 text-slate-400">{r.channel}</td>
-                        <td className="px-3 py-2 text-right font-mono tabular-nums text-slate-300">{r.quantityBase}</td>
+                      <tr key={r.rowIndex} className={`border-t border-line/60 ${status === 'ok' ? 'bg-emerald-500/[0.03]' : status === 'erro' ? 'bg-rose-500/[0.03]' : 'bg-amber-500/[0.03]'}`}>
+                        <td className="px-3 py-2 font-mono font-semibold text-paper-2">{r.sku}</td>
+                        <td className="px-3 py-2 text-paper-3">{r.channel}</td>
+                        <td className="px-3 py-2 text-right font-mono tabular-nums text-paper-2">{r.quantityBase}</td>
                         <td className="px-3 py-2 text-right font-mono tabular-nums text-accent">R$ {(r.unitPriceCents / 100).toFixed(2)}</td>
-                        <td className="px-3 py-2 text-slate-500">{new Date(r.soldAt).toLocaleDateString('pt-BR')}</td>
-                        <td className="px-3 py-2 text-slate-500">{r.nfNumber ?? '—'}</td>
+                        <td className="px-3 py-2 text-paper-3">{new Date(r.soldAt).toLocaleDateString('pt-BR')}</td>
+                        <td className="px-3 py-2 text-paper-3">{r.nfNumber ?? '—'}</td>
                         <td className="px-3 py-2">
                           {status === 'ok' && <span className="inline-flex items-center gap-1 text-emerald-400"><CheckCircle2 className="h-3 w-3" /> ok</span>}
                           {status === 'sku?' && <span className="inline-flex items-center gap-1 text-amber-400"><AlertCircle className="h-3 w-3" /> SKU não existe</span>}
@@ -441,8 +441,8 @@ export default function SalesImportPage() {
         <section className="relative surface-ink rounded-lg border border-emerald-500/30 bg-emerald-500/5 p-8 text-center">
           <div className="card-top-line" />
           <CheckCircle2 className="mx-auto mb-3 h-10 w-10 text-emerald-400" />
-          <h2 className="serif-h1 text-2xl text-slate-100">Importação concluída</h2>
-          <p className="mt-2 text-sm text-slate-400">
+          <h2 className="serif-h1 text-2xl text-paper">Importação concluída</h2>
+          <p className="mt-2 text-sm text-paper-3">
             <strong className="text-emerald-300">{commitResult.created}</strong> movimento(s) SALE criados · batch <code className="font-mono text-xs">{commitResult.batchId}</code>
           </p>
           <div className="mt-6 flex justify-center gap-3">

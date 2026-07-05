@@ -134,7 +134,7 @@ function StatCardImpl({ data, index }: StatCardProps) {
             >
               <div className="w-2 h-2 rounded-full animate-pulse" style={dotStyle} />
             </div>
-            <span className="text-sm font-semibold text-slate-400 group-hover:text-slate-200 transition-colors duration-300">
+            <span className="text-sm font-semibold text-paper-3 group-hover:text-paper-2 transition-colors duration-300">
               {data.label}
             </span>
           </div>
@@ -154,7 +154,7 @@ function StatCardImpl({ data, index }: StatCardProps) {
           >
             {data.value}
           </div>
-          <div className="text-xs text-slate-600 group-hover:text-slate-500 transition-colors duration-300">
+          <div className="text-xs text-paper-3 group-hover:text-paper-3 transition-colors duration-300">
             {data.sub}
           </div>
         </div>

@@ -38,14 +38,14 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="flex items-center gap-2 text-2xl font-semibold text-slate-900">
+        <h1 className="flex items-center gap-2 text-2xl font-semibold text-paper">
           <SettingsIcon className="h-6 w-6 text-indigo-600" />
           Configurações
         </h1>
-        <p className="text-sm text-slate-500">Gerencie dados do tenant, usuários e filiais</p>
+        <p className="text-sm text-paper-3">Gerencie dados do tenant, usuários e filiais</p>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200">
+      <div className="flex flex-wrap items-center gap-2 border-b border-line">
         <TabBtn active={tab === 'tenant'} onClick={() => setTab('tenant')} icon={Building}>Empresa</TabBtn>
         <TabBtn active={tab === 'users'} onClick={() => setTab('users')} icon={Users}>Usuários</TabBtn>
         <TabBtn active={tab === 'branches'} onClick={() => setTab('branches')} icon={Store}>Filiais</TabBtn>

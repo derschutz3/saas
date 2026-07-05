@@ -28,25 +28,25 @@ const BreadcrumbLink = React.forwardRef<
   }
 >(({ asChild, className, ...props }, ref) => {
   const Comp = asChild ? Slot : 'a'
-  return <Comp ref={ref} className={cn('focus-ring text-slate-300 hover:text-slate-50', className)} {...props} />
+  return <Comp ref={ref} className={cn('focus-ring text-paper-2 hover:text-paper', className)} {...props} />
 })
 BreadcrumbLink.displayName = 'BreadcrumbLink'
 
 const BreadcrumbPage = React.forwardRef<HTMLSpanElement, React.ComponentPropsWithoutRef<'span'>>(({ className, ...props }, ref) => (
-  <span ref={ref} role="link" aria-disabled="true" aria-current="page" className={cn('font-medium text-slate-50', className)} {...props} />
+  <span ref={ref} role="link" aria-disabled="true" aria-current="page" className={cn('font-medium text-paper', className)} {...props} />
 ))
 BreadcrumbPage.displayName = 'BreadcrumbPage'
 
 const BreadcrumbSeparator = ({ children, className, ...props }: React.ComponentProps<'li'>) => (
   <li role="presentation" aria-hidden="true" className={cn('[&>svg]:size-3.5', className)} {...props}>
-    {children ?? <ChevronRight className="text-slate-500" />}
+    {children ?? <ChevronRight className="text-paper-3" />}
   </li>
 )
 BreadcrumbSeparator.displayName = 'BreadcrumbSeparator'
 
 const BreadcrumbEllipsis = ({ className, ...props }: React.ComponentProps<'span'>) => (
   <span role="presentation" aria-hidden="true" className={cn('flex size-9 items-center justify-center', className)} {...props}>
-    <MoreHorizontal className="size-4 text-slate-500" />
+    <MoreHorizontal className="size-4 text-paper-3" />
     <span className="sr-only">Mais</span>
   </span>
 )

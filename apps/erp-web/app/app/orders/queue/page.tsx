@@ -460,7 +460,7 @@ function OrderDrawer({
         onClick={onClose}
       />
       {/* drawer */}
-      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-slate-900 border-l border-line shadow-2xl flex flex-col">
+      <aside className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-bg-2 border-l border-line shadow-2xl flex flex-col">
         {/* Header */}
         <div className="flex items-start justify-between p-5 border-b border-line">
           <div className="min-w-0">

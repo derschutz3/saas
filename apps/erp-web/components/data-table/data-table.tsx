@@ -66,7 +66,7 @@ export function DataTable<TData>(props: DataTableProps<TData>) {
           <DataTableHeader table={table} sticky={props.stickyHeader ?? true} dense={dense} />
           <tbody>
             {table.getRowModel().rows.map((row, idx) => {
-              const zebra = idx % 2 === 0 ? 'bg-slate-950/40' : 'bg-slate-900/20'
+              const zebra = idx % 2 === 0 ? 'bg-bg-3/40' : 'bg-bg-2/20'
               return (
                 <tr
                   key={row.id}
@@ -74,7 +74,7 @@ export function DataTable<TData>(props: DataTableProps<TData>) {
                   className={cn(
                     'group outline-none',
                     zebra,
-                    'hover:bg-slate-900/45 focus-within:bg-slate-900/45',
+                    'hover:bg-bg-2/45 focus-within:bg-bg-2/45',
                   )}
                 >
                   {row.getVisibleCells().map((cell) => {
@@ -117,7 +117,7 @@ export function DataTable<TData>(props: DataTableProps<TData>) {
                       <td
                         key={cell.id}
                         className={cn(
-                          'border-b border-slate-800 px-4 align-middle',
+                          'border-b border-line px-4 align-middle',
                           dense ? 'py-2' : 'py-3',
                           pinnedCls,
                         )}
@@ -145,22 +145,22 @@ export function DataTable<TData>(props: DataTableProps<TData>) {
 
 function DataTableHeader<TData>(props: { table: TableType<TData>; sticky: boolean; dense: boolean }) {
   return (
-    <thead className={cn(props.sticky ? 'sticky top-0 z-[2]' : '', 'bg-slate-950')}>
+    <thead className={cn(props.sticky ? 'sticky top-0 z-[2]' : '', 'bg-bg-3')}>
       {props.table.getHeaderGroups().map((hg) => (
         <tr key={hg.id}>
           {hg.headers.map((header) => {
             const pinned = header.column.getIsPinned()
             const pinnedCls =
               pinned === 'right'
-                ? 'sticky right-0 z-[3] bg-slate-950'
+                ? 'sticky right-0 z-[3] bg-bg-3'
                 : pinned === 'left'
-                  ? 'sticky left-0 z-[3] bg-slate-950'
+                  ? 'sticky left-0 z-[3] bg-bg-3'
                   : ''
             return (
               <th
                 key={header.id}
                 className={cn(
-                  'border-b border-slate-800 px-4 text-left text-xs font-semibold tracking-wide text-slate-400',
+                  'border-b border-line px-4 text-left text-xs font-semibold tracking-wide text-paper-3',
                   props.dense ? 'py-2' : 'py-3',
                   pinnedCls,
                 )}

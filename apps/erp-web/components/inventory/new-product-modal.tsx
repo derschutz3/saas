@@ -149,23 +149,23 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
-      <div className="relative w-full max-w-xl rounded-lg border border-slate-700 bg-slate-950 shadow-2xl">
+      <div className="relative w-full max-w-xl rounded-lg border border-line bg-bg-3 shadow-2xl">
         <div className="card-top-line" />
-        <div className="flex items-center justify-between border-b border-slate-800 p-5">
+        <div className="flex items-center justify-between border-b border-line p-5">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-accent/30 bg-accent/10">
               <Package className="h-5 w-5 text-accent" />
             </div>
             <div>
-              <h2 className="serif-h1 text-lg text-slate-100">
+              <h2 className="serif-h1 text-lg text-paper">
                 {isEdit ? 'Editar produto' : 'Novo produto'}
               </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
+              <p className="mt-0.5 text-xs text-paper-3">
                 {isEdit ? 'Atualize dados, estoque e preço' : 'Adicionar item ao estoque'}
               </p>
             </div>
           </div>
-          <button onClick={onClose} className="rounded p-1.5 text-slate-400 transition hover:bg-slate-800 hover:text-slate-200">
+          <button onClick={onClose} className="rounded p-1.5 text-paper-3 transition hover:bg-bg-2 hover:text-paper-2">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -177,7 +177,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
 
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
-              <label className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">SKU *</label>
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">SKU *</label>
               <input
                 value={sku}
                 onChange={(e) => setSku(e.target.value)}
@@ -187,7 +187,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
               />
             </div>
             <div className="col-span-2">
-              <label className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Nome *</label>
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">Nome *</label>
               <input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -197,7 +197,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
               />
             </div>
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Unidade</label>
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">Unidade</label>
               <select
                 value={baseUnit}
                 onChange={(e) => setBaseUnit(e.target.value)}
@@ -214,7 +214,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
               </select>
             </div>
             <div>
-              <label className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Status</label>
+              <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">Status</label>
               <button
                 type="button"
                 onClick={() => setActive(!active)}
@@ -222,7 +222,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
                 className={`h-10 w-full mt-1 rounded border text-xs font-semibold transition ${
                   active
                     ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
-                    : 'border-slate-700 bg-slate-900 text-slate-400'
+                    : 'border-line bg-bg-2 text-paper-3'
                 }`}
               >
                 {active ? '✓ Ativo' : '✕ Inativo'}
@@ -231,7 +231,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
           </div>
 
           <div>
-            <label className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold flex items-center gap-1.5">
+            <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1.5">
               <Tag className="h-3 w-3" /> Categoria
             </label>
             <select
@@ -248,13 +248,13 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
           </div>
 
           {/* Estoque + preços */}
-          <div className="rounded-md border border-slate-800 bg-slate-900/40 p-3">
-            <div className="mb-2 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-slate-500">
+          <div className="rounded-md border border-line bg-bg-2 p-3">
+            <div className="mb-2 flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-paper-3">
               <BarChart3 className="h-3 w-3" /> § Estoque e preço {isEdit ? '(ajuste)' : '(opcional)'}
             </div>
             <div className="grid grid-cols-3 gap-2">
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+                <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">
                   {isEdit ? 'Qtd atual' : 'Qtd inicial'}
                 </label>
                 <input
@@ -268,7 +268,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
                   disabled={busy}
                 />
                 {isEdit && currentStock != null && (
-                  <p className="mt-1 text-[10px] text-slate-600">
+                  <p className="mt-1 text-[10px] text-paper-3">
                     Antes: <span className="font-mono tabular-nums">{currentStock}</span>
                     {stockChanged && (
                       <span className={`ml-1 font-mono tabular-nums ${Number(initialStock.replace(',', '.')) > currentStock ? 'text-emerald-400' : 'text-rose-400'}`}>
@@ -279,7 +279,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
                 )}
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1">
+                <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1">
                   <ShoppingCart className="h-3 w-3" /> Venda R$
                 </label>
                 <input
@@ -294,7 +294,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
                 />
               </div>
               <div>
-                <label className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold flex items-center gap-1">
+                <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold flex items-center gap-1">
                   <Coins className="h-3 w-3" /> Custo R$
                 </label>
                 <input
@@ -312,7 +312,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
 
             {isEdit && stockChanged && (
               <div className="mt-2">
-                <label className="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+                <label className="text-[10px] uppercase tracking-wider text-paper-3 font-semibold">
                   Motivo do ajuste (opcional)
                 </label>
                 <input
@@ -325,7 +325,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
               </div>
             )}
 
-            <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
+            <p className="mt-2 text-[10px] leading-relaxed text-paper-3">
               {isEdit
                 ? 'Alterar estoque gera um movimento ADJUSTMENT com a diferença. Custo atualiza o CMV médio.'
                 : 'Quantidade gera movimento de estoque inicial. Preço/custo alimentam relatórios de CMV e prejuízo.'}
@@ -333,7 +333,7 @@ export function ProductFormModal({ open, onClose, onSuccess, initialProduct, cur
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-slate-800 p-4">
+        <div className="flex items-center justify-end gap-2 border-t border-line p-4">
           <button type="button" onClick={onClose} className="btn-ghost px-4 py-2 text-xs" disabled={busy}>
             Cancelar
           </button>

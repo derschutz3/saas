@@ -44,17 +44,17 @@ const InventoryOverview = dynamic(() => import('@/components/inventory/inventory
 function ModalSkeleton() {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm">
-      <div className="h-96 w-xl animate-pulse rounded-lg border border-slate-700 bg-slate-950/80" />
+      <div className="h-96 w-xl animate-pulse rounded-lg border border-line bg-bg-3/80" />
     </div>
   )
 }
 function OverviewSkeleton() {
   return (
     <div className="space-y-4">
-      <div className="h-32 animate-pulse rounded-lg bg-slate-900/50" />
+      <div className="h-32 animate-pulse rounded-lg bg-bg-2/50" />
       <div className="grid grid-cols-4 gap-3">
         {[0, 1, 2, 3].map((i) => (
-          <div key={i} className="h-24 animate-pulse rounded-lg bg-slate-900/50" />
+          <div key={i} className="h-24 animate-pulse rounded-lg bg-bg-2/50" />
         ))}
       </div>
     </div>
@@ -931,7 +931,7 @@ function FlatProductListInner({
               <button
                 type="button"
                 onClick={() => onEditProduct(p)}
-                className="rounded p-1.5 text-slate-500 opacity-0 transition hover:bg-accent/10 hover:text-accent group-hover:opacity-100"
+                className="rounded p-1.5 text-paper-3 opacity-0 transition hover:bg-accent/10 hover:text-accent group-hover:opacity-100"
                 title="Editar produto"
               >
                 <Pencil className="h-3.5 w-3.5" />

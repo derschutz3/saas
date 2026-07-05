@@ -95,7 +95,7 @@ export default function StockAlertBanner({ branchId, customerPhone, customerName
   if (!customerPhone || items.length === 0) return null
   if (loading && alerts.length === 0) {
     return (
-      <div className="rounded-lg border border-slate-800 bg-slate-900/30 px-3 py-2 text-[11px] text-slate-500">
+      <div className="rounded-lg border border-line bg-bg-2 px-3 py-2 text-[11px] text-paper-3">
         agente verificando estoque…
       </div>
     )
