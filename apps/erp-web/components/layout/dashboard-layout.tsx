@@ -8,7 +8,7 @@ import dynamic from 'next/dynamic'
 import { navGroups, type NavItem } from '@/lib/nav'
 import { NavigationProgress } from './navigation-progress'
 import { useAuth } from '@/contexts/auth-context'
-import { Shield, Bell, Search, Plus, LogOut, Settings as SettingsIcon, ShieldCheck, ShieldAlert } from 'lucide-react'
+import { Shield, Bell, Search, LogOut, Settings as SettingsIcon, ShieldCheck, ShieldAlert } from 'lucide-react'
 import { ThemeSwitch } from '@/components/theme/theme-switch'
 
 // CommandPalette carregado apenas quando aberto — economiza bundle inicial
@@ -400,14 +400,6 @@ export function DashboardLayout({ children }: { children: React.ReactNode }) {
             <ThemeSwitch variant="compact" />
 
             {notifOpen && <NotificationsPanel onClose={closeNotif} />}
-
-            <button
-              onClick={() => router.push('/app/orders/new')}
-              className="btn-primary h-9 gap-2 px-4 text-[11px]"
-            >
-              <Plus className="size-3.5" strokeWidth={2} />
-              NOVO PEDIDO
-            </button>
           </div>
         </header>
 
