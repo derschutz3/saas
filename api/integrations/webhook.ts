@@ -1,4 +1,4 @@
-import type { Request, Response, NextFunction } from 'express'
+import { Router, type Request, type Response, type NextFunction } from 'express'
 import type { IntegrationProvider, WebhookPayload, IntegrationCredentials } from './types.js'
 import { integrationBus } from './bus.js'
 import { verifyHmacSignature, createHmacSignature } from './security.js'
@@ -35,7 +35,11 @@ export function createWebhookHandler(provider: IntegrationProvider) {
     const traceId = req.headers['x-trace-id'] as string || `webhook-${Date.now()}`
     // SECURITY: extrai tenantId do path/header fora do try para que
     // fique acessível ao log de erro (caso aconteça antes da validação)
-    const tenantId = req.params.tenantId || (req.headers['x-tenant-id'] as string) || ''
+    const tenantId =
+      (req.params.tenantId as string | undefined) ||
+      (req.query.tenantId as string | undefined) ||
+      (req.headers['x-tenant-id'] as string | undefined) ||
+      ''
 
     try {
       if (!tenantId) {
@@ -150,7 +154,8 @@ export function createWebhookSignature(secret: string, payload: string): string 
   return `${timestamp}.${hash}`
 }
 
-export function registerWebhookRoutes(router: import('express').Router, rateLimiter?: import('express').RequestHandler): void {
+export function registerWebhookRoutes(app: import('express').Application, rateLimiter?: import('express').RequestHandler): void {
+  const router = Router()
   const providers: IntegrationProvider[] = [
     'ifood', '99eats', 'rappi', 'mercadolivre', 'shopify',
     'woocommerce', 'pagseguro', 'stripe', 'whatsapp'
@@ -178,4 +183,6 @@ export function registerWebhookRoutes(router: import('express').Router, rateLimi
       timestamp: new Date().toISOString()
     })
   })
+
+  app.use('/integrations', router)
 }

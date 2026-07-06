@@ -4,8 +4,23 @@ import { store } from '../infra/store.js'
 import { generateApiKey, generateWebhookSecret, hashApiKey } from './security.js'
 import type { IntegrationProvider, IntegrationCredentials } from './types.js'
 import { logger } from '../shared/logger.js'
+import { getCtx, requireAuth, requireRole } from '../shared/middleware.js'
 
 const router = Router()
+
+const SUPPORTED_PROVIDERS: IntegrationProvider[] = [
+  'ifood',
+  '99eats',
+  'rappi',
+  'mercadolivre',
+  'shopify',
+  'woocommerce',
+  'pagseguro',
+  'stripe',
+  'whatsapp',
+]
+
+router.use(requireAuth, requireRole(['OWNER', 'ADMIN']))
 
 router.get('/providers', (req, res) => {
   const providers = [
@@ -92,8 +107,8 @@ router.get('/providers', (req, res) => {
     }
   ]
 
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
-  const connected = store.getIntegrations(tenantId)
+  const ctx = getCtx(req)
+  const connected = store.getIntegrations(ctx.tenantId)
 
   res.json({
     providers: providers.map(p => ({
@@ -105,8 +120,8 @@ router.get('/providers', (req, res) => {
 })
 
 router.get('/connections', (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
-  const connections = store.getIntegrations(tenantId)
+  const ctx = getCtx(req)
+  const connections = store.getIntegrations(ctx.tenantId)
 
   res.json({
     connections: connections.map(conn => ({
@@ -121,10 +136,19 @@ router.get('/connections', (req, res) => {
 })
 
 router.post('/connect/:provider', (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
-  const branchId = req.headers['x-branch-id'] as string
+  const ctx = getCtx(req)
   const { provider } = req.params
   const { apiKey, apiSecret, accessToken, refreshToken, environment = 'sandbox' } = req.body
+
+  if (!SUPPORTED_PROVIDERS.includes(provider as IntegrationProvider)) {
+    res.status(400).json({ error: 'Invalid provider' })
+    return
+  }
+
+  if (!ctx.branchId) {
+    res.status(400).json({ error: 'Missing branch ID' })
+    return
+  }
 
   if (!apiKey && !accessToken) {
     res.status(400).json({ error: 'API key or access token required' })
@@ -133,8 +157,8 @@ router.post('/connect/:provider', (req, res) => {
 
   const credentials: IntegrationCredentials = {
     provider: provider as IntegrationProvider,
-    tenantId,
-    branchId,
+    tenantId: ctx.tenantId,
+    branchId: ctx.branchId,
     apiKey: apiKey,
     apiSecret: apiSecret,
     accessToken: accessToken,
@@ -145,10 +169,10 @@ router.post('/connect/:provider', (req, res) => {
     updatedAt: new Date().toISOString()
   }
 
-  const existing = store.getIntegrations(tenantId).findIndex(c => c.provider === provider)
+  const existing = store.getIntegrations(ctx.tenantId).findIndex(c => c.provider === provider)
   
   if (existing >= 0) {
-    const updated = store.updateIntegration(tenantId, provider as IntegrationProvider, credentials)
+    const updated = store.updateIntegration(ctx.tenantId, provider as IntegrationProvider, credentials)
     if (updated) {
       res.json({
         success: true,
@@ -183,10 +207,15 @@ router.post('/connect/:provider', (req, res) => {
 })
 
 router.delete('/disconnect/:provider', (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+  const ctx = getCtx(req)
   const { provider } = req.params
 
-  const disconnected = store.deleteIntegration(tenantId, provider as IntegrationProvider)
+  if (!SUPPORTED_PROVIDERS.includes(provider as IntegrationProvider)) {
+    res.status(400).json({ error: 'Invalid provider' })
+    return
+  }
+
+  const disconnected = store.deleteIntegration(ctx.tenantId, provider as IntegrationProvider)
   
   if (disconnected) {
     res.json({ success: true, message: `${provider} disconnected` })
@@ -197,9 +226,9 @@ router.delete('/disconnect/:provider', (req, res) => {
 
 router.get('/webhook-url/:provider', (req, res) => {
   const { provider } = req.params
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+  const ctx = getCtx(req)
   
-  const webhookUrl = `/api/v1/integrations/webhook/${provider}?tenantId=${tenantId}`
+  const webhookUrl = `/integrations/webhook/${provider}?tenantId=${ctx.tenantId}`
   
   res.json({
     provider,
@@ -208,17 +237,22 @@ router.get('/webhook-url/:provider', (req, res) => {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Tenant-Id': tenantId
+        'X-Tenant-Id': ctx.tenantId
       }
     }
   })
 })
 
 router.post('/sync/:provider', async (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+  const ctx = getCtx(req)
   const { provider } = req.params
 
-  const credentials = store.getIntegrations(tenantId).find(c => c.provider === provider)
+  if (!SUPPORTED_PROVIDERS.includes(provider as IntegrationProvider)) {
+    res.status(400).json({ error: 'Invalid provider' })
+    return
+  }
+
+  const credentials = store.getIntegrations(ctx.tenantId).find(c => c.provider === provider)
   
   if (!credentials?.accessToken) {
     res.status(400).json({ error: `${provider} not connected` })

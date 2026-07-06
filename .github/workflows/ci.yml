@@ -77,6 +77,8 @@ jobs:
       - run: npm ci
       - name: Validate registered routes
         run: npm run check:routes
+      - name: Validate route guards (authz)
+        run: npm run test:routes-guards
 
   # ============================================================
   # 4. Static analysis — detectar logs perigosos

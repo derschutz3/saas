@@ -20,8 +20,9 @@
     "check:routes": "node scripts/check-routes.mjs",
     "test:pii": "tsx scripts/test-pii-redactor.ts",
     "test:lgpd": "tsx scripts/test-pii-redactor.ts && tsx scripts/test-lgpd-routes.ts",
-    "test": "npm run check && npm run test:pii",
-    "ci": "npm run check && npm run test:pii && npm run check:routes"
+    "test:routes-guards": "tsx scripts/test-route-guards.ts",
+    "test": "npm run check && npm run test:pii && npm run test:routes-guards",
+    "ci": "npm run check && npm run test:pii && npm run test:routes-guards && npm run check:routes"
   },
   "dependencies": {
     "@types/helmet": "^0.0.48",

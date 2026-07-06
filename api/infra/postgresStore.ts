@@ -21,6 +21,7 @@ import type {
   PurchaseOrderItem,
   SaleUnit,
   Supplier,
+  Tenant,
   Unit,
   UnitConversion,
   User,
@@ -98,6 +99,118 @@ export class PostgresStore {
   async getDefaultTenantId(): Promise<string | null> {
     const res = await this.pool.query('SELECT id FROM tenants ORDER BY created_at ASC LIMIT 1')
     return (res.rows[0]?.id as string | undefined) ?? null
+  }
+
+  async getTenant(tenantId: string): Promise<Tenant | null> {
+    return this.withTenantClient(tenantId, async (client) => {
+      const res = await client.query(
+        `
+          SELECT id, name, business_type, enabled_modules, legal_name, trade_name, tax_id, created_at
+          FROM tenants
+          WHERE id = $1::uuid
+          LIMIT 1
+        `,
+        [tenantId],
+      )
+      const r = res.rows[0]
+      if (!r) return null
+      const enabledModules = Array.isArray(r.enabled_modules) ? r.enabled_modules : []
+      return {
+        id: r.id,
+        name: r.name,
+        businessType: r.business_type,
+        enabledModules,
+        legalName: r.legal_name ?? null,
+        tradeName: r.trade_name ?? null,
+        taxId: r.tax_id ?? null,
+        createdAt: toIso(r.created_at) as string,
+      }
+    })
+  }
+
+  async updateTenant(tenantId: string, patch: Partial<Tenant>): Promise<Tenant | null> {
+    return this.withTenantClient(tenantId, async (client) => {
+      const sets: string[] = []
+      const params: unknown[] = [tenantId]
+      let p = 2
+
+      if (patch.name !== undefined) {
+        sets.push(`name = $${p++}`)
+        params.push(patch.name)
+      }
+      if (patch.businessType !== undefined) {
+        sets.push(`business_type = $${p++}`)
+        params.push(patch.businessType)
+      }
+      if (patch.enabledModules !== undefined) {
+        sets.push(`enabled_modules = $${p++}::jsonb`)
+        params.push(JSON.stringify(patch.enabledModules))
+      }
+      if (patch.legalName !== undefined) {
+        sets.push(`legal_name = $${p++}`)
+        params.push(patch.legalName)
+      }
+      if (patch.tradeName !== undefined) {
+        sets.push(`trade_name = $${p++}`)
+        params.push(patch.tradeName)
+      }
+      if (patch.taxId !== undefined) {
+        sets.push(`tax_id = $${p++}`)
+        params.push(patch.taxId)
+      }
+
+      if (sets.length > 0) {
+        await client.query(
+          `
+            UPDATE tenants
+            SET ${sets.join(', ')}
+            WHERE id = $1::uuid
+          `,
+          params,
+        )
+      }
+
+      const res = await client.query(
+        `
+          SELECT id, name, business_type, enabled_modules, legal_name, trade_name, tax_id, created_at
+          FROM tenants
+          WHERE id = $1::uuid
+          LIMIT 1
+        `,
+        [tenantId],
+      )
+      const r = res.rows[0]
+      if (!r) return null
+      const enabledModules = Array.isArray(r.enabled_modules) ? r.enabled_modules : []
+      return {
+        id: r.id,
+        name: r.name,
+        businessType: r.business_type,
+        enabledModules,
+        legalName: r.legal_name ?? null,
+        tradeName: r.trade_name ?? null,
+        taxId: r.tax_id ?? null,
+        createdAt: toIso(r.created_at) as string,
+      }
+    })
+  }
+
+  async setTenantModules(tenantId: string, modules: string[]): Promise<Tenant | null> {
+    return this.updateTenant(tenantId, { enabledModules: modules } as Partial<Tenant>)
+  }
+
+  async enableModule(tenantId: string, moduleId: string): Promise<Tenant | null> {
+    const tenant = await this.getTenant(tenantId)
+    if (!tenant) return null
+    const next = Array.from(new Set([...(tenant.enabledModules ?? []), moduleId]))
+    return this.setTenantModules(tenantId, next)
+  }
+
+  async disableModule(tenantId: string, moduleId: string): Promise<Tenant | null> {
+    const tenant = await this.getTenant(tenantId)
+    if (!tenant) return null
+    const next = (tenant.enabledModules ?? []).filter((m) => m !== moduleId)
+    return this.setTenantModules(tenantId, next)
   }
 
   async audit(event: Omit<AuditEvent, 'id' | 'createdAt'>) {

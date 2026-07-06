@@ -1,7 +1,8 @@
 import { Router } from 'express'
-import { store } from '../infra/store.js'
+import { getStore } from '../infra/store.js'
 import type { ModuleId, BusinessType, ModuleCategory } from '../../apps/erp-web/types/modules.js'
 import { logger } from '../shared/logger.js'
+import { getCtx, requireAuth, requireRole } from '../shared/middleware.js'
 
 const router = Router()
 
@@ -113,11 +114,12 @@ router.get('/all', (req, res) => {
   res.json({ modules })
 })
 
-router.get('/current', async (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+router.get('/current', requireAuth, async (req, res) => {
+  const ctx = getCtx(req)
   
   try {
-    const tenant = await store.getTenant(tenantId)
+    const store = await getStore()
+    const tenant = await store.getTenant(ctx.tenantId)
     if (!tenant) {
       res.status(404).json({ error: 'Tenant not found' })
       return
@@ -133,8 +135,8 @@ router.get('/current', async (req, res) => {
   }
 })
 
-router.post('/set-business-type', async (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+router.post('/set-business-type', requireAuth, requireRole(['OWNER', 'ADMIN']), async (req, res) => {
+  const ctx = getCtx(req)
   const { businessType } = req.body as { businessType: BusinessType }
   
   if (!businessType) {
@@ -158,7 +160,8 @@ router.post('/set-business-type', async (req, res) => {
   const defaultModules = defaultModulesByType[businessType] || defaultModulesByType.generic
 
   try {
-    const tenant = await store.updateTenant(tenantId, {
+    const store = await getStore()
+    const tenant = await store.updateTenant(ctx.tenantId, {
       businessType,
       enabledModules: defaultModules,
     })
@@ -179,8 +182,8 @@ router.post('/set-business-type', async (req, res) => {
   }
 })
 
-router.post('/enable', async (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+router.post('/enable', requireAuth, requireRole(['OWNER', 'ADMIN']), async (req, res) => {
+  const ctx = getCtx(req)
   const { moduleId } = req.body as { moduleId: ModuleId }
   
   if (!moduleId) {
@@ -189,7 +192,8 @@ router.post('/enable', async (req, res) => {
   }
 
   try {
-    const tenant = await store.enableModule(tenantId, moduleId)
+    const store = await getStore()
+    const tenant = await store.enableModule(ctx.tenantId, moduleId)
     if (!tenant) {
       res.status(404).json({ error: 'Tenant not found' })
       return
@@ -204,8 +208,8 @@ router.post('/enable', async (req, res) => {
   }
 })
 
-router.post('/disable', async (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+router.post('/disable', requireAuth, requireRole(['OWNER', 'ADMIN']), async (req, res) => {
+  const ctx = getCtx(req)
   const { moduleId } = req.body as { moduleId: ModuleId }
   
   if (!moduleId) {
@@ -214,7 +218,8 @@ router.post('/disable', async (req, res) => {
   }
 
   try {
-    const tenant = await store.disableModule(tenantId, moduleId)
+    const store = await getStore()
+    const tenant = await store.disableModule(ctx.tenantId, moduleId)
     if (!tenant) {
       res.status(404).json({ error: 'Tenant not found' })
       return
@@ -229,8 +234,8 @@ router.post('/disable', async (req, res) => {
   }
 })
 
-router.post('/set-modules', async (req, res) => {
-  const tenantId = req.headers['x-tenant-id'] as string || 'default'
+router.post('/set-modules', requireAuth, requireRole(['OWNER', 'ADMIN']), async (req, res) => {
+  const ctx = getCtx(req)
   const { modules } = req.body as { modules: ModuleId[] }
   
   if (!modules || !Array.isArray(modules)) {
@@ -239,7 +244,8 @@ router.post('/set-modules', async (req, res) => {
   }
 
   try {
-    const tenant = await store.setTenantModules(tenantId, modules)
+    const store = await getStore()
+    const tenant = await store.setTenantModules(ctx.tenantId, modules)
     if (!tenant) {
       res.status(404).json({ error: 'Tenant not found' })
       return
