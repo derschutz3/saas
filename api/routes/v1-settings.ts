@@ -84,7 +84,7 @@ export const registerSettingsRoutes = (app: Router): void => {
       const ctx = getCtx(req)
       const store = await getStore()
       const items = await store.listUsers({ tenantId: ctx.tenantId, includeInactive: req.query.includeInactive === 'true' })
-      res.json({ items })
+      res.json({ items: items.map(u => ({ ...u, passwordSalt: undefined, passwordHash: undefined })) })
     }),
   )
 
